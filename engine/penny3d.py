@@ -97,19 +97,19 @@ nt.links.new(tex.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'
 top.data.materials.append(m)
 
 # A: $1,000,000 = 100 bundles of $10,000 ($100 bills), stacked 4 x 5 x 5
-cash_x = -0.5
+cash_x = -0.42
 bill = mat('bill', '#BFD3B4', 0.6); band = mat('band', '#F4E3B5', 0.5)
 bw, bd, bh = 0.30, 0.14, 0.095
-for i in range(4):
-    for j in range(5):
+for i in range(5):
+    for j in range(4):
         for k in range(5):
-            x = cash_x + (i - 1.5) * (bw + 0.006); y = (j - 2) * (bd + 0.006); z = bh / 2 + k * (bh + 0.004)
-            box((x, y, z), (bw, bd, bh), bill, 0.004)
-            box((x, y, z), (0.06, bd + 0.004, bh + 0.004), band, 0)
+            x = cash_x + (i - 2) * (bd + 0.006); y = (j - 1.5) * (bw + 0.006); z = bh / 2 + k * (bh + 0.004)
+            box((x, y, z), (bd, bw, bh), bill, 0.004)
+            box((x, y, z), (bd + 0.004, 0.06, bh + 0.004), band, 0)
 CASH_H = 5 * (bh + 0.004)   # height of $1,000,000
 
 # B: the penny column (one cylinder, height = value scaled to CASH_H per $1M; never thinner than one coin)
-pen_x = 0.62
+pen_x = 0.6
 bpy.ops.mesh.primitive_cylinder_add(radius=0.13, depth=1.0, vertices=64, location=(pen_x, 0, 0.5))
 col = bpy.context.object
 for p in col.data.polygons:
@@ -127,7 +127,7 @@ bpy.ops.object.light_add(type='AREA', location=(4, 3, 5)); k2 = bpy.context.obje
 k2.data.energy = 700; k2.data.size = 4; k2.data.color = (0.8, 0.88, 1); k2.rotation_euler = (math.radians(-40), math.radians(35), 0)
 
 # camera
-bpy.ops.object.camera_add(location=(0, -5.0, 2.0)); cam = bpy.context.object
+bpy.ops.object.camera_add(location=(0, -4.4, 1.45)); cam = bpy.context.object
 sc.camera = cam; cam.data.lens = 30; cam.data.sensor_fit = 'VERTICAL'
 bpy.ops.object.empty_add(location=(0, 0, 0.4)); tgt = bpy.context.object
 tc = cam.constraints.new('TRACK_TO'); tc.target = tgt; tc.track_axis = 'TRACK_NEGATIVE_Z'; tc.up_axis = 'UP_Y'
@@ -141,9 +141,9 @@ for f in range(N):
     col.scale = (1, 1, h); col.keyframe_insert('scale', frame=f)
     # camera: frames both stacks, then pulls back and up as the column outgrows the cash
     top_z = max(CASH_H, h)
-    dist = 5.0 + 1.5 * max(0.0, top_z - CASH_H)
-    cam.location = (0.1 * math.sin(t * 0.4), -dist, 2.0 + 0.5 * max(0.0, top_z - CASH_H))
-    tgt.location = (0.05, 0.0, 0.25 + 0.5 * max(0.0, top_z - CASH_H))
+    dist = 4.4 + 1.5 * max(0.0, top_z - CASH_H)
+    cam.location = (0.1 * math.sin(t * 0.4), -dist, 1.45 + 0.5 * max(0.0, top_z - CASH_H))
+    tgt.location = (0.0, 0.0, 0.3 + 0.5 * max(0.0, top_z - CASH_H))
     cam.keyframe_insert('location', frame=f); tgt.keyframe_insert('location', frame=f)
     days.append(round(d, 3))
 

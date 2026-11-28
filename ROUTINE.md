@@ -14,6 +14,14 @@
 > Draf musiman berkunci tanggal: turkey-protest tetap 23 Nov 07:00, thanksgiving-stomach tetap 24 Nov 07:00 (jangan dimajukan).
 > Jangan dua video berjenis sama (sim/puzzle/skit) berurutan.
 
+> **29 Nov 2026 (keputusan user): SETIAP video diposting ke 2 platform di jam yang sama.**
+> - YouTube lewat Zernio (akun 6b04799558c0732b0b11069a), seperti sebelumnya.
+> - Facebook Page "Tiny Chaos" lewat **Buffer** (org 6acfacf801a85ecc6480964d, channel **6b0b5b018541f09ecbda8205**):
+>   create_post schedulingType automatic, mode customScheduled, dueAt sama dengan YouTube (+07:00),
+>   metadata.facebook.type = "reel", assets [{video: {url: raw GitHub mp4}}], text = caption pendek + 3-4 hashtag (tanpa #shorts).
+> - Buffer gratis: batas posting terjadwal dihitung SE-ORGANISASI (Intinya Aje juga memakai org ini). Jangan pernah menyentuh
+>   post Intinya Aje; kalau penuh, jadwalkan FB Tiny Chaos sebanyak yang muat dan sisanya di run berikutnya.
+
 > **28 Nov 2026 (data YouTube Studio): penonton inti = orang dewasa AS 25–44 tahun (60,7%), bukan 18–24 (7,2%).** Topik dan
 > narasi diarahkan ke hidup orang 25–44: kerja/bos, sewa/cicilan, tagihan & harga, pasangan, anak, belanja (Costco/Target/Amazon),
 > mobil. Visual jangan terlalu kekanak-kanakan (13–17 sudah 19%). Suara narator boleh lebih dewasa (akhir 20-an/30-an).
