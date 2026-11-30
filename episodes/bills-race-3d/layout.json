@@ -1,0 +1,19 @@
+{
+ "fps": 25,
+ "dur": 22.0,
+ "winner": "CAR LOAN",
+ "winner_color": "#2F7BFF",
+ "order": [
+  "CAR LOAN",
+  "GROCERIES",
+  "RENT",
+  "GAS"
+ ],
+ "finish": {
+  "RENT": 18.6,
+  "GROCERIES": 16.96,
+  "GAS": 20.44,
+  "CAR LOAN": 15.72
+ },
+ "gate_t": 6.75
+}
