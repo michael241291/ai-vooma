@@ -1114,6 +1114,70 @@
    "results": null,
    "status": "zernio scheduled",
    "zernio_post_id": "6b06a8c06d755df9d35b39cf"
+  },
+  {
+   "id": "last-twenty-3d",
+   "scheduled": "2026-12-01T07:00+07:00",
+   "zernio_post_id": "6b0d84480c49136488aeece1",
+   "buffer_fb_post_id": "6b0d844a6611c43af806de8e",
+   "narrated": true,
+   "format": "3d"
+  },
+  {
+   "id": "bills-race-3d",
+   "scheduled": "2026-12-01T19:00+07:00",
+   "zernio_post_id": "6b0d8449a5f1169bdfa3694c",
+   "buffer_fb_post_id": "6b0d844bf36df5fff1d2eb48",
+   "narrated": true,
+   "format": "3d"
+  },
+  {
+   "id": "donut-hole-2-3d",
+   "scheduled": "2026-12-02T07:00+07:00",
+   "zernio_post_id": "6b0d95a8f7c3a7483971f964",
+   "buffer_fb_post_id": "6b0d95a9721896e09c2337ec",
+   "narrated": true,
+   "format": "3d"
+  },
+  {
+   "id": "gift-memory-2-3d",
+   "scheduled": "2026-12-02T19:00+07:00",
+   "zernio_post_id": "6b0d95aa97b69ad125570fac",
+   "buffer_fb_post_id": "6b0d95aa1870f39419b81b04",
+   "narrated": true,
+   "format": "3d"
+  },
+  {
+   "id": "wife-ring-3d",
+   "scheduled": "2026-12-03T07:00+07:00",
+   "zernio_post_id": "6b0da7b997944cc4587b48eb",
+   "buffer_fb_post_id": "6b0da7ba9393b3be95c80190",
+   "narrated": true,
+   "format": "3d"
+  },
+  {
+   "id": "holiday-race-3d",
+   "scheduled": "2026-12-03T19:00+07:00",
+   "zernio_post_id": "6b0da7bbb0147c8f030fca39",
+   "buffer_fb_post_id": "6b0da7bce969b2751cfb32cf",
+   "narrated": true,
+   "format": "3d"
+  },
+  {
+   "id": "donut-sprinkle-2-3d",
+   "scheduled": "2026-12-04T07:00+07:00",
+   "zernio_post_id": "6b0dbde01491ebcb17f5f93a",
+   "buffer_fb_post_id": "6b0dbde1a5d374c1a86e47d9",
+   "narrated": true,
+   "format": "3d"
+  },
+  {
+   "id": "gift-memory-3-3d",
+   "scheduled": "2026-12-04T19:00+07:00",
+   "zernio_post_id": "6b0db8d63fc72cceeaafbce3",
+   "buffer_fb_post_id": "6b0db8d7f55214e3a4450616",
+   "narrated": true,
+   "format": "3d"
   }
  ]
 }

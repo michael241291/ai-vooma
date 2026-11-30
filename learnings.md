@@ -328,3 +328,10 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Interactive anatomy: big command text at second 0 + cat already in danger; finger target appears by second 1–5; the viewer's "hand" protects the cat; funny twist at the end (hand squashes cat → "are you ok?", cat says thanks with a heart). 12–24 s, no dialogue, music + SFX + short text.
 - Keep it teen/adult meme humor so videos are not "made for kids" (that would switch off comments and notifications).
 - First prototype: `episodes/sour-cat-lemon` (reaction format, 10 s). Not published yet.
+
+## 2026-12-01: batch 1–4 Des
+- 8 video naratif 3D dijadwalkan (YouTube via Zernio + FB reel via Buffer), ID di log.json.
+- Bug render: render yang dihentikan di tengah meninggalkan PNG placeholder 0 byte. Blender lalu melewatinya, dan ffmpeg berhenti
+  membaca deret frame di celah itu, sehingga gambar 3D membeku sementara caption tetap berjalan (donut-sprinkle-2 awalnya tanpa zoom reveal).
+  Sebelum compose: `find /tmp/claude-0/r/*/frames -size 0 -delete` lalu render ulang. QC wajib cek frame setelah reveal_t.
+- raw.githubusercontent main di-cache beberapa menit setelah push ulang; pakai URL yang di-pin ke commit untuk file yang ditimpa.
