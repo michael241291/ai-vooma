@@ -1,0 +1,155 @@
+{
+ "id": "bills-race-3d",
+ "dur": 22.0,
+ "fps": 25,
+ "frames": "/tmp/claude-0/r/bills-race-3d/frames",
+ "layout": "/tmp/claude-0/r/bills-race-3d/layout.json",
+ "bg": "episodes/bills-race-3d/bg.mp4",
+ "bg_crop_x": 0,
+ "bg_crop_w": 720,
+ "bg_crop_h": 1280,
+ "bg_blur": 7,
+ "bg_bright": -0.05,
+ "captions": [
+  {
+   "text": "WHICH BILL EATS\nMY PAYCHECK FIRST?",
+   "t0": 0,
+   "t1": 6.75,
+   "y": 200,
+   "size": 84,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "RENT",
+   "t0": 0.4,
+   "t1": 6.75,
+   "y": 1380,
+   "size": 76,
+   "fill": "#FF3B30"
+  },
+  {
+   "text": "GROCERIES",
+   "t0": 0.4,
+   "t1": 6.75,
+   "y": 1475,
+   "size": 76,
+   "fill": "#34C759"
+  },
+  {
+   "text": "GAS",
+   "t0": 0.4,
+   "t1": 6.75,
+   "y": 1570,
+   "size": 76,
+   "fill": "#FF9500"
+  },
+  {
+   "text": "CAR LOAN",
+   "t0": 0.4,
+   "t1": 6.75,
+   "y": 1665,
+   "size": 76,
+   "fill": "#2F7BFF"
+  },
+  {
+   "text": "GO!",
+   "t0": 6.75,
+   "t1": 7.55,
+   "y": 1600,
+   "size": 170,
+   "fill": "#3DDC84"
+  },
+  {
+   "text": "WHO WINS?",
+   "t0": 7.55,
+   "t1": 15.72,
+   "y": 200,
+   "size": 110,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "CAR LOAN WINS.",
+   "t0": 15.72,
+   "t1": 22.0,
+   "y": 200,
+   "size": 104,
+   "fill": "#2F7BFF"
+  },
+  {
+   "text": "DID YOU CALL IT?",
+   "t0": 16.52,
+   "t1": 22.0,
+   "y": 340,
+   "size": 80,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "TINY CHAOS",
+   "t0": 0,
+   "y": 1870,
+   "size": 38,
+   "fill": "#FFFFFF",
+   "x": 160,
+   "t1": 22.0
+  }
+ ],
+ "audio": {
+  "seed": 7,
+  "bed_gain": 0.38,
+  "music": {
+   "mood": "playful",
+   "seed": 1351,
+   "gain": [
+    [
+     0,
+     0.5
+    ],
+    [
+     6.75,
+     0.8
+    ],
+    [
+     15.72,
+     0.35,
+     "step"
+    ]
+   ]
+  },
+  "sfx": [
+   [
+    6.75,
+    "pop",
+    1.0
+   ],
+   [
+    15.72,
+    "ding",
+    1.0
+   ],
+   [
+    15.82,
+    "sparkle",
+    0.8
+   ]
+  ],
+  "voice": [
+   [
+    0.15,
+    "episodes/bills-race-3d/vo/m1.wav"
+   ],
+   [
+    4.14,
+    "episodes/bills-race-3d/vo/m2.wav"
+   ],
+   [
+    6.7,
+    "episodes/bills-race-3d/vo/m3.wav"
+   ],
+   [
+    15.82,
+    "episodes/bills-race-3d/vo/m4.wav"
+   ]
+  ]
+ },
+ "out": "episodes/bills-race-3d/bills-race-3d-v1.mp4"
+}

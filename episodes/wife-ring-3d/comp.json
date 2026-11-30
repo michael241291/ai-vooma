@@ -1,0 +1,219 @@
+{
+ "id": "wife-ring-3d",
+ "dur": 30.04,
+ "fps": 25,
+ "frames": "/tmp/claude-0/r/wife-ring-3d/frames",
+ "layout": "/tmp/claude-0/r/wife-ring-3d/layout.json",
+ "bg": "episodes/wife-ring-3d/bg.mp4",
+ "bg_crop_x": 0,
+ "bg_crop_w": 720,
+ "bg_crop_h": 1280,
+ "bg_blur": 7,
+ "bg_bright": -0.05,
+ "captions": [
+  {
+   "text": "MY WIFE'S RING.\nSHE'S WATCHING.",
+   "t0": 0,
+   "t1": 5.8100000000000005,
+   "y": 210,
+   "size": 92,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "DON'T LOSE IT",
+   "t0": 6.21,
+   "t1": 10.510000000000002,
+   "y": 240,
+   "size": 100,
+   "fill": "#FFD23F"
+  },
+  {
+   "text": "FASTER...",
+   "t0": 10.510000000000002,
+   "t1": 14.11,
+   "y": 240,
+   "size": 110,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "WHICH CUP?",
+   "t0": 14.16,
+   "t1": 23.650000000000002,
+   "y": 220,
+   "size": 112,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "COMMENT 1, 2 OR 3",
+   "t0": 14.16,
+   "t1": 23.650000000000002,
+   "y": 360,
+   "size": 78,
+   "fill": "#FFD23F"
+  },
+  {
+   "text": "1",
+   "t0": 14.16,
+   "t1": 23.650000000000002,
+   "slot": 1,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "2",
+   "t0": 14.16,
+   "t1": 23.650000000000002,
+   "slot": 2,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "3",
+   "t0": 14.16,
+   "t1": 23.650000000000002,
+   "slot": 3,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "3",
+   "t0": 20.650000000000002,
+   "t1": 21.650000000000002,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "2",
+   "t0": 21.650000000000002,
+   "t1": 22.650000000000002,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "1",
+   "t0": 22.650000000000002,
+   "t1": 23.650000000000002,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "NUMBER {answer}!",
+   "t0": 23.650000000000002,
+   "t1": 30.043,
+   "y": 220,
+   "size": 120,
+   "fill": "#3DDC84"
+  },
+  {
+   "text": "...SHE DID NOT.",
+   "t0": 27.990000000000002,
+   "t1": 30.043,
+   "y": 360,
+   "size": 80,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "TINY CHAOS",
+   "t0": 0,
+   "y": 1870,
+   "size": 38,
+   "fill": "#FFFFFF",
+   "x": 160,
+   "t1": 30.043
+  }
+ ],
+ "audio": {
+  "seed": 7,
+  "bed_gain": 0.38,
+  "music": {
+   "mood": "tense",
+   "seed": 754,
+   "gain": [
+    [
+     0,
+     0.6
+    ],
+    [
+     23.6,
+     0.6
+    ],
+    [
+     23.650000000000002,
+     0.2,
+     "step"
+    ]
+   ]
+  },
+  "sfx": [
+   [
+    5.8100000000000005,
+    "thud",
+    0.8
+   ],
+   [
+    20.650000000000002,
+    "tick",
+    0.9
+   ],
+   [
+    21.650000000000002,
+    "tick",
+    0.9
+   ],
+   [
+    22.650000000000002,
+    "tick",
+    0.9
+   ],
+   [
+    23.650000000000002,
+    "ding",
+    1.0
+   ],
+   [
+    23.750000000000004,
+    "sparkle",
+    0.7
+   ]
+  ],
+  "voice": [
+   [
+    0.15,
+    "episodes/wife-ring-3d/vo/l1.wav"
+   ],
+   [
+    6.21,
+    "episodes/wife-ring-3d/vo/l2.wav"
+   ],
+   [
+    10.510000000000002,
+    "episodes/wife-ring-3d/vo/l3.wav"
+   ],
+   [
+    14.16,
+    "episodes/wife-ring-3d/vo/l4.wav"
+   ],
+   [
+    17.19,
+    "episodes/wife-ring-3d/vo/l5.wav"
+   ],
+   [
+    23.8,
+    "episodes/wife-ring-3d/vo/r.wav"
+   ],
+   [
+    27.990000000000002,
+    "episodes/wife-ring-3d/vo/l7.wav"
+   ]
+  ],
+  "swoosh_swaps": true,
+  "swoosh_gain": 0.25
+ },
+ "out": "episodes/wife-ring-3d/wife-ring-3d-v1.mp4"
+}

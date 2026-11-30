@@ -1,0 +1,1 @@
+{"fps": 25, "dur": 26.27, "seed": 101, "cup_colors": ["#2B2D42", "#EDF2F4", "#EF233C"], "prize": "coin", "prize_cup": 0, "wood": "episodes/last-twenty-3d/wood.jpg", "drop": [3.45, 4.65], "swaps_from": 4.95, "swaps_to": 12.95, "d0": 0.7, "d1": 0.32, "reveal_t": 21.31, "out_dir": "/tmp/claude-0/r/last-twenty-3d", "res_pct": 50, "samples": 12}

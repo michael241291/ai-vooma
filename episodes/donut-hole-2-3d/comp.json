@@ -1,0 +1,205 @@
+{
+ "id": "donut-hole-2-3d",
+ "dur": 14.0,
+ "fps": 25,
+ "frames": "/tmp/claude-0/r/donut-hole-2-3d/frames",
+ "layout": "/tmp/claude-0/r/donut-hole-2-3d/layout.json",
+ "bg": "episodes/donut-hole-2-3d/bg.mp4",
+ "bg_crop_x": 0,
+ "bg_crop_w": 720,
+ "bg_crop_h": 1280,
+ "bg_blur": 7,
+ "bg_bright": -0.05,
+ "captions": [
+  {
+   "text": "ONE DONUT\nHAS NO HOLE",
+   "t0": 0,
+   "t1": 9.190000000000001,
+   "y": 150,
+   "size": 92,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "7",
+   "t0": 0,
+   "t1": 1,
+   "y": 1760,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "6",
+   "t0": 1,
+   "t1": 2,
+   "y": 1760,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "5",
+   "t0": 2,
+   "t1": 3,
+   "y": 1760,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "4",
+   "t0": 3,
+   "t1": 4,
+   "y": 1760,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "3",
+   "t0": 4,
+   "t1": 5,
+   "y": 1760,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "2",
+   "t0": 5,
+   "t1": 6,
+   "y": 1760,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "1",
+   "t0": 6,
+   "t1": 7,
+   "y": 1760,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "TIME'S UP",
+   "t0": 7.0,
+   "t1": 9.190000000000001,
+   "y": 1760,
+   "size": 110,
+   "fill": "#FFD23F"
+  },
+  {
+   "text": "THERE IT IS!",
+   "t0": 9.190000000000001,
+   "t1": 14.0,
+   "y": 200,
+   "size": 118,
+   "fill": "#3DDC84"
+  },
+  {
+   "text": "HOW FAST WERE YOU?\nBE HONEST",
+   "t0": 9.590000000000002,
+   "t1": 14.0,
+   "y": 1640,
+   "size": 76,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "TINY CHAOS",
+   "t0": 0,
+   "y": 1870,
+   "size": 38,
+   "fill": "#FFFFFF",
+   "x": 160,
+   "t1": 14.0
+  }
+ ],
+ "audio": {
+  "seed": 7,
+  "bed_gain": 0.38,
+  "music": {
+   "mood": "sneaky",
+   "seed": 5559,
+   "gain": [
+    [
+     0,
+     0.7
+    ],
+    [
+     9.14,
+     0.7
+    ],
+    [
+     9.190000000000001,
+     0.3,
+     "step"
+    ]
+   ]
+  },
+  "sfx": [
+   [
+    0.0,
+    "tick",
+    0.7
+   ],
+   [
+    1.0,
+    "tick",
+    0.7
+   ],
+   [
+    2.0,
+    "tick",
+    0.7
+   ],
+   [
+    3.0,
+    "tick",
+    0.7
+   ],
+   [
+    4.0,
+    "tick",
+    0.7
+   ],
+   [
+    5.0,
+    "tick",
+    0.7
+   ],
+   [
+    6.0,
+    "tick",
+    0.7
+   ],
+   [
+    9.190000000000001,
+    "swoosh",
+    0.6,
+    {
+     "dur": 0.8
+    }
+   ],
+   [
+    9.590000000000002,
+    "ding",
+    1.0
+   ],
+   [
+    9.690000000000001,
+    "sparkle",
+    0.7
+   ]
+  ],
+  "voice": [
+   [
+    0.1,
+    "episodes/donut-hole-2-3d/vo/o1.wav"
+   ],
+   [
+    7.05,
+    "episodes/donut-hole-2-3d/vo/o2.wav"
+   ],
+   [
+    9.590000000000002,
+    "episodes/donut-hole-2-3d/vo/o3.wav"
+   ]
+  ]
+ },
+ "out": "episodes/donut-hole-2-3d/donut-hole-2-3d-v1.mp4"
+}

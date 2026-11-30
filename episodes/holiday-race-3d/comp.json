@@ -1,0 +1,155 @@
+{
+ "id": "holiday-race-3d",
+ "dur": 22.0,
+ "fps": 25,
+ "frames": "/tmp/claude-0/r/holiday-race-3d/frames",
+ "layout": "/tmp/claude-0/r/holiday-race-3d/layout.json",
+ "bg": "episodes/holiday-race-3d/bg.mp4",
+ "bg_crop_x": 0,
+ "bg_crop_w": 720,
+ "bg_crop_h": 1280,
+ "bg_blur": 7,
+ "bg_bright": -0.05,
+ "captions": [
+  {
+   "text": "WHICH EXPENSE DRAINS\nTHE BANK FIRST?",
+   "t0": 0,
+   "t1": 7.91,
+   "y": 200,
+   "size": 84,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "GIFTS",
+   "t0": 0.4,
+   "t1": 7.91,
+   "y": 1380,
+   "size": 76,
+   "fill": "#E63946"
+  },
+  {
+   "text": "FOOD",
+   "t0": 0.4,
+   "t1": 7.91,
+   "y": 1475,
+   "size": 76,
+   "fill": "#F4A261"
+  },
+  {
+   "text": "TRAVEL",
+   "t0": 0.4,
+   "t1": 7.91,
+   "y": 1570,
+   "size": 76,
+   "fill": "#3A86FF"
+  },
+  {
+   "text": "DECOR",
+   "t0": 0.4,
+   "t1": 7.91,
+   "y": 1665,
+   "size": 76,
+   "fill": "#2EC4B6"
+  },
+  {
+   "text": "GO!",
+   "t0": 7.91,
+   "t1": 8.71,
+   "y": 1600,
+   "size": 170,
+   "fill": "#3DDC84"
+  },
+  {
+   "text": "WHO WINS?",
+   "t0": 8.71,
+   "t1": 17.12,
+   "y": 200,
+   "size": 110,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "DECOR WINS?!",
+   "t0": 17.12,
+   "t1": 22.0,
+   "y": 200,
+   "size": 104,
+   "fill": "#2EC4B6"
+  },
+  {
+   "text": "DID YOU CALL IT?",
+   "t0": 17.92,
+   "t1": 22.0,
+   "y": 340,
+   "size": 80,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "TINY CHAOS",
+   "t0": 0,
+   "y": 1870,
+   "size": 38,
+   "fill": "#FFFFFF",
+   "x": 160,
+   "t1": 22.0
+  }
+ ],
+ "audio": {
+  "seed": 7,
+  "bed_gain": 0.38,
+  "music": {
+   "mood": "playful",
+   "seed": 7022,
+   "gain": [
+    [
+     0,
+     0.5
+    ],
+    [
+     7.91,
+     0.8
+    ],
+    [
+     17.12,
+     0.35,
+     "step"
+    ]
+   ]
+  },
+  "sfx": [
+   [
+    7.91,
+    "pop",
+    1.0
+   ],
+   [
+    17.12,
+    "ding",
+    1.0
+   ],
+   [
+    17.220000000000002,
+    "sparkle",
+    0.8
+   ]
+  ],
+  "voice": [
+   [
+    0.15,
+    "episodes/holiday-race-3d/vo/m1.wav"
+   ],
+   [
+    4.88,
+    "episodes/holiday-race-3d/vo/m2.wav"
+   ],
+   [
+    7.86,
+    "episodes/holiday-race-3d/vo/m3.wav"
+   ],
+   [
+    17.220000000000002,
+    "episodes/holiday-race-3d/vo/m4.wav"
+   ]
+  ]
+ },
+ "out": "episodes/holiday-race-3d/holiday-race-3d-v1.mp4"
+}

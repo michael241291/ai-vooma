@@ -1,0 +1,219 @@
+{
+ "id": "last-twenty-3d",
+ "dur": 26.27,
+ "fps": 25,
+ "frames": "/tmp/claude-0/r/last-twenty-3d/frames",
+ "layout": "/tmp/claude-0/r/last-twenty-3d/layout.json",
+ "bg": "episodes/last-twenty-3d/bg.mp4",
+ "bg_crop_x": 0,
+ "bg_crop_w": 720,
+ "bg_crop_h": 1280,
+ "bg_blur": 7,
+ "bg_bright": -0.05,
+ "captions": [
+  {
+   "text": "MY LAST $20\nUNTIL PAYDAY",
+   "t0": 0,
+   "t1": 4.65,
+   "y": 210,
+   "size": 92,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "EYES ON IT",
+   "t0": 5.05,
+   "t1": 9.350000000000001,
+   "y": 240,
+   "size": 100,
+   "fill": "#FFD23F"
+  },
+  {
+   "text": "FASTER...",
+   "t0": 9.350000000000001,
+   "t1": 12.95,
+   "y": 240,
+   "size": 110,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "WHICH CUP?",
+   "t0": 13.0,
+   "t1": 21.31,
+   "y": 220,
+   "size": 112,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "COMMENT 1, 2 OR 3",
+   "t0": 13.0,
+   "t1": 21.31,
+   "y": 360,
+   "size": 78,
+   "fill": "#FFD23F"
+  },
+  {
+   "text": "1",
+   "t0": 13.0,
+   "t1": 21.31,
+   "slot": 1,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "2",
+   "t0": 13.0,
+   "t1": 21.31,
+   "slot": 2,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "3",
+   "t0": 13.0,
+   "t1": 21.31,
+   "slot": 3,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "3",
+   "t0": 18.31,
+   "t1": 19.31,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "2",
+   "t0": 19.31,
+   "t1": 20.31,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "1",
+   "t0": 20.31,
+   "t1": 21.31,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "NUMBER {answer}!",
+   "t0": 21.31,
+   "t1": 26.266999999999996,
+   "y": 220,
+   "size": 120,
+   "fill": "#3DDC84"
+  },
+  {
+   "text": "...AND RENT IS DUE.",
+   "t0": 23.97,
+   "t1": 26.266999999999996,
+   "y": 360,
+   "size": 80,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "TINY CHAOS",
+   "t0": 0,
+   "y": 1870,
+   "size": 38,
+   "fill": "#FFFFFF",
+   "x": 160,
+   "t1": 26.266999999999996
+  }
+ ],
+ "audio": {
+  "seed": 7,
+  "bed_gain": 0.38,
+  "music": {
+   "mood": "tense",
+   "seed": 3646,
+   "gain": [
+    [
+     0,
+     0.6
+    ],
+    [
+     21.259999999999998,
+     0.6
+    ],
+    [
+     21.31,
+     0.2,
+     "step"
+    ]
+   ]
+  },
+  "sfx": [
+   [
+    4.65,
+    "thud",
+    0.8
+   ],
+   [
+    18.31,
+    "tick",
+    0.9
+   ],
+   [
+    19.31,
+    "tick",
+    0.9
+   ],
+   [
+    20.31,
+    "tick",
+    0.9
+   ],
+   [
+    21.31,
+    "ding",
+    1.0
+   ],
+   [
+    21.41,
+    "sparkle",
+    0.7
+   ]
+  ],
+  "voice": [
+   [
+    0.15,
+    "episodes/last-twenty-3d/vo/l1.wav"
+   ],
+   [
+    5.05,
+    "episodes/last-twenty-3d/vo/l2.wav"
+   ],
+   [
+    9.350000000000001,
+    "episodes/last-twenty-3d/vo/l3.wav"
+   ],
+   [
+    13.0,
+    "episodes/last-twenty-3d/vo/l4.wav"
+   ],
+   [
+    14.510000000000002,
+    "episodes/last-twenty-3d/vo/l5.wav"
+   ],
+   [
+    21.459999999999997,
+    "episodes/last-twenty-3d/vo/r.wav"
+   ],
+   [
+    23.97,
+    "episodes/last-twenty-3d/vo/l7.wav"
+   ]
+  ],
+  "swoosh_swaps": true,
+  "swoosh_gain": 0.25
+ },
+ "out": "episodes/last-twenty-3d/last-twenty-3d-v1.mp4"
+}
