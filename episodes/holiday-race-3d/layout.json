@@ -1,0 +1,19 @@
+{
+ "fps": 25,
+ "dur": 22.0,
+ "winner": "DECOR",
+ "winner_color": "#2EC4B6",
+ "order": [
+  "DECOR",
+  "TRAVEL",
+  "FOOD",
+  "GIFTS"
+ ],
+ "finish": {
+  "GIFTS": 20.8,
+  "FOOD": 19.08,
+  "TRAVEL": 17.76,
+  "DECOR": 17.12
+ },
+ "gate_t": 7.91
+}
