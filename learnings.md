@@ -335,3 +335,6 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
   membaca deret frame di celah itu, sehingga gambar 3D membeku sementara caption tetap berjalan (donut-sprinkle-2 awalnya tanpa zoom reveal).
   Sebelum compose: `find /tmp/claude-0/r/*/frames -size 0 -delete` lalu render ulang. QC wajib cek frame setelah reveal_t.
 - raw.githubusercontent main di-cache beberapa menit setelah push ulang; pakai URL yang di-pin ke commit untuk file yang ditimpa.
+
+- 2026-12-02: Buffer free plan allows only 10 scheduled posts per channel. With 2 posts/day, the FB queue holds ~5 days max; schedule FB reels in waves as older posts publish (YouTube via Zernio has no such limit).
+- 2026-12-02: Background bash is capped at 2 h; a full 8-video batch (~4,500 frames) needs ~4 relaunches. Render in chunks of 2-3 episodes per background run.
