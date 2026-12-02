@@ -1,0 +1,19 @@
+{
+ "fps": 25,
+ "dur": 24.0,
+ "winner": "GRANDPA",
+ "winner_color": "#FF9500",
+ "order": [
+  "GRANDPA",
+  "UNCLE",
+  "DAD",
+  "THE DOG"
+ ],
+ "finish": {
+  "DAD": 21.88,
+  "THE DOG": 22.4,
+  "UNCLE": 20.44,
+  "GRANDPA": 19.12
+ },
+ "gate_t": 9.86
+}

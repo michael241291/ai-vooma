@@ -1,0 +1,155 @@
+{
+ "id": "sleepy-race-3d",
+ "dur": 24.0,
+ "fps": 25,
+ "frames": "/tmp/claude-0/r/sleepy-race-3d/frames",
+ "layout": "/tmp/claude-0/r/sleepy-race-3d/layout.json",
+ "bg": "episodes/sleepy-race-3d/bg.mp4",
+ "bg_crop_x": 0,
+ "bg_crop_w": 720,
+ "bg_crop_h": 1280,
+ "bg_blur": 7,
+ "bg_bright": -0.05,
+ "captions": [
+  {
+   "text": "WHO FALLS ASLEEP\nON THE COUCH FIRST?",
+   "t0": 0,
+   "t1": 9.861,
+   "y": 200,
+   "size": 84,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "DAD",
+   "t0": 0.4,
+   "t1": 9.861,
+   "y": 1380,
+   "size": 76,
+   "fill": "#2F7BFF"
+  },
+  {
+   "text": "THE DOG",
+   "t0": 0.4,
+   "t1": 9.861,
+   "y": 1475,
+   "size": 76,
+   "fill": "#FF3B30"
+  },
+  {
+   "text": "UNCLE",
+   "t0": 0.4,
+   "t1": 9.861,
+   "y": 1570,
+   "size": 76,
+   "fill": "#34C759"
+  },
+  {
+   "text": "GRANDPA",
+   "t0": 0.4,
+   "t1": 9.861,
+   "y": 1665,
+   "size": 76,
+   "fill": "#FF9500"
+  },
+  {
+   "text": "GO!",
+   "t0": 9.861,
+   "t1": 10.661000000000001,
+   "y": 1600,
+   "size": 170,
+   "fill": "#3DDC84"
+  },
+  {
+   "text": "WHO WINS?",
+   "t0": 10.661000000000001,
+   "t1": 19.12,
+   "y": 200,
+   "size": 110,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "GRANDPA. OUT COLD.",
+   "t0": 19.12,
+   "t1": 24.0,
+   "y": 200,
+   "size": 104,
+   "fill": "#FF9500"
+  },
+  {
+   "text": "DID YOU CALL IT?",
+   "t0": 19.92,
+   "t1": 24.0,
+   "y": 340,
+   "size": 80,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "TINY CHAOS",
+   "t0": 0,
+   "y": 1870,
+   "size": 38,
+   "fill": "#FFFFFF",
+   "x": 160,
+   "t1": 24.0
+  }
+ ],
+ "audio": {
+  "seed": 7,
+  "bed_gain": 0.38,
+  "music": {
+   "mood": "playful",
+   "seed": 4033,
+   "gain": [
+    [
+     0,
+     0.5
+    ],
+    [
+     9.861,
+     0.8
+    ],
+    [
+     19.12,
+     0.35,
+     "step"
+    ]
+   ]
+  },
+  "sfx": [
+   [
+    9.861,
+    "pop",
+    1.0
+   ],
+   [
+    19.12,
+    "ding",
+    1.0
+   ],
+   [
+    19.220000000000002,
+    "sparkle",
+    0.8
+   ]
+  ],
+  "voice": [
+   [
+    0.15,
+    "episodes/sleepy-race-3d/vo/m1.wav"
+   ],
+   [
+    4.389,
+    "episodes/sleepy-race-3d/vo/m2.wav"
+   ],
+   [
+    9.811,
+    "episodes/sleepy-race-3d/vo/m3.wav"
+   ],
+   [
+    19.220000000000002,
+    "episodes/sleepy-race-3d/vo/m4.wav"
+   ]
+  ]
+ },
+ "out": "episodes/sleepy-race-3d/sleepy-race-3d-v1.mp4"
+}
