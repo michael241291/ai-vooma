@@ -1,0 +1,13 @@
+{
+ "voice": "Puck",
+ "style": "Say this like an energetic young American guy hosting a viral would-you-rather Short, punchy and a little smug",
+ "lines": {
+  "a": "Would you rather get five million dollars, right now...",
+  "b": "or one penny that doubles every day, for thirty days?",
+  "c": "Comment A or B. Quick.",
+  "d20": "Day twenty. Five thousand bucks.",
+  "d29": "Day twenty-nine. Two point six eight million. Still losing...",
+  "d30": "Day thirty.",
+  "end": "Five point three seven million. The penny wins by three hundred sixty-eight grand. Did you pick right?"
+ }
+}

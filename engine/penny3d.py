@@ -3,7 +3,8 @@ The penny becomes a copper coin column whose height is proportional to its dolla
 so it stays invisible for most of the month and then shoots past the cash at the end.
 
 Usage: python3 engine/penny3d.py episodes/<id>/penny.json [--preview 0,300,600]
-penny.json: fps, dur, day_keys [[t, day], ...] (piecewise-linear, held between keys), table, out_dir, res_pct, samples
+penny.json: fps, dur, day_keys [[t, day], ...] (piecewise-linear, held between keys), table, out_dir, res_pct, samples,
+            cash_value (dollar value of the cash pallet, default 1,000,000)
 Writes frames + layout.json (day per frame for captions).
 """
 import json
@@ -106,7 +107,8 @@ for i in range(5):
             x = cash_x + (i - 2) * (bd + 0.006); y = (j - 1.5) * (bw + 0.006); z = bh / 2 + k * (bh + 0.004)
             box((x, y, z), (bd, bw, bh), bill, 0.004)
             box((x, y, z), (bd + 0.004, 0.06, bh + 0.004), band, 0)
-CASH_H = 5 * (bh + 0.004)   # height of $1,000,000
+CASH_H = 5 * (bh + 0.004)   # height of the cash pallet (= cash_value dollars)
+CASH_V = float(C.get('cash_value', 1e6))
 
 # B: the penny column (one cylinder, height = value scaled to CASH_H per $1M; never thinner than one coin)
 pen_x = 0.6
@@ -137,7 +139,7 @@ for f in range(N):
     t = f / FPS
     d = day_at(t)
     value = 0.01 * 2 ** (d - 1)
-    h = max(COIN, value / 1e6 * CASH_H)
+    h = max(COIN, value / CASH_V * CASH_H)
     col.scale = (1, 1, h); col.keyframe_insert('scale', frame=f)
     # camera: frames both stacks, then pulls back and up as the column outgrows the cash
     top_z = max(CASH_H, h)
@@ -149,7 +151,7 @@ for f in range(N):
 
 os.makedirs(os.path.join(OUT, 'frames'), exist_ok=True)
 json.dump({'fps': FPS, 'dur': DUR, 'days': days}, open(os.path.join(OUT, 'layout.json'), 'w'))
-print('FINAL HEIGHT', round(max(COIN, 0.01 * 2 ** 29 / 1e6 * CASH_H), 2), 'cash', round(CASH_H, 2))
+print('FINAL HEIGHT', round(max(COIN, 0.01 * 2 ** (C['day_keys'][-1][1] - 1) / CASH_V * CASH_H), 2), 'cash', round(CASH_H, 2))
 
 if '--preview' in sys.argv:
     for f in [int(x) for x in sys.argv[sys.argv.index('--preview') + 1].split(',')]:

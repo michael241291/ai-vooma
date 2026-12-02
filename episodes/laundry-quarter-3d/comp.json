@@ -1,0 +1,219 @@
+{
+ "id": "laundry-quarter-3d",
+ "dur": 22.7,
+ "fps": 25,
+ "frames": "/tmp/claude-0/r/laundry-quarter-3d/frames",
+ "layout": "/tmp/claude-0/r/laundry-quarter-3d/layout.json",
+ "bg": "episodes/laundry-quarter-3d/bg.mp4",
+ "bg_crop_x": 0,
+ "bg_crop_w": 720,
+ "bg_crop_h": 1280,
+ "bg_blur": 7,
+ "bg_bright": -0.05,
+ "captions": [
+  {
+   "text": "MY LAST QUARTER\nFOR LAUNDRY",
+   "t0": 0,
+   "t1": 3.677,
+   "y": 210,
+   "size": 92,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "EYES ON IT",
+   "t0": 4.077,
+   "t1": 8.377,
+   "y": 240,
+   "size": 100,
+   "fill": "#FFD23F"
+  },
+  {
+   "text": "FASTER...",
+   "t0": 8.377,
+   "t1": 11.977,
+   "y": 240,
+   "size": 110,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "WHICH CUP?",
+   "t0": 12.027000000000001,
+   "t1": 16.895,
+   "y": 220,
+   "size": 112,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "COMMENT 1, 2 OR 3",
+   "t0": 12.027000000000001,
+   "t1": 16.895,
+   "y": 360,
+   "size": 78,
+   "fill": "#FFD23F"
+  },
+  {
+   "text": "1",
+   "t0": 12.027000000000001,
+   "t1": 16.895,
+   "slot": 1,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "2",
+   "t0": 12.027000000000001,
+   "t1": 16.895,
+   "slot": 2,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "3",
+   "t0": 12.027000000000001,
+   "t1": 16.895,
+   "slot": 3,
+   "y": 690,
+   "size": 150,
+   "fill": "#FF2E63"
+  },
+  {
+   "text": "3",
+   "t0": 13.895,
+   "t1": 14.895,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "2",
+   "t0": 14.895,
+   "t1": 15.895,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "1",
+   "t0": 15.895,
+   "t1": 16.895,
+   "y": 1500,
+   "size": 170,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "NUMBER {answer}!",
+   "t0": 16.895,
+   "t1": 22.705,
+   "y": 220,
+   "size": 120,
+   "fill": "#3DDC84"
+  },
+  {
+   "text": "...OUT OF CLEAN SOCKS.",
+   "t0": 19.255,
+   "t1": 22.705,
+   "y": 360,
+   "size": 80,
+   "fill": "#FFFFFF"
+  },
+  {
+   "text": "TINY CHAOS",
+   "t0": 0,
+   "y": 1870,
+   "size": 38,
+   "fill": "#FFFFFF",
+   "x": 160,
+   "t1": 22.705
+  }
+ ],
+ "audio": {
+  "seed": 7,
+  "bed_gain": 0.38,
+  "music": {
+   "mood": "tense",
+   "seed": 2297,
+   "gain": [
+    [
+     0,
+     0.6
+    ],
+    [
+     16.845,
+     0.6
+    ],
+    [
+     16.895,
+     0.2,
+     "step"
+    ]
+   ]
+  },
+  "sfx": [
+   [
+    3.677,
+    "thud",
+    0.8
+   ],
+   [
+    13.895,
+    "tick",
+    0.9
+   ],
+   [
+    14.895,
+    "tick",
+    0.9
+   ],
+   [
+    15.895,
+    "tick",
+    0.9
+   ],
+   [
+    16.895,
+    "ding",
+    1.0
+   ],
+   [
+    16.995,
+    "sparkle",
+    0.7
+   ]
+  ],
+  "voice": [
+   [
+    0.15,
+    "episodes/laundry-quarter-3d/vo/l1.wav"
+   ],
+   [
+    4.077,
+    "episodes/laundry-quarter-3d/vo/l2.wav"
+   ],
+   [
+    8.377,
+    "episodes/laundry-quarter-3d/vo/l3.wav"
+   ],
+   [
+    12.027000000000001,
+    "episodes/laundry-quarter-3d/vo/l4.wav"
+   ],
+   [
+    12.779000000000002,
+    "episodes/laundry-quarter-3d/vo/l5.wav"
+   ],
+   [
+    17.044999999999998,
+    "episodes/laundry-quarter-3d/vo/r.wav"
+   ],
+   [
+    19.255,
+    "episodes/laundry-quarter-3d/vo/l7.wav"
+   ]
+  ],
+  "swoosh_swaps": true,
+  "swoosh_gain": 0.25
+ },
+ "out": "episodes/laundry-quarter-3d/laundry-quarter-3d-v1.mp4"
+}

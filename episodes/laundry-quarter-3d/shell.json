@@ -1,0 +1,1 @@
+{"fps": 25, "dur": 22.7, "seed": 301, "cup_colors": ["#3A86FF", "#FFBE0B", "#FB5607"], "prize": "coin", "prize_cup": 1, "wood": "episodes/laundry-quarter-3d/wood.jpg", "drop": [2.4770000000000003, 3.677], "swaps_from": 3.977, "swaps_to": 11.977, "d0": 0.7, "d1": 0.32, "reveal_t": 16.89, "out_dir": "/tmp/claude-0/r/laundry-quarter-3d", "res_pct": 50, "samples": 12}

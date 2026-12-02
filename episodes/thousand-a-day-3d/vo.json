@@ -1,0 +1,13 @@
+{
+ "voice": "Puck",
+ "style": "Say this like an energetic young American guy hosting a viral would-you-rather Short, punchy and a little smug",
+ "lines": {
+  "a": "Would you rather get a thousand dollars a day, for a whole year...",
+  "b": "or one penny that doubles every day, for twenty-five days?",
+  "c": "Comment A or B. Quick.",
+  "d20": "Day twenty. Five thousand bucks.",
+  "d24": "Day twenty-four. Eighty-three thousand...",
+  "d25": "Day twenty-five.",
+  "end": "A hundred sixty-seven thousand. The thousand a day wins. Three hundred sixty-five K. Gotcha."
+ }
+}

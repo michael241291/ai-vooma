@@ -2,7 +2,7 @@
 lights come back, viewers comment 1-6, then the changed box hops for the reveal.
 
 Usage: python3 engine/memory3d.py episodes/<id>/memory.json [--preview 0,140,300]
-memory.json: fps, dur, seed, colors (6 box colors), ribbon, changed (index 0-5 or -1), new_color, table (texture),
+memory.json: fps, dur, seed, style ('gift' default or 'package' = shipping boxes, colour = tape), cardboard, colors (6 box colors), ribbon, changed (index 0-5 or -1), new_color, table (texture),
              t_dark0, t_dark1, reveal_t, out_dir, res_pct, samples
 Writes frames + layout.json (box screen positions, answer 1-6).
 """
@@ -60,7 +60,9 @@ def mat(name, col, rough=0.45, coat=0.0, metal=0.0):
 
 def cube(loc, size, material, parent=None, bevel=0.02):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.object
-    o.scale = size; bpy.ops.object.transform_apply(scale=True)
+    # apply the scale only: with the default arguments the location got baked into the mesh too, so parented parts
+    # ended up at twice their offset (gift lids/ribbons floated, package labels flew off the boxes)
+    o.scale = size; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bevel:
         b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 3
     o.data.materials.append(material)
@@ -113,10 +115,28 @@ def gift(name, x, y, s, col, ribbon=rib_m):
     return root
 
 
+card_m = mat('cardboard', C.get('cardboard', '#B98B5A'), 0.8)
+label_m = mat('label', '#F4F1EA', 0.6)
+
+
+def package(name, x, y, s, col, ribbon=None):
+    """Shipping box: cardboard body, one coloured tape band over the top, white shipping label."""
+    bpy.ops.object.empty_add(location=(x, y, 0)); root = bpy.context.object; root.name = name
+    tape = mat(name + '_t', col, 0.35, coat=0.4)
+    h = 0.8 * s; wdt = 1.0 * s
+    cube((0, 0, h / 2), (wdt, wdt * 0.9, h), card_m, root, bevel=0.015)
+    cube((0, 0, h / 2 + 0.006), (wdt * 1.012, 0.26 * s, h + 0.014), tape, root, bevel=0.004)
+    cube((-0.2 * s, 0.24 * s, h), (0.36 * s, 0.2 * s, 0.03), label_m, root, bevel=0)
+    cube((0.22 * s, -0.26 * s, h), (0.2 * s, 0.13 * s, 0.03), tape, root, bevel=0)
+    root.rotation_euler = (0, 0, rng.uniform(-0.25, 0.25))
+    return root
+
+
+make = package if C.get('style') == 'package' else gift
 boxes = []
 for i, (x, y, s) in enumerate(slots):
-    boxes.append(gift(f'box{i}', x, y, s, cols[i]))
-alt = gift('box_alt', slots[changed][0], slots[changed][1], slots[changed][2], new_col, ribbon=gold)
+    boxes.append(make(f'box{i}', x, y, s, cols[i]))
+alt = make('box_alt', slots[changed][0], slots[changed][1], slots[changed][2], new_col, ribbon=gold)
 alt.rotation_euler = boxes[changed].rotation_euler.copy()
 
 # lights

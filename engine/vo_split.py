@@ -15,10 +15,11 @@ m = WhisperModel('base.en', device='cpu', compute_type='int8')
 segs, _ = m.transcribe(audio, word_timestamps=True)
 words = [(w.start, w.end, re.sub(r'[^a-z0-9]', '', w.word.lower())) for s in segs for w in s.words]
 norm = lambda t: [re.sub(r'[^a-z0-9]', '', x.lower()) for x in t.split() if re.sub(r'[^a-z0-9]', '', x.lower())]
-NUM = {'twenty': '20', 'twelve': '12', 'twentyeight': '28'}
+NUM = {'one': '1', 'two': '2', 'three': '3', 'four': '4', 'five': '5', 'six': '6', 'seven': '7', 'eight': '8', 'nine': '9',
+       'ten': '10', 'twelve': '12', 'twenty': '20', 'twentyeight': '28'}
 def same(a, b):
-    b = NUM.get(b, b)
-    return a == b or (len(b) >= 4 and a.startswith(b[:4]))
+    # Whisper writes some numbers as digits ("6 packages"), the script spells them out
+    return a == b or a == NUM.get(b) or (len(b) >= 4 and a.startswith(b[:4]))
 starts, pos = [], 0
 for k in keys:
     lw = norm(spec['lines'][k])
