@@ -1223,7 +1223,7 @@
    "id": "sleepy-race-3d",
    "scheduled": "2026-12-07T19:00+07:00",
    "zernio_post_id": "6b0fabc64f68526fd022c9ec",
-   "buffer_fb_post_id": "PENDING (Buffer 10-post limit)",
+   "buffer_fb_post_id": "6b10b3a39016108ad108b77b",
    "narrated": true,
    "format": "3d"
   },
@@ -1231,7 +1231,7 @@
    "id": "porch-package-memory-3d",
    "scheduled": "2026-12-08T07:00+07:00",
    "zernio_post_id": "6b0fb69282aba0d1d3abf267",
-   "buffer_fb_post_id": "PENDING (Buffer 10-post limit)",
+   "buffer_fb_post_id": "6b10b3a4b5555591edafb0fe",
    "narrated": true,
    "format": "3d"
   },
