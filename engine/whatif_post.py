@@ -67,7 +67,7 @@ def plan(ep_id):
     keys.append([dur, E['h0'] * 2 ** E['steps']])
     tl = dict(id=ep_id, dur=dur, steps=steps, voice=voice, t_gag=round(t_gag, 3), t_end=round(t_end, 3), t_title_end=round(steps[0][0] + 0.35, 3))
     json.dump(tl, open(f'{ROOT}/episodes/{ep_id}/timeline.json', 'w'), indent=1)
-    cfg = dict(fps=FPS, dur=dur, hero=E['hero'], keys=keys, pops=pops, out_dir=f'{TMP}/{ep_id}', res_pct=75, samples=8, seed=E['seed'])
+    cfg = dict(fps=FPS, dur=dur, hero=E['hero'], keys=keys, pops=pops, out_dir=f'{TMP}/{ep_id}', res_pct=60, samples=6, seed=E['seed'])
     json.dump(cfg, open(f'{ROOT}/episodes/{ep_id}/whatif.json', 'w'), indent=1)
     print(ep_id, 'dur', dur, 'steps end', steps[-1])
 

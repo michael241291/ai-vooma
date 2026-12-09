@@ -115,11 +115,11 @@ sh.visible_shadow = False
 
 # local ground: grass disk, road, sidewalks
 prim('cylinder', (0, 0, -0.05), (6000, 6000, 0.05), '#6DAA4E', WORLD, vertices=96)
-prim('cube', (0, 0, 0.0), (900, 4.0, 0.02), '#3B3F46', WORLD)          # road along x, in front of the hero line
+prim('cube', (0, 0, -0.02), (900, 4.0, 0.02), '#3B3F46', WORLD)          # road along x, in front of the hero line
 prim('cube', (0, 6.0, 0.03), (900, 2.0, 0.05), '#C9C2B6', WORLD)       # far sidewalk
 prim('cube', (0, -6.0, 0.03), (900, 2.0, 0.05), '#C9C2B6', WORLD)      # near sidewalk
 for x in range(-60, 61, 6):
-    prim('cube', (x, 0, 0.025), (1.4, 0.08, 0.01), '#F2F2F2', WORLD)    # lane dashes
+    prim('cube', (x, 1.6, 0.0006), (1.4, 0.06, 0.0006), '#F2F2F2', WORLD)    # lane dashes
 
 # city blocks behind the road (kept clear around the landmarks)
 CLEAR = [(-70, 33, 30), (-248, 116, 110), (-621, 290, 250)]
@@ -254,16 +254,33 @@ elif hero == 'mug':
     hp('cylinder', (0, 0, 0.45), (0.33, 0.33, 0.45), '#F5F1EA', vertices=48, m=mat('#F5F1EA', rough=0.25, coat=0.6))
     hp('cylinder', (0, 0, 0.87), (0.3, 0.3, 0.02), '#4B2A14', vertices=48, m=mat('#4B2A14', rough=0.15, coat=0.8))
     hp('torus', (0.36, 0, 0.47), (1, 1, 1), '#F5F1EA', rot=(math.pi / 2, 0, 0), major_radius=0.16, minor_radius=0.045)
-    hp('cube', (0, -0.335, 0.5), (0.2, 0.01, 0.09), '#E63946')                                       # red band logo
+    hp('cube', (0, -0.335, 0.5), (0.22, 0.01, 0.09), '#E63946')                                       # red band logo
+    bpy.ops.object.text_add(location=(0, -0.347, 0.5)); o = bpy.context.object
+    o.data.body = 'MONDAY'; o.data.size = 0.085; o.data.extrude = 0.003; o.data.align_x = 'CENTER'; o.data.align_y = 'CENTER'
+    o.rotation_euler = (math.pi / 2, 0, 0); o.data.materials.append(mat('#FFFFFF')); o.parent = HERO
     for k in range(3):  # steam puffs
         hp('uv_sphere', (-0.08 + k * 0.08, 0, 1.0 + k * 0.06), (0.07, 0.07, 0.07), '#FFFFFF', segments=10, ring_count=6,
            m=mat('#FFFFFF', rough=1.0))
-else:  # cash stack
-    for k in range(5):
-        hp('cube', (rng.uniform(-0.01, 0.01), rng.uniform(-0.01, 0.01), 0.1 + k * 0.2), (0.42, 0.19, 0.095), '#5FA35A',
-           m=mat('#5FA35A', rough=0.8))
-        hp('cube', (0, 0, 0.1 + k * 0.2), (0.08, 0.195, 0.097), '#F2E8CF')                         # paper band
-    hp('cube', (0, -0.192, 0.5), (0.3, 0.003, 0.45), '#7DBE76')
+else:  # cash stack: a brick of $1 bills, bill face on the front, paper edges striped on the sides
+    hp('cube', (0, 0, 0.5), (0.62, 0.3, 0.5), '#D8E8CC', m=mat('#D8E8CC', rough=0.9))
+    for k in range(1, 25):
+        z = k / 25
+        for sx in (-1, 1):
+            hp('cube', (sx * 0.621, 0, z), (0.002, 0.3, 0.004), '#9DB892')
+        hp('cube', (0, 0.301, z), (0.62, 0.002, 0.004), '#9DB892')
+    hp('cube', (0, -0.302, 0.5), (0.6, 0.004, 0.48), '#3E7A4A', m=mat('#3E7A4A', rough=0.7))      # bill border
+    hp('cube', (0, -0.306, 0.5), (0.54, 0.004, 0.42), '#A9CF9A', m=mat('#A9CF9A', rough=0.8))     # bill field
+    hp('cylinder', (0, -0.31, 0.5), (0.2, 0.004, 0.26), '#E9F2E1', rot=(math.pi / 2, 0, 0), vertices=32)  # portrait oval
+    hp('cube', (0, -0.31, 0.16), (0.62, 0.006, 0.07), '#F4EBD0')                                     # paper band
+    def txt(body, loc, size, col):
+        bpy.ops.object.text_add(location=loc); o = bpy.context.object
+        o.data.body = body; o.data.size = size; o.data.extrude = 0.004; o.data.align_x = 'CENTER'; o.data.align_y = 'CENTER'
+        o.rotation_euler = (math.pi / 2, 0, 0); o.data.materials.append(mat(col)); o.parent = HERO
+    txt('$', (0, -0.318, 0.5), 0.36, '#2F6B3B')
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            txt('1', (sx * 0.44, -0.314, 0.5 + sz * 0.3), 0.16, '#2F6B3B')
+    txt('$1,000', (0, -0.318, 0.16), 0.1, '#7A5C1E')
 
 # ---------------- lights, sky ----------------
 bpy.ops.object.light_add(type='SUN', location=(0, 0, 10)); sun = bpy.context.object
@@ -329,7 +346,8 @@ for f in range(N):
     for p in pops:
         if 0.12 <= t - p < 0.5:
             shake = 0.025 * math.sin((t - p) * 70) * math.exp(-(t - p) * 7)
-    drift = Vector((0.25 * math.sin(t * 0.21), 0.0, 0.05 * math.sin(t * 0.33)))
+    t1 = pops[0] if pops else DUR
+    drift = Vector((0.0, 0.35 * (1 - ease(t / t1)), 0.0)) if t < t1 else Vector((0, 0, 0))  # slow push-in during the hook
     cam.location = CAM0 + drift + Vector((shake, 0, shake * 0.6)); cam.keyframe_insert('location', frame=f)
     tgt.location = TGT0; tgt.keyframe_insert('location', frame=f)
     # clip range follows the scale so the Earth and Moon do not z-fight
@@ -341,4 +359,30 @@ if '--preview' in sys.argv:
         sc.frame_set(f); sc.render.filepath = os.path.join(OUT, 'frames', f'prev_{f:04d}.png')
         bpy.ops.render.render(write_still=True)
 else:
-    sc.render.filepath = os.path.join(OUT, 'frames', ''); bpy.ops.render.render(animation=True)
+    # Only frames where something moves are rendered; held frames reuse the last rendered image.
+    t1 = pops[0] if pops else DUR
+    def live(f):
+        t = f / FPS
+        if f == 0 or t >= DUR - 0.05:
+            return True
+        if t < t1:
+            return f % 3 == 0
+        return any(-0.04 <= t - p < 0.5 for p in pops)
+    src = {}
+    last = 0
+    for f in range(N):
+        if live(f):
+            last = f
+        src[f] = last
+    json.dump(src, open(os.path.join(OUT, 'frame_src.json'), 'w'))
+    todo = sorted(set(src.values()))
+    print('UNIQUE', len(todo), 'of', N)
+    for f in todo:
+        dst = os.path.join(OUT, 'frames', f'{f:04d}.png')
+        if os.path.exists(dst) and os.path.getsize(dst) > 0:
+            continue
+        sc.frame_set(f); sc.render.filepath = dst; bpy.ops.render.render(write_still=True)
+    import shutil
+    for f, g in src.items():
+        if f != g:
+            shutil.copyfile(os.path.join(OUT, 'frames', f'{g:04d}.png'), os.path.join(OUT, 'frames', f'{f:04d}.png'))
