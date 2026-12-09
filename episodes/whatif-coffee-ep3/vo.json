@@ -1,0 +1,10 @@
+{
+ "voice": "Charon",
+ "style": "Say this as a dry, deadpan American male documentary narrator, calm and unimpressed, with tiny comic pauses",
+ "lines": {
+  "hook": "What if your coffee doubled with every single sip?",
+  "m1": "Taller than Mount Everest. Still tired.",
+  "m2": "Your coffee is in space.",
+  "end": "Still Monday. What should double next?"
+ }
+}

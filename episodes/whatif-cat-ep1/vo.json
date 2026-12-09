@@ -1,0 +1,10 @@
+{
+ "voice": "Charon",
+ "style": "Say this as a dry, deadpan American male documentary narrator, calm and unimpressed, with tiny comic pauses",
+ "lines": {
+  "hook": "What if your cat doubled in size every time it meowed?",
+  "m1": "Taller than Mount Everest. Still wants treats.",
+  "m2": "Officially in space.",
+  "end": "Nobody fed it. What should double next?"
+ }
+}

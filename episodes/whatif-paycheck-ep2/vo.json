@@ -1,0 +1,10 @@
+{
+ "voice": "Charon",
+ "style": "Say this as a dry, deadpan American male documentary narrator, calm and unimpressed, with tiny comic pauses",
+ "lines": {
+  "hook": "What if your paycheck doubled every single day?",
+  "m1": "Day fourteen. Sixteen million dollars. Rent still went up.",
+  "m2": "Day twenty. One billion dollars. Your money is in space.",
+  "end": "Landlord says it's still not enough. What should double next?"
+ }
+}

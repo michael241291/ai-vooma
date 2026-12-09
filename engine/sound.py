@@ -174,10 +174,45 @@ def syn_rustle(d=0.9):
     return fade(out, 0.01, 0.08)
 
 
+def syn_meow(d=0.55):
+    """Cartoon meow: a vowel-ish glide (formant-filtered saw) rising then falling."""
+    n = int(d * SR); t = np.arange(n) / SR; u = t / d
+    f0 = 520 + 380 * np.sin(np.pi * np.clip(u * 1.2, 0, 1)) - 160 * u
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    saw = sum(np.sin(ph * k) / k for k in range(1, 9))
+    form = np.sin(2 * np.pi * (900 + 700 * np.sin(np.pi * u)) * t) * 0.3 + 1.0
+    return saw * form * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.6 * 0.5
+
+
+def syn_slurp(d=0.4):
+    x = lowpass(noise(int(d * SR)), 0.25); n = len(x); u = np.arange(n) / n
+    return x * np.sin(np.pi * u) * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * u)) * 1.4
+
+
+def syn_cash():
+    a = syn_ding(); b = syn_ding()
+    out = np.zeros(int(0.5 * SR)); out[:len(a)] += a[:len(out)] * 0.7
+    k = int(0.08 * SR); m = min(len(b), len(out) - k); out[k:k + m] += resample(b, 1.26)[:m]
+    return out
+
+
+def syn_whoosh_up(d=0.5):
+    n = int(d * SR); u = np.arange(n) / n; x = noise(n)
+    y = np.zeros(n); a = 0.02; acc = 0.0
+    for i in range(n):
+        a = 0.02 + 0.5 * u[i]; acc += a * (x[i] - acc); y[i] = acc
+    return y * np.sin(np.pi * u) ** 1.5 * 1.6
+
+
+def syn_boom():
+    n = int(0.9 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * (55 - 20 * t) * t) * np.exp(-t * 5) + lowpass(noise(n), 0.05) * np.exp(-t * 8) * 0.8) * 0.9
+
+
 SYNTH = dict(pop=syn_pop, ding=syn_ding, thud=syn_thud, slide_up=lambda: syn_slide(True), slide_down=lambda: syn_slide(False),
              swoosh=syn_swoosh, purr_long=syn_purr, vacuum_long=syn_vacuum, static=syn_static, sparkle=syn_sparkle,
              crunch=syn_crunch, tick=syn_tick, wobble=syn_wobble, heartbeat=syn_heartbeat, gobble=syn_gobble,
-             rustle=syn_rustle)
+             rustle=syn_rustle, meow=syn_meow, slurp=syn_slurp, cash=syn_cash, whoosh_up=syn_whoosh_up, boom=syn_boom)
 
 
 def get_sfx(name, opts):
