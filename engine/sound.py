@@ -209,10 +209,28 @@ def syn_boom():
     return (np.sin(2 * np.pi * (55 - 20 * t) * t) * np.exp(-t * 5) + lowpass(noise(n), 0.05) * np.exp(-t * 8) * 0.8) * 0.9
 
 
+def syn_beep():
+    n = int(0.12 * SR); t = np.arange(n) / SR
+    return np.sign(np.sin(2 * np.pi * 1320 * t)) * 0.35 * np.minimum(1, (n - np.arange(n)) / 200)
+
+
+def syn_zap(d=0.6):
+    n = int(d * SR); t = np.arange(n) / SR
+    buzz = np.sign(np.sin(2 * np.pi * 110 * t + 3 * np.sin(2 * np.pi * 37 * t))) * 0.5
+    crack = noise(n) * (np.random.default_rng(3).random(n) > 0.985) * 3
+    return (buzz + crack + noise(n) * 0.3) * np.exp(-t * 2.5) * 0.8
+
+
+def syn_powerdown(d=0.8):
+    n = int(d * SR); t = np.arange(n) / SR
+    f = 900 * np.exp(-t * 4) + 40
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.5) * 0.6
+
+
 SYNTH = dict(pop=syn_pop, ding=syn_ding, thud=syn_thud, slide_up=lambda: syn_slide(True), slide_down=lambda: syn_slide(False),
              swoosh=syn_swoosh, purr_long=syn_purr, vacuum_long=syn_vacuum, static=syn_static, sparkle=syn_sparkle,
              crunch=syn_crunch, tick=syn_tick, wobble=syn_wobble, heartbeat=syn_heartbeat, gobble=syn_gobble,
-             rustle=syn_rustle, meow=syn_meow, slurp=syn_slurp, cash=syn_cash, whoosh_up=syn_whoosh_up, boom=syn_boom)
+             rustle=syn_rustle, meow=syn_meow, slurp=syn_slurp, cash=syn_cash, whoosh_up=syn_whoosh_up, boom=syn_boom, beep=syn_beep, zap=syn_zap, powerdown=syn_powerdown)
 
 
 def get_sfx(name, opts):
