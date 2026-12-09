@@ -1242,6 +1242,15 @@
    "buffer_fb_post_id": "6b115c742cb063da83e0a41a",
    "narrated": true,
    "format": "3d"
+  },
+  {
+   "id": "pip-phone-1pct",
+   "scheduled": "2026-12-10T07:00+07:00",
+   "zernio_post_id": "6b19647339656d5f66047b37",
+   "buffer_fb_post_id": "6b196474e73876e5f12cb9b0",
+   "narrated": false,
+   "format": "pip-blocky-3d",
+   "dur": 12
   }
  ]
 }
