@@ -29,7 +29,7 @@ def clock(parent=None):
 
 clocks = [clock() for _ in range(5)]
 SPOTS = [(-0.75, 3.05, 0.6), (-1.15, 2.0, 0.97), (-2.95, 2.3, 0.97), (-1.6, 3.0, 0.97), (-2.6, 1.6, 1.07)]
-cam = K.Cam((0.1, -0.9, 1.9), (-1.75, 2.3, 1.0), 23, 5.6)
+cam = K.Cam((-1.5, -0.35, 2.45), (-1.5, 2.8, 0.95), 24, 5.6)
 throw = K.box((0, 0, 0), (0.35, 0.22, 0.12), '#FFFFFF', bevel=0.05)
 
 
@@ -87,7 +87,7 @@ def update(t):
     cover.scale = (1, 1, 1) if not hide else (1.2, 1.4, 1.9)
     cover.rotation_euler = (0, 0, 0.02 * math.sin(t * 40) if hide else 0)
     sh = K.shake(t, 3.0, 3.6, 0.01) + K.shake(t, 6.0, 8.4, 0.008)
-    cam.set(loc=(0.1 + sh, -0.9, 1.9 + sh), look=(-1.7, 2.3, 1.05))
+    cam.set(loc=(-1.5 + sh, -0.35, 2.45 + sh), look=(-1.5, 2.8, 0.95))
 
 
 K.run(update, 12.0, OUT)
