@@ -56,7 +56,7 @@ def update(t):
         side = (0.0 if t < OPEN[i] else -0.45 * K.ease((t - OPEN[i] - 0.2) / 0.5))
         root.location = (BOX_AT[0] + side + shake_, BOX_AT[1], BOX_AT[2] + rise)
         if i == 0 and t < 2.6:   # Pip holds it up and shakes it
-            root.location = (BOX_AT[0] + shake_, BOX_AT[1] - 0.05, 0.25 + 0.05 * math.sin(t * 30) * (0.4 <= t < 1.6))
+            root.location = (-1.45 + shake_, 0.8, 0.25 + 0.05 * math.sin(t * 30) * (0.4 <= t < 1.6))
         if t >= OPEN[i]:
             u = min(1.0, (t - OPEN[i]) / 0.5)
             lid.location = (0.5 * u, -0.2 * u, size * 0.84 + 0.8 * math.sin(u * math.pi) * size + 0.0)
@@ -70,7 +70,7 @@ def update(t):
         s = K.path(t, [(8.6, 0.24), (8.85, 2.4), (9.0, 2.0), (10.8, 2.0), (11.05, 1.0)])
         huge.scale = (s, s, s); huge.location = (BOX_AT[0], BOX_AT[1] + 0.1, 0)
         if t >= 11.2:
-            huge.location = (BOX_AT[0], BOX_AT[1] - 0.05, 0.25 + 0.05 * math.sin(t * 30))
+            huge.location = (-1.45, 0.8, 0.25 + 0.05 * math.sin(t * 30))
     # --- scraps of wrapping paper ---
     for o, t0, dx, dy, spin in scraps:
         if t < t0 or t >= 11.15:
@@ -84,7 +84,7 @@ def update(t):
                       (7.0, 'angry'), (7.7, 'shock'), (8.6, 'panic'), (9.0, 'shock'), (10.6, 'neutral'), (11.1, 'happy')])
     loc = (-1.1, 0.9, 0.0); rx = 0.0; arms = (0.25, 0.25)
     if t < 2.6 or t >= 11.2:
-        arms = (0.25, 1.9); loc = (-0.95, 0.75, 0.0)
+        arms = (1.9, 0.25); loc = (-0.95, 0.75, 0.0)
     for o_ in OPEN:
         if o_ - 0.3 <= t < o_ + 0.2:
             arms = (2.0, 2.0)
