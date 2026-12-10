@@ -56,7 +56,7 @@ def update(t):
     face = K.step(t, [(0, 'angry'), (3.0, 'smug'), (3.6, 'happy'), (4.2, 'shock'), (4.8, 'angry'), (5.6, 'happy'),
                       (6.4, 'smug'), (7.0, 'happy'), (8.7, 'shock'), (9.0, 'panic'), (9.6, 'sleepy'), (11.3, 'angry')])
     # where Pip is and where the router is
-    loc = (1.3, 0.55, Z); rz = -0.6; arms = (0.25, 0.25); rx = 0.0; ry = 0.0
+    loc = (1.3, 0.55, Z); rz = 0.1; arms = (0.25, 0.25); rx = 0.0; ry = 0.0
     rloc = ROUTER_HOME; rrot = (0, 0, 0)
     stack = 0
     if 3.0 <= t < 4.2:                     # lifts the router overhead
