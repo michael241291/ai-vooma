@@ -34,7 +34,7 @@ newbox = K.empty((0, 0, 0))
 K.box((0, 0, 0.025), (0.6, 0.6, 0.05), '#D9B48F', newbox, bevel=0.005); K.text3d('PIZZA', (0, -0.31, 0.03), 0.08, '#C1121F', newbox)
 pip = K.Pip((1.0, 1.0, TOP))
 mate = K.Human((-2.6, 0.2, 0), shirt='#9B5DE5')
-cam = K.Cam((1.0, -2.1, 1.75), (0.35, 1.0, 1.15), 26, 6.0)
+cam = K.Cam((1.15, -2.2, 1.75), (0.55, 1.0, 1.15), 26, 6.0)
 SL_HOME = (PB[0] - 0.05, PB[1], TOP + 0.05)
 
 
@@ -100,7 +100,7 @@ def update(t):
     K.show(newbox, 10.1 <= t < 11.0)
     newbox.location = (PB[0], PB[1], TOP + 0.06 - 0.06 * K.ease((t - 10.1) / 0.3))
     sh = K.shake(t, 4.75, 5.0, 0.02)
-    cam.set(loc=(1.0 + sh, -2.1, 1.75 + sh), look=(0.35, 1.0, 1.15))
+    cam.set(loc=(1.15 + sh, -2.2, 1.75 + sh), look=(0.5, 1.0, 1.15))
 
 
 K.run(update, 12.0, OUT)

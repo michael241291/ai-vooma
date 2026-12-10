@@ -15,7 +15,7 @@ wav = os.path.splitext(mp4)[0] + '_mix.wav'
 music = {'mood': spec.get('mood', 'playful'), 'seed': spec.get('seed', 5), 'volume': 0.7, 'gain': spec.get('gain', [[0, 0.5], [dur, 0.5]])}
 sound.mix({'music': music, 'sfx': spec['sfx']}, dur, wav, seed=spec.get('seed', 5))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '25', '-i', f'{frames}/%04d.png', '-i', wav,
-                '-vf', 'scale=1080:1920:flags=lanczos', '-t', str(dur), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
+                '-vf', (spec['crop'] + ',' if spec.get('crop') else '') + 'scale=1080:1920:flags=lanczos', '-t', str(dur), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                 '-movflags', '+faststart', mp4], check=True)
 print(mp4)
