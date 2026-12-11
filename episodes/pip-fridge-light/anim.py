@@ -95,7 +95,7 @@ def update(t):
     if 4.25 <= t < 8.4:
         camin.set()
     else:
-        cam.set(loc=(-0.7, -1.7, 1.55), look=(-2.0, 0.8, 0.95))
+        cam.set(loc=(-0.7, -1.7, 1.55), look=(-1.55, 0.95, 1.05) if 9.5 <= t < 11.2 else (-2.0, 0.8, 0.95))
 
 
 K.run(update, 12.0, OUT)
