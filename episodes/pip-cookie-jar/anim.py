@@ -23,7 +23,7 @@ STACK_Z = [TOP + 0.11, TOP + 0.22 + 0.15, TOP + 0.52 + 0.06]
 mate = K.Human((-2.6, 0.0, 0), shirt='#1D3557')
 switch = K.box((-3.88, 0.3, 1.3), (0.02, 0.08, 0.12), '#FFFFFF')
 pip = K.Pip((0.4, 1.0, TOP))
-cam = K.Cam((0.6, -1.7, 1.75), (-0.6, 1.3, 1.45), 26, 6.0)
+cam = K.Cam((0.75, -2.1, 1.7), (-0.25, 1.2, 1.35), 24, 6.0)
 
 
 def update(t):
@@ -72,11 +72,11 @@ def update(t):
         jar.location = K.lerp((-1.18, 1.43, 1.97), (-0.9, 1.25, TOP + 0.7), u); jar.rotation_euler = (0, 2.8 + 0.34 * u, 0)
     # the roommate flips the lights on and takes a cookie
     if 8.8 <= t < 11.2:
-        mate.pose((0.4, 0.45, 0), 0.6, 'angry' if t < 10.0 else 'smug', arms=(-1.6 if t < 9.2 else -0.3, -0.5 if t >= 10.0 else 0.0))
+        mate.pose((0.5, 0.5, 0), 0.6, 'angry' if t < 10.0 else 'smug', arms=(-1.6 if t < 9.2 else -0.3, -0.5 if t >= 10.0 else 0.0))
     else:
         mate.pose((-4.6, 0.0, 0), 0, 'neutral')
     sh = K.shake(t, 7.0, 7.3, 0.03) + K.shake(t, 8.7, 8.95, 0.03)
-    cam.set(loc=(0.6 + sh, -1.7, 1.75 + sh), look=(-0.6, 1.3, 1.45))
+    cam.set(loc=(0.75 + sh, -2.1, 1.7 + sh), look=(-0.25, 1.2, 1.35))
 
 
 K.run(update, 12.0, OUT)
