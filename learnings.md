@@ -338,3 +338,7 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 
 - 2026-12-02: Buffer free plan allows only 10 scheduled posts per channel. With 2 posts/day, the FB queue holds ~5 days max; schedule FB reels in waves as older posts publish (YouTube via Zernio has no such limit).
 - 2026-12-02: Background bash is capped at 2 h; a full 8-video batch (~4,500 frames) needs ~4 relaunches. Render in chunks of 2-3 episodes per background run.
+
+- 2026-12-11: Pip blocky-3D format (12 s, no dialogue, loop) launched; EP1 got 1.25k views in 16 h (above the narrated-game average). Built engine/pip_kit.py so each episode is one short script.
+- 2026-12-11: QC every episode on a contact sheet before scheduling: 6 of 14 needed fixes (camera inside an object, Pip half off-frame, hook with Pip's face hidden). Check the first 3 s and the last 1 s especially.
+- 2026-12-11: Cropping in post cannot fix a subject cut off at the frame edge; re-render with the camera moved.
