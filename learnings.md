@@ -348,3 +348,4 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Dugaan: video gagal di detik pertama (pembuka Pip diam 2–3 detik, tanpa teks premis), 0 komentar karena tanpa pertanyaan, format terlalu sering ganti.
 - Aksi: Pip 16–17 Des diganti v2 (teks hook besar di atas sepanjang video, titik awal loop digeser ke aksi, pertanyaan di deskripsi). Bandingkan v2 vs v1 setelah 48 jam.
 - Aturan baru Pip: aksi di frame pertama, teks premis di layar, akhiri deskripsi dengan pertanyaan.
+- Batch 18–19 Des dibuat dengan aturan baru: 9 detik, aksi di frame pertama, teks hook dibakar (hook.sh), tema momen sehari-hari (social battery, cek kunci pintu, susah tidur jam 3, cek kulkas), pertanyaan di deskripsi. Bandingkan dengan rata-rata lama 1.270 views.

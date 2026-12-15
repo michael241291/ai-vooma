@@ -1403,6 +1403,46 @@
    "version": "v2",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/5804dbbd63fdb9df3f2bbd2bb83b24b85fa1bb5c/episodes/pip-cold-pillow/pip-cold-pillow-v2.mp4",
    "note": "v2 (15 Des): teks hook di layar, start loop digeser ke aksi, CTA pertanyaan di deskripsi"
+  },
+  {
+   "id": "pip-social-battery",
+   "scheduled": "2026-12-18T07:00+07:00",
+   "title": "My social battery at a party",
+   "format": "pip",
+   "version": "v2 (hook-first rules, 9 s)",
+   "zernio_post_id": "6b21619783b9df0e7b6cd501",
+   "buffer_fb_post_id": "6b2163ef18fe4cbf2e94a70f",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/2052cdda906068eefdc656f4d21ded2214210945/episodes/pip-social-battery/pip-social-battery-v2.mp4"
+  },
+  {
+   "id": "pip-door-lock",
+   "scheduled": "2026-12-18T19:00+07:00",
+   "title": "Did I lock the door?",
+   "format": "pip",
+   "version": "v2 (hook-first rules, 9 s)",
+   "zernio_post_id": "6b215a88517d156c13826e80",
+   "buffer_fb_post_id": "6b215d1f7c485ae5ee809daa",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/309cf55868ca73061bd803da07ad6f9dc60b6ee3/episodes/pip-door-lock/pip-door-lock-v2.mp4"
+  },
+  {
+   "id": "pip-3am",
+   "scheduled": "2026-12-19T07:00+07:00",
+   "title": "Trying to sleep at 3 AM",
+   "format": "pip",
+   "version": "v2 (hook-first rules, 9 s)",
+   "zernio_post_id": "6b215a894dcd3f85a95f289e",
+   "buffer_fb_post_id": "6b215aa2dd573595eddde0ac",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/309cf55868ca73061bd803da07ad6f9dc60b6ee3/episodes/pip-3am/pip-3am-v2.mp4"
+  },
+  {
+   "id": "pip-fridge-check",
+   "scheduled": "2026-12-19T19:00+07:00",
+   "title": "Checking the fridge every five minutes",
+   "format": "pip",
+   "version": "v2 (hook-first rules, 9 s)",
+   "zernio_post_id": "6b2168d37f919ec1a32f2d1b",
+   "buffer_fb_post_id": "6b2168d42b8294be757d9478",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/417d88302f8106a7646269c90f4bf6190efd5368/episodes/pip-fridge-check/pip-fridge-check-v2.mp4"
   }
  ]
 }
