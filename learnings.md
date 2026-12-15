@@ -342,3 +342,9 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - 2026-12-11: Pip blocky-3D format (12 s, no dialogue, loop) launched; EP1 got 1.25k views in 16 h (above the narrated-game average). Built engine/pip_kit.py so each episode is one short script.
 - 2026-12-11: QC every episode on a contact sheet before scheduling: 6 of 14 needed fixes (camera inside an object, Pip half off-frame, hook with Pip's face hidden). Check the first 3 s and the last 1 s especially.
 - 2026-12-11: Cropping in post cannot fix a subject cut off at the frame edge; re-render with the camera moved.
+
+## 15 Des 2026 — Diagnosis views mentok ~1.2k
+- 51 video (21 Nov–15 Des) hampir semua berhenti di 1.000–1.450 views, apa pun formatnya; Pip rata-rata 1.270 (setara format lain). Hanya socks 3.351, social battery 2.240, Pip snooze 2.723 yang tembus.
+- Dugaan: video gagal di detik pertama (pembuka Pip diam 2–3 detik, tanpa teks premis), 0 komentar karena tanpa pertanyaan, format terlalu sering ganti.
+- Aksi: Pip 16–17 Des diganti v2 (teks hook besar di atas sepanjang video, titik awal loop digeser ke aksi, pertanyaan di deskripsi). Bandingkan v2 vs v1 setelah 48 jam.
+- Aturan baru Pip: aksi di frame pertama, teks premis di layar, akhiri deskripsi dengan pertanyaan.
