@@ -1443,6 +1443,42 @@
    "zernio_post_id": "6b2168d37f919ec1a32f2d1b",
    "buffer_fb_post_id": "6b2168d42b8294be757d9478",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/417d88302f8106a7646269c90f4bf6190efd5368/episodes/pip-fridge-check/pip-fridge-check-v2.mp4"
+  },
+  {
+   "id": "why-lights-tangle",
+   "scheduled": "2026-12-20T07:00+07:00",
+   "title": "Why do Christmas lights tangle?",
+   "format": "pip-explainer",
+   "zernio_post_id": "6b24c6274ca26f5188633362",
+   "buffer_fb_post_id": "6b24c6281944729d88b01d4d",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/5ea4dfd926f2181e61215bc88d1ede0d21057002/episodes/why-lights-tangle/why-lights-tangle-v1.mp4"
+  },
+  {
+   "id": "pip-santa-cookies",
+   "scheduled": "2026-12-20T19:00+07:00",
+   "title": "Eating the cookies left for Santa",
+   "format": "pip",
+   "zernio_post_id": "6b24ba569e94927dec5c2719",
+   "buffer_fb_post_id": "6b24ba57c0c7ba1de178af38",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/9fdaa6f0a34a4add562d014ee9e52e8f12334376/episodes/pip-santa-cookies/pip-santa-cookies-v2.mp4"
+  },
+  {
+   "id": "why-phone-cold",
+   "scheduled": "2026-12-21T07:00+07:00",
+   "title": "Why your phone dies in the cold",
+   "format": "pip-explainer",
+   "zernio_post_id": "6b24cd458605fe1479dcd5f7",
+   "buffer_fb_post_id": "6b24cd4653ff05cb2906074c",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/12e78b3bc1f9168583fcb8d424332249c4303eaf/episodes/why-phone-cold/why-phone-cold-v1.mp4"
+  },
+  {
+   "id": "pip-grandma-socks",
+   "scheduled": "2026-12-21T19:00+07:00",
+   "title": "When grandma gets you socks again",
+   "format": "pip",
+   "zernio_post_id": "6b24cf9aeb59fee147483082",
+   "buffer_fb_post_id": "6b24cf9b4242b7afb62f9560",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f71601e2cb62b0bfb74af861aa3f6a5aabd46dc7/episodes/pip-grandma-socks/pip-grandma-socks-v2.mp4"
   }
  ]
 }

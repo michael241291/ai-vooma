@@ -349,3 +349,11 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Aksi: Pip 16–17 Des diganti v2 (teks hook besar di atas sepanjang video, titik awal loop digeser ke aksi, pertanyaan di deskripsi). Bandingkan v2 vs v1 setelah 48 jam.
 - Aturan baru Pip: aksi di frame pertama, teks premis di layar, akhiri deskripsi dengan pertanyaan.
 - Batch 18–19 Des dibuat dengan aturan baru: 9 detik, aksi di frame pertama, teks hook dibakar (hook.sh), tema momen sehari-hari (social battery, cek kunci pintu, susah tidur jam 3, cek kulkas), pertanyaan di deskripsi. Bandingkan dengan rata-rata lama 1.270 views.
+
+## 18 Des 2026 — Format baru: Pip Menjelaskan (07:00) + Pip Lucu (19:00)
+- v2 hook text (16–17 Des) tetap mentok ~950–1.200 views, komentar 0 → user memutuskan ganti format, tetap 2 video/hari.
+- Kebijakan YouTube "inauthentic content" (diperjelas 16 Jul 2026) menilai per channel: format template (cup game, memory test, marble race) dihentikan.
+- Explainer: fakta diverifikasi dulu (WebSearch), narasi Gemini TTS voice Charon (1 request/naskah), atempo 1.08, render STEP=2 (on twos), engine/explainer_post.py (VO + musik ducking + caption ASS Poppins 92, MarginV 250 supaya tidak menutupi wajah Pip). Kategori YouTube 27 (Education).
+- Gag: 9 s, hook.sh posisi top/low disesuaikan supaya tidak menutupi wajah tokoh.
+- Contact sheet kecil bisa menyesatkan soal framing: cek 1 frame ukuran penuh sebelum memutuskan render ulang.
+- Background bash dibatasi 2 jam dan tidak boleh di-restart setelah kena batas: lanjutkan render dengan perintah foreground `timeout 570` berulang (resumable).
