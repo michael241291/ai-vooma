@@ -1,0 +1,11 @@
+{"voice": "Charon",
+ "style": "Read this like a warm, curious American science narrator on a short animated video. Upbeat, clear, natural pace, a little playful",
+ "lines": {
+  "hook": "Your phone had forty percent. You stepped outside in the cold, and it just died. Why?",
+  "s1": "Your battery makes power by moving tiny lithium ions through a liquid inside it.",
+  "s2": "When it gets cold, that liquid gets thicker, and the ions slow way down.",
+  "s3": "Now the battery can't push out enough power, so its voltage drops.",
+  "s4": "Your phone sees the low voltage and shuts itself off to protect its parts. Even with charge left.",
+  "s5": "Good news: the charge isn't gone. Warm the phone up, and it comes right back.",
+  "end": "So keep it in an inside pocket. Pip learned the hard way."
+ }}

@@ -1,0 +1,11 @@
+{"voice": "Charon",
+ "style": "Read this like a warm, curious American science narrator on a short animated video. Upbeat, clear, natural pace, a little playful",
+ "lines": {
+  "hook": "You packed the Christmas lights perfectly. So why are they a knotted mess every December?",
+  "s1": "Two physicists in San Diego actually tested this. They dropped a string in a box and tumbled it, like clothes in a dryer.",
+  "s2": "Knots formed within ten seconds.",
+  "s3": "They did it over three thousand times. The longer the string, the more often it knotted.",
+  "s4": "Here's why. The string coils up, and the loose end weaves over and under the coils. That's a knot.",
+  "s5": "So wrap your lights tightly around something, so the end can't wander.",
+  "end": "Or, do what Pip does."
+ }}

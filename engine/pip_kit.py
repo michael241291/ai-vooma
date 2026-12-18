@@ -429,7 +429,8 @@ def run(update, dur, out):
         for f in frames:
             update(f / FPS); sc.render.filepath = os.path.join(out, 'frames', f'prev_{f:04d}.png'); bpy.ops.render.render(write_still=True)
         return
-    for f in range(n):
+    step = int(os.environ.get('STEP', 1))      # STEP=2: render on twos (explainers), post duplicates frames
+    for f in range(0, n, step):
         dst = os.path.join(out, 'frames', f'{f:04d}.png')
         if os.path.exists(dst) and os.path.getsize(dst) > 0:
             continue
