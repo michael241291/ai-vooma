@@ -227,16 +227,66 @@ def syn_powerdown(d=0.8):
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.5) * 0.6
 
 
-SYNTH = dict(pop=syn_pop, ding=syn_ding, thud=syn_thud, slide_up=lambda: syn_slide(True), slide_down=lambda: syn_slide(False),
+def syn_ring(d=1.0):
+    """Marimba-like phone ringtone, two little phrases."""
+    out = np.zeros(int(d * SR))
+    for i, n in enumerate((76, 80, 83, 80, 76, 80, 83, 88)):
+        tt = np.arange(int(0.28 * SR)) / SR; f = midi(n)
+        x = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * f * 3.93 * tt) * np.exp(-tt * 30)) * np.exp(-tt * 13)
+        if i * 0.115 + 0.28 < d:
+            place(out, x * 0.6, i * 0.115)
+    return out
+
+
+def syn_buzz(d=0.5):
+    """Phone vibrating on wood."""
+    tt = np.arange(int(d * SR)) / SR; x = np.sign(np.sin(2 * np.pi * 148 * tt)) * 0.5 + np.sin(2 * np.pi * 74 * tt)
+    x = x * (0.75 + 0.25 * np.sign(np.sin(2 * np.pi * 27 * tt)))
+    return fade(lowpass(x, 0.18), 0.01, 0.04) * 0.8
+
+
+def syn_knock():
+    out = np.zeros(int(0.75 * SR))
+    for st, g in ((0, 1), (0.17, 0.85), (0.36, 1.1)):
+        tt = np.arange(int(0.12 * SR)) / SR
+        place(out, g * (np.sin(2 * np.pi * 210 * tt) * np.exp(-tt * 45) + 0.6 * np.sin(2 * np.pi * 480 * tt) * np.exp(-tt * 80) + 0.4 * noise(len(tt)) * np.exp(-tt * 160)), st)
+    return out
+
+
+VOWELS = ((730, 1090, 2440), (530, 1840, 2480), (300, 870, 2240), (570, 840, 2410), (390, 1990, 2550))
+
+
+def syn_mumble(f0=260, n=4, rate=6.5, seed=1, size=1.0, up=False):
+    """Wordless cartoon babble: n syllables, formant-shaped harmonics. up = ends like a question. size > 1 = bigger body."""
+    r = np.random.default_rng(seed); step_ = 1 / rate; out = np.zeros(int((n * step_ + 0.15) * SR))
+    for i in range(n):
+        d = step_ * r.uniform(0.8, 1.15); m = int(d * SR); u = np.arange(m) / m
+        p = f0 * r.uniform(0.88, 1.16) * (1 + (0.35 * u if up and i == n - 1 else -0.10 * u)) * (1 + 0.012 * np.sin(2 * np.pi * 6 * u * d))
+        ph = 2 * np.pi * np.cumsum(p) / SR; a, b = VOWELS[r.integers(5)], VOWELS[r.integers(5)]; x = np.zeros(m)
+        for h in range(1, 26):
+            f = h * f0
+            if f > 5000:
+                break
+            g = sum(w * np.exp(-((f - (fa + (fb - fa) * u) / size) / (90 + 40 * k)) ** 2 / 2) for k, (fa, fb, w) in enumerate(zip(a, b, (1, 0.6, 0.25)))) + 0.05 / h
+            x += g * np.sin(h * ph)
+        env = np.minimum(1, u / 0.12) * np.minimum(1, (1 - u) / 0.25)
+        place(out, x * env * 0.7, i * step_)
+    return fade(out, 0.005, 0.06)
+
+
+SYNTH = dict(ring=syn_ring, buzz=syn_buzz, knock=syn_knock, mumble=syn_mumble,
+             pop=syn_pop, ding=syn_ding, thud=syn_thud, slide_up=lambda: syn_slide(True), slide_down=lambda: syn_slide(False),
              swoosh=syn_swoosh, purr_long=syn_purr, vacuum_long=syn_vacuum, static=syn_static, sparkle=syn_sparkle,
              crunch=syn_crunch, tick=syn_tick, wobble=syn_wobble, heartbeat=syn_heartbeat, gobble=syn_gobble,
              rustle=syn_rustle, meow=syn_meow, slurp=syn_slurp, cash=syn_cash, whoosh_up=syn_whoosh_up, boom=syn_boom, beep=syn_beep, zap=syn_zap, powerdown=syn_powerdown)
 
 
 def get_sfx(name, opts):
-    if name in SYNTH:
+    if name == 'mumble':
+        x = syn_mumble(**{k: v for k, v in opts.items() if k in ('f0', 'n', 'rate', 'seed', 'size', 'up')}); opts = {k: v for k, v in opts.items() if k != 'rate'}
+    elif name in SYNTH:
         fn = SYNTH[name]
-        x = fn(opts['dur']) if 'dur' in opts and name in ('purr_long', 'vacuum_long', 'static', 'swoosh', 'wobble', 'rustle') else fn()
+        x = fn(opts['dur']) if 'dur' in opts and name in ('purr_long', 'vacuum_long', 'static', 'swoosh', 'wobble', 'rustle', 'ring', 'buzz') else fn()
     else:
         x = load(name)
     if 'start' in opts:

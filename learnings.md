@@ -357,3 +357,12 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Gag: 9 s, hook.sh posisi top/low disesuaikan supaya tidak menutupi wajah tokoh.
 - Contact sheet kecil bisa menyesatkan soal framing: cek 1 frame ukuran penuh sebelum memutuskan render ulang.
 - Background bash dibatasi 2 jam dan tidak boleh di-restart setelah kena batas: lanjutkan render dengan perintah foreground `timeout 570` berulang (resumable).
+
+## 22 Des 2026: analisis channel + seri "Introvert Pip"
+- Views 22 Des: Pip social battery 3.616; explainer 926-1.140 (kulkas, jam 3 pagi, HP di suhu dingin, lampu Natal); jadi explainer tidak tembus. Teratas sepanjang masa: cup keys 4.355, "we need to talk" 3.770, social battery 3.616, kaus kaki 3.351, snooze 2.839. Empat dari lima = momen canggung sehari-hari yang langsung dikenali.
+- Stayed to watch (Studio): kaus kaki 56,5%, social battery 51,8%, snooze 45,2%, pintu 40,1%, kulkas 37,6%, jam 3 pagi 30,5%, cup game akhir 25,4% (1.303 views). Makin tinggi stayed, makin tinggi views. KOREKSI: "25,4% tapi 4.355 views" mencampur dua video cup game yang berbeda.
+- Kurva retensi social battery (Zernio): 151% di 20%, 100% di 75%, lalu jatuh 0,94 -> 0,66 di 1,3 detik terakhir. Ekor video terasa selesai = orang pergi. Aturan: kejutan terakhir di detik 8-9 dari 10, tidak ada jeda setelahnya, pose akhir menyambung ke frame 0.
+- Format baru: seri "Introvert Pip", 10 detik, meter besar terlihat sejak frame 0, tanpa narasi, 2-4 shot, minimal 1 pembalikan di tengah dan 1 di akhir. Tiap episode set, tokoh, dan alur berbeda supaya tidak jadi template.
+- Mesin: engine/pip2.py (set cosy_room, party_room, market; Pip2, Cat, Burst, topi, kacamata), engine/pip2_post.py + episodes/<id>/spec.py (meter, balon teks, guncangan, zoom, suara). sound.py: ring, buzz, knock, mumble (suara Pip tanpa kata).
+- Jangan pakai K.show(root, True) pada Pip2: semua mulut ikut tampil bertumpuk. Hanya sembunyikan.
+- Kotak render (box) harus memuat daun/topi pada pose tertinggi; kalau lolos, render tambahan dengan env EXTRA.

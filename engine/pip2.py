@@ -11,7 +11,7 @@ import pip_kit as K
 TEX2 = '/home/claude/pip_tex2'
 
 
-def setup(res=50, samples=24):
+def setup(res=60, samples=8, world='#26346B'):
     sc = K.setup(res=res, samples=samples)
     vs = sc.view_settings
     vs.view_transform = 'AgX'; vs.look = 'AgX - Medium High Contrast'; vs.exposure = 0.35
@@ -19,9 +19,9 @@ def setup(res=50, samples=24):
         vs.view_transform = 'Khronos PBR Neutral'; vs.look = 'None'; vs.exposure = 0.0
     except TypeError:
         pass
-    sc.cycles.max_bounces = 5; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 2
+    sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
     bg = sc.world.node_tree.nodes['Background']
-    bg.inputs['Color'].default_value = K.hexcol('#26346B'); bg.inputs['Strength'].default_value = 0.25
+    bg.inputs['Color'].default_value = K.hexcol(world); bg.inputs['Strength'].default_value = 0.25
     return sc
 
 
@@ -119,16 +119,16 @@ class Pip2:
             g = K.empty((0, 0, 0), e)                                   # gaze pivot
             ir = K.sphere((0, -0.052, 0), 0.062, parent=g, m=irm, seg=32); ir.scale = (1, 0.42, 1.05)
             pu = K.sphere((0, -0.066, 0), 0.038, parent=g, m=blk, seg=24); pu.scale = (1, 0.42, 1.05)
-            h1 = K.sphere((-0.024, -0.086, 0.028), 0.014, parent=g, m=hl); K.sphere((0.02, -0.086, -0.022), 0.007, parent=g, m=hl)
-            lid = K.empty((0, 0, 0), e); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.122, segments=40, ring_count=24); lo = bpy.context.object
+            h1 = K.sphere((-0.024, -0.080, 0.028), 0.014, parent=g, m=hl); h1.scale = (1, 0.4, 1); K.sphere((0.02, -0.080, -0.022), 0.007, parent=g, m=hl).scale = (1, 0.4, 1)
+            lsc = K.empty((0, 0, 0), e); lsc.scale = (1.0, 0.78, 1.12); lid = K.empty((0, 0, 0), lsc); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.122, segments=40, ring_count=24); lo = bpy.context.object
             import bmesh
             bm = bmesh.new(); bm.from_mesh(lo.data)
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_inner=True)
             bm.to_mesh(lo.data); bm.free()
             for p in lo.data.polygons:
                 p.use_smooth = True
-            so = lo.modifiers.new('t', 'SOLIDIFY'); so.thickness = 0.008
-            lo.scale = (1.0, 0.68, 1.12); lo.data.materials.append(lidm); lo.parent = lid
+            so = lo.modifiers.new('t', 'SOLIDIFY'); so.thickness = 0.006
+            lo.data.materials.append(lidm); lo.parent = lid
             brow = K.empty((0, -0.075, 0.16), e)
             b = puff((0, 0, 0), (0.15, 0.035, 0.036), soft('#5A2407', 0.6, name='p2brow'), brow, lv=2)
             self.eyes.append(dict(root=e, gaze=g, iris=ir, pupil=pu, lid=lid, brow=brow, sx=sx, ball=ball))
@@ -170,7 +170,7 @@ class Pip2:
             e['gaze'].rotation_euler = (-gaze[1] * 0.35, 0, gaze[0] * 0.45)
             e['iris'].scale = (pupil, 0.42, 1.05 * pupil); e['pupil'].scale = (pupil, 0.42, 1.05 * pupil)
             e['lid'].rotation_euler = (-1.15 + 1.75 * lid, 0, 0)          # tucked back when open
-            e['brow'].location = (0, -0.075, 0.155 + 0.05 * brow[0]); e['brow'].rotation_euler = (0, e['sx'] * brow[1], 0)
+            e['brow'].location = (0, -0.075, 0.150 + 0.028 * brow[0]); e['brow'].rotation_euler = (0, e['sx'] * brow[1], 0)
         for k, o in self.mouths.items():
             K.show(o, k == mouth)
         for a, eu in zip(self.arms, arms):
@@ -185,16 +185,16 @@ def area(loc, look, energy, col, size):
     return o
 
 
-def cosy_room(seed=4):
+def cosy_room(seed=4, wall='#17636B', panel='#1F7A80', c1='#C2406B', c2='#D14E79'):
     """Night living room. Couch seat top z=0.5 centred on x=0,y=0; camera on -Y."""
     rnd = random.Random(seed)
     K.box((0, 0, -0.05), (10, 10, 0.1), m=wood('#5A331C', '#8A5430', 2.0, 'floor'))
-    K.box((0, 1.6, 2), (10, 0.1, 5), m=soft('#17636B', 0.85, bump=0.08, bscale=200, name='wall'))
+    K.box((0, 1.6, 2), (10, 0.1, 5), m=soft(wall, 0.85, bump=0.08, bscale=200, name='wall'))
     for i in range(-6, 7):                                                         # panelled wainscot
-        K.box((i * 0.62, 1.53, 0.55), (0.52, 0.04, 0.95), m=soft('#1F7A80', 0.6, name='panel'), bevel=0.015)
+        K.box((i * 0.62, 1.53, 0.55), (0.52, 0.04, 0.95), m=soft(panel, 0.6, name='panel'), bevel=0.015)
     K.box((0, 1.52, 1.1), (10, 0.08, 0.06), m=soft('#2B8F93', 0.5, name='rail'), bevel=0.012)
     rug = soft('#F2E3C6', 0.95, bump=0.5, bscale=120, sheen=0.5, name='rug'); K.cyl((0, -0.9, 0.01), 1.6, 0.03, m=rug, verts=64)
-    couch = soft('#C2406B', 0.85, bump=0.25, bscale=170, sheen=0.6, name='couch'); couch2 = soft('#D14E79', 0.85, bump=0.25, bscale=170, sheen=0.6, name='couch2')
+    couch = soft(c1, 0.85, bump=0.25, bscale=170, sheen=0.6, name='couch'); couch2 = soft(c2, 0.85, bump=0.25, bscale=170, sheen=0.6, name='couch2')
     puff((0, 0.15, 0.2), (2.5, 1.0, 0.36), couch, crease=0.5)
     for sx in (-1, 1):
         puff((sx * 0.56, 0.02, 0.42), (1.1, 0.95, 0.26), couch2)
@@ -206,7 +206,7 @@ def cosy_room(seed=4):
     for x in (-1.39, -0.95, -0.51):
         K.box((x, 1.47, 1.75), (0.05, 0.06, 1.06), m=fr)
     for z in (1.24, 1.75, 2.26):
-        K.box((-0.95, 1.465, z), (0.96, 0.05, 0.05), m=fr)
+        K.box((-0.95, 1.45, z), (0.97, 0.05, 0.05), m=fr)
     for _ in range(26):
         K.sphere((-0.95 + rnd.uniform(-0.4, 0.4), 1.46, 1.75 + rnd.uniform(-0.45, 0.45)), rnd.uniform(0.008, 0.018), m=K.mat('#FFFFFF', 0.5, emit=2.0, name=None), seg=8)
     # lamp, right
@@ -231,3 +231,301 @@ def cosy_room(seed=4):
     area((-1.9, -1.4, 1.5), (0, 0, 0.7), 22, (0.45, 0.60, 1.0), 1.6)      # cool fill
     area((-0.9, 1.25, 2.3), (0, 0, 0.9), 75, (0.55, 0.72, 1.0), 0.7)      # moon rim
     return dict(lamp=lamp)
+
+
+# ---------------- acting: eased pose keys + automatic secondary motion ----------------
+ZERO = dict(x=0, y=0, z=0, rx=0, ry=0, rz=0, gx=0, gz=0, pupil=1, lid=0, br=0, ba=0, wide=1, lx=0, ly=0, lz=0, Rx=0, Ry=0, Rz=0, sq=0)
+
+
+def back(u, s=1.4):
+    """Ease-out with a small overshoot (snappy cartoon settle)."""
+    u = max(0.0, min(1.0, u)) - 1; return u * u * ((s + 1) * u + s) + 1
+
+
+class Act:
+    """keys: [(t, move_seconds, {pose changes}, mouth or None)]; each key starts at t and eases to its pose. Values persist."""
+
+    def __init__(self, char, keys, blinks=(), dur=10.0, shiver=()):
+        self.c = char; self.blinks = blinks; self.shiver = shiver
+        cur = dict(ZERO); self.k = []; mouth = 'smile'
+        for t, d, ch, m in keys:
+            cur = {**cur, **ch}; mouth = m or mouth; self.k.append((t, max(d, 1e-3), dict(cur), mouth))
+        # leaf: damped spring pushed by the body's sideways / vertical acceleration
+        n = int(dur * 25) + 2; self.leaf = [0.0] * n; a = v = 0.0; px = [self.at(i / 25) for i in range(n)]
+        for i in range(2, n):
+            ax = (px[i]['x'] - 2 * px[i - 1]['x'] + px[i - 2]['x']) * 625; az = (px[i]['z'] - 2 * px[i - 1]['z'] + px[i - 2]['z']) * 625
+            for _ in range(4):
+                v += (-260 * a - 9 * v - 5 * ax - 3 * az) * 0.01; a += v * 0.01
+            self.leaf[i] = max(-0.9, min(0.9, a))
+
+    def at(self, t):
+        prev = self.k[0][2]; out = prev; m = self.k[0][3]
+        for t0, d, p, mo in self.k:
+            if t < t0:
+                break
+            u = back((t - t0) / d); out = {q: out[q] + (p[q] - out[q]) * u for q in p}; m = mo
+        return {**out, 'mouth': m}
+
+    def pose(self, t):
+        p = self.at(t); lid = p['lid']
+        for b in self.blinks:
+            if abs(t - b) < 0.09:
+                lid = max(lid, 1.0 - abs(t - b) / 0.09 * 0.6)
+        sh = sum(a for t0, t1, a in self.shiver if t0 <= t < t1)
+        x = p['x'] + sh * math.sin(t * 95); br = 0.10 * math.sin(t * 2.6)
+        self.c.pose((x, p['y'], p['z']), rz=p['rz'], rx=p['rx'], ry=p['ry'] + 0.4 * sh * math.sin(t * 80), mouth=p['mouth'], gaze=(p['gx'], p['gz']),
+                    pupil=p['pupil'], lid=lid, brow=(p['br'], p['ba']), wide=p['wide'],
+                    arms=((p['lx'], p['ly'], p['lz']), (p['Rx'], p['Ry'], p['Rz'])), squash=p['sq'] + br, leaf=self.leaf[min(len(self.leaf) - 1, int(t * 25))])
+
+
+# ---------------- shots: one full plate per shot, then only the moving region ----------------
+def run_shots(update, shots, dur, out):
+    """shots: [dict(t0, cam=(loc, look, lens, fstop), box=(left, right, bottom, top) in 0..1)]. Writes plate_<i>.png and f/%04d.png crops."""
+    import json
+    import sys
+    sc = bpy.context.scene; os.makedirs(out + '/f', exist_ok=True); cams = []
+    if os.environ.get('FAST', '1') == '1':
+        for m in bpy.data.materials:                  # tiny bulbs glow but are not sampled as lamps (much faster)
+            if m.name.startswith(('sl', 'star', 'p2hl', 'fire')):
+                m.cycles.emission_sampling = 'NONE'
+    for s in shots:
+        c = K.Cam(*s['cam']); cams.append(c)
+    rd = sc.render; n = int(round(dur * 25)); json.dump(dict(dur=dur, shots=[dict(t0=s['t0'], box=s['box']) for s in shots]), open(out + '/shots.json', 'w'))
+
+    def shoot(f, full, dst):
+        t = f / 25; i = max(k for k, s in enumerate(shots) if t >= s['t0'] - 1e-6); update(t); sc.camera = cams[i].c
+        b = shots[i]['box']; rd.use_border = not full; rd.use_crop_to_border = not full
+        rd.border_min_x, rd.border_max_x, rd.border_min_y, rd.border_max_y = b
+        rd.filepath = dst; bpy.ops.render.render(write_still=True)
+    if os.environ.get('EXTRA'):                      # "shot:l,r,b,t;..." second small crop into f2/ (something poked out of the main box)
+        dn = os.environ.get('EXDIR', 'f2'); ta = float(os.environ.get('EXFROM', 0)); os.makedirs(f'{out}/{dn}', exist_ok=True); ex = {int(a.split(':')[0]): tuple(float(x) for x in a.split(':')[1].split(',')) for a in os.environ['EXTRA'].split(';')}
+        json.dump(ex, open(f'{out}/{dn}.json', 'w'))
+        for f in range(n):
+            i = max(k for k, s in enumerate(shots) if f / 25 >= s['t0'] - 1e-6); d = f'{out}/{dn}/{f:04d}.png'
+            if i in ex and f / 25 >= ta and not (os.path.exists(d) and os.path.getsize(d) > 0):
+                shots[i]['box'] = ex[i]; shoot(f, False, d)
+        return
+    if '--preview' in sys.argv:
+        for f in [int(x) for x in sys.argv[sys.argv.index('--preview') + 1].split(',')]:
+            shoot(f, True, f'{out}/prev_{f:04d}.png')
+        return
+    for i, s in enumerate(shots):
+        d = f'{out}/plate_{i}.png'
+        if not os.path.exists(d) or os.path.getsize(d) == 0:
+            shoot(int(math.ceil(s['t0'] * 25 - 1e-6)), True, d)
+    order = list(range(0, n, 2)) + list(range(1, n, 2))
+    for f in order:
+        d = f'{out}/f/{f:04d}.png'
+        if os.path.exists(d) and os.path.getsize(d) > 0:
+            continue
+        shoot(f, False, d)
+
+
+# ---------------- family + Christmas set ----------------
+def glasses(ch, col='#2B1B12'):
+    m = soft(col, 0.2, coat=1, name='gls')
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.128, minor_radius=0.011, major_segments=40, minor_segments=10); o = bpy.context.object
+        o.location = (sx * 0.13, -0.32, 0.40); o.rotation_euler = (math.pi / 2, 0, 0); o.scale = (1, 1.05, 1); o.data.materials.append(m); o.parent = ch.root
+
+
+def hair_bun(ch, col='#D8D3E3'):
+    m = soft(col, 0.7, bump=0.5, bscale=60, sheen=0.5, name='hair'); rnd = random.Random(4)
+    for ring, (z, rx, ry, k, s) in enumerate(((0.545, 0.27, 0.20, 13, 0.085), (0.61, 0.20, 0.15, 10, 0.09), (0.665, 0.09, 0.08, 5, 0.095))):   # permed curls
+        for i in range(k):
+            a = i / k * 2 * math.pi + ring * 0.4
+            if ring == 0 and math.sin(a) < -0.75:
+                continue
+            K.sphere((rx * math.cos(a), 0.03 + ry * math.sin(a), z + rnd.uniform(-.012, .012)), s * rnd.uniform(.9, 1.08), m=m, parent=ch.root, seg=20)
+
+
+def santa_hat(ch):
+    r = soft('#E5243B', 0.8, bump=0.3, bscale=120, sheen=0.5, name='hat'); w = soft('#FFFFFF', 0.95, bump=0.6, bscale=70, sheen=0.6, name='fluff')
+    h = K.empty((0.02, 0, 0.60), ch.root); h.rotation_euler = (0, 0.18, 0)
+    puff((0, 0, 0.02), (0.50, 0.42, 0.10), w, h, lv=2); K.cone((0.02, 0, 0.22), 0.20, 0.05, 0.36, m=r, parent=h, verts=32)
+    K.sphere((0.03, 0, 0.42), 0.065, m=w, parent=h, seg=20)
+
+
+def moustache(ch, col='#4A2C1A'):
+    m = soft(col, 0.8, name='mst')
+    for sx in (-1, 1):
+        puff((sx * 0.06, -0.285, 0.272), (0.14, 0.05, 0.045), m, ch.root, rot=(0, sx * 0.3, 0), lv=2)
+
+
+class Cat:
+    """Sleepy loaf cat facing -Y; pose(open 0..1)."""
+
+    def __init__(self, loc, col='#8D99AE', belly='#EDF2F4'):
+        self.root = K.empty(loc); r = self.root
+        m = soft(col, 0.9, bump=0.35, bscale=140, sheen=0.7, name='fur'); b = soft(belly, 0.9, bump=0.35, bscale=140, sheen=0.7, name='fur2'); pk = soft('#FF9EB5', 0.5, name='pink')
+        dk = soft('#1B1420', 0.3, name='cdk')
+        self.body = puff((0, 0.12, 0.20), (0.52, 0.66, 0.38), m, r); puff((0, -0.17, 0.13), (0.30, 0.14, 0.24), b, r, lv=2)
+        self.head = K.empty((0, -0.24, 0.40), r); h = self.head
+        puff((0, 0, 0), (0.42, 0.32, 0.33), m, h); puff((0, -0.15, -0.065), (0.19, 0.08, 0.11), b, h, lv=2); K.sphere((0, -0.198, -0.03), 0.02, m=pk, parent=h).scale = (1.3, 0.8, 0.8)
+        for sx in (-1, 1):
+            e = K.cone((sx * 0.13, 0, 0.18), 0.085, 0.012, 0.15, m=m, parent=h, verts=20); e.scale = (1, 0.6, 1); e.rotation_euler = (0, sx * 0.25, 0)
+            K.cone((sx * 0.13, -0.03, 0.172), 0.05, 0.008, 0.10, m=pk, parent=h, verts=16).scale = (1, 0.5, 1)
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.042, minor_radius=0.009, major_segments=24, minor_segments=8); o = bpy.context.object    # closed happy eye (lower half hidden in the fur)
+            o.location = (sx * 0.10, -0.155, 0.012); o.rotation_euler = (math.pi / 2, 0, 0); o.scale = (1, 0.75, 1); o.data.materials.append(dk); o.parent = h
+            lid = K.sphere((sx * 0.10, -0.135, -0.022), 0.052, m=m, parent=h, seg=20); lid.scale = (1.25, 0.62, 0.62)
+            puff((sx * 0.10, -0.24, 0.045), (0.13, 0.16, 0.09), b, r, lv=2)
+        self.tail = K.empty((0.24, 0.32, 0.10), r)
+        for i in range(6):
+            a = i * 0.42; K.sphere((0.05 + 0.20 * math.sin(a), -0.28 + 0.24 * math.cos(a) - 0.02 * i, 0.0), 0.062 - 0.004 * i, m=m, parent=self.tail, seg=16)
+
+    def pose(self, t):
+        b = 1 + 0.03 * math.sin(t * 3); self.body.scale = (b, 1, b); self.head.location = (0, -0.24, 0.40 + 0.006 * math.sin(t * 3)); self.tail.rotation_euler = (0, 0, 0.12 * math.sin(t * 2))
+
+
+def tree_big(loc, h=2.6, r=0.95, bulbs=54, seed=2):
+    x, y, z = loc; g = soft('#157A43', 0.85, bump=0.9, bscale=45, sheen=0.3, name='tr'); rnd = random.Random(seed); n = 5
+    K.cyl((x, y, z + 0.12), 0.09, 0.3, m=soft('#5C3A21', 0.8, name='trk'))
+    for k in range(n):
+        f = k / n; K.cone((x, y, z + 0.45 + f * (h - 0.6)), r * (1 - f * 0.82), r * (1 - f) * 0.25, h / n * 1.5, m=g, verts=40)
+    cols = ['#FF4D4D', '#FFC93C', '#5CE07B', '#5AB0FF', '#FF6AD5']
+    for i in range(bulbs):
+        f = (i + 0.5) / bulbs; a = i * 2.399; zz = z + 0.3 + f * (h - 0.6); rr = r * (1 - 0.86 * f) * 0.97
+        if math.sin(a) > 0.25:
+            continue
+        p = (x + rr * math.cos(a), y + rr * math.sin(a), zz)
+        if i % 3 == 0:
+            K.sphere(p, 0.062, m=soft(['#E5243B', '#F4B41A', '#F1F1F1'][i // 3 % 3], 0.12, coat=1, name=f'orn{i // 3 % 3}'), seg=20)
+        else:
+            K.sphere(p, 0.028, m=K.mat(cols[i % 5], 0.3, emit=10.0, name=f'sl{i % 5}'), seg=10)
+    K.cone((x, y, z + h + 0.12), 0.13, 0.0, 0.26, m=K.mat('#FFD23F', 0.3, emit=5, name='star'), verts=5)
+
+
+def gift2(loc, s, col, rib):
+    e = K.empty(loc); puff((0, 0, s[2] / 2), s, soft(col, 0.45, coat=0.3, name='g' + col), e, crease=0.75, lv=2); rm = soft(rib, 0.3, coat=0.6, name='r' + rib)
+    K.box((0, 0, s[2] / 2), (0.05, s[1] + 0.012, s[2] + 0.012), m=rm, parent=e); K.box((0, 0, s[2] / 2), (s[0] + 0.012, 0.05, s[2] + 0.012), m=rm, parent=e)
+    for sx in (-1, 1):
+        q = K.sphere((sx * 0.055, 0, s[2] + 0.035), 0.055, m=rm, parent=e, seg=16); q.scale = (1.1, 0.6, 0.6); q.rotation_euler = (0, -sx * 0.5, 0)
+    return e
+
+
+def party_room():
+    """Christmas party: tree behind x=0, fireplace left, quiet corner with a pouf at x=4."""
+    K.box((2, 0, -0.05), (14, 10, 0.1), m=wood('#5A331C', '#8A5430', 2.0, 'floor'))
+    K.box((2, 2.2, 2), (14, 0.1, 5), m=soft('#2A3F8F', 0.85, bump=0.08, bscale=200, name='wall'))
+    for i in range(-8, 15):
+        K.box((i * 0.62, 2.13, 0.5), (0.52, 0.04, 0.85), m=soft('#3650AD', 0.6, name='panel'), bevel=0.015)
+    K.box((2, 2.12, 1.0), (14, 0.08, 0.06), m=soft('#4862C4', 0.5, name='rail'), bevel=0.012)
+    rug = soft('#F2E3C6', 0.95, bump=0.5, bscale=120, sheen=0.5, name='rug'); K.cyl((0, -0.2, 0.01), 1.9, 0.03, m=rug, verts=64); K.cyl((4, 0, 0.01), 1.3, 0.03, m=soft('#C2406B', 0.95, bump=0.5, bscale=120, sheen=0.5, name='rug2'), verts=64)
+    tree_big((0.05, 1.35, 0))
+    st = soft('#EFE6DA', 0.8, bump=0.3, bscale=30, name='stone')
+    for sx in (-1, 1):
+        K.box((-1.75 + sx * 0.52, 1.95, 0.6), (0.26, 0.4, 1.2), m=st, bevel=0.02)
+    K.box((-1.75, 1.92, 1.28), (1.5, 0.5, 0.14), m=wood('#6B3E22', '#A8693C', 2.5, 'mantel'), bevel=0.02); K.box((-1.75, 2.1, 0.6), (0.9, 0.1, 1.2), m=soft('#1A1210', 0.9, name='soot'))
+    for i in range(7):
+        K.sphere((-2.0 + i * 0.08, 1.9, 0.22 + 0.10 * (i % 3)), 0.11, m=K.mat('#FF7A1A' if i % 2 else '#FFC93C', 0.5, emit=9.0, name=f'fire{i % 2}'), seg=14).scale = (0.7, 0.6, 1.6)
+    for i, c in enumerate(('#E5243B', '#2A9D8F', '#F4B41A')):
+        K.box((-2.2 + i * 0.42, 1.62, 1.02), (0.16, 0.06, 0.34), m=soft(c, 0.9, name='st' + c), bevel=0.03); K.box((-2.2 + i * 0.42, 1.61, 1.18), (0.18, 0.08, 0.08), m=soft('#FFFFFF', 0.95, name='fluff2'), bevel=0.02)
+    for x, y, s, c, r in ((-0.75, 0.75, (0.4, 0.36, 0.3), '#E5243B', '#FFE066'), (0.85, 0.8, (0.46, 0.4, 0.36), '#8338EC', '#FFFFFF'), (1.25, 0.65, (0.3, 0.3, 0.22), '#FFBE0B', '#E5243B')):
+        gift2((x, y, 0.02), s, c, r)
+    cols = ['#FF4D4D', '#FFC93C', '#4CD964', '#4DA3FF', '#FF6AD5']
+    for i in range(34):
+        K.sphere((-2.4 + i * 0.27, 2.05, 2.55 - 0.18 * math.sin((i % 8) / 8 * math.pi)), 0.038, m=K.mat(cols[i % 5], 0.3, emit=9.0, name=f'sl{i % 5}'), seg=10)
+    # quiet corner: window, pouf, lamp
+    K.box((3.55, 2.13, 1.75), (0.95, 0.03, 1.1), m=K.mat('#3C5FD0', 0.4, emit=1.8, name='night')); fr = soft('#F3EADB', 0.5, name='frame')
+    for x in (3.06, 3.55, 4.04):
+        K.box((x, 2.10, 1.75), (0.05, 0.06, 1.16), m=fr)
+    for z in (1.19, 1.75, 2.31):
+        K.box((3.55, 2.08, z), (1.05, 0.05, 0.05), m=fr)
+    K.cyl((4.95, 1.4, 0.7), 0.025, 1.4, m=soft('#C99A3B', 0.3, name='brass')); K.cone((4.95, 1.4, 1.5), 0.32, 0.2, 0.4, m=K.mat('#FFC27A', 0.7, emit=4.5, name='shade'), verts=40)
+    puff((4.0, 0.15, 0.17), (1.7, 1.0, 0.34), soft('#2EC4B6', 0.9, bump=0.3, bscale=150, sheen=0.6, name='pouf'))
+    for bx, w in ((0, 1.0), (4.0, 0.62)):
+        area((bx + 1.6, -2.2, 2.3), (bx, 0, 0.6), 80 * w, (1.0, 0.82, 0.62), 1.2)
+        area((bx - 1.9, -1.6, 1.6), (bx, 0, 0.6), 26, (0.5, 0.62, 1.0), 1.6)
+        area((bx - 0.6, 1.0, 2.6), (bx, 0, 0.7), 55, (0.7, 0.8, 1.0), 0.7)
+    f = K.point((-1.6, 1.3, 0.5), 30, (1.0, 0.5, 0.2)); f.data.shadow_soft_size = 0.3
+
+
+# ---------------- props shared by later episodes ----------------
+class Burst:
+    """Confetti / cereal burst: call pose(seconds since the pop); hidden when negative."""
+
+    def __init__(self, loc, n=40, cols=('#FF4D4D', '#FFC93C', '#5CE07B', '#5AB0FF', '#FF6AD5'), seed=1, ring=False, up=3.0, out=1.2, floor=0.05, size=0.045, front=0.5):
+        r = random.Random(seed); self.loc = loc; self.floor = floor; self.p = []
+        for i in range(n):
+            m = soft(cols[i % len(cols)], 0.5, name='bst' + cols[i % len(cols)])
+            if ring:
+                bpy.ops.mesh.primitive_torus_add(major_radius=size * 0.7, minor_radius=size * 0.32, major_segments=18, minor_segments=8); o = bpy.context.object; o.data.materials.append(m)
+            else:
+                o = K.box((0, 0, 0), (size, size * 1.5, 0.004), m=m)
+            a = r.uniform(0, 6.28); q = out * math.sqrt(r.random())
+            self.p.append((o, (q * math.cos(a), q * math.sin(a) * front - 0.15, up * r.uniform(0.6, 1.1)), [r.uniform(-9, 9) for _ in range(3)], r.uniform(0.5, 1) if not ring else 1.0))
+
+    def pose(self, t, g=5.5):
+        for o, (vx, vy, vz), w, dr in self.p:
+            K.show(o, t >= 0)
+            if t < 0:
+                continue
+            z = self.loc[2] + vz * t - g * dr * t * t / 2; z = max(self.floor, z); s = min(1, t / 0.06)
+            o.location = (self.loc[0] + vx * t, self.loc[1] + vy * t, z); o.rotation_euler = tuple(k * min(t, 1.6) for k in w); o.scale = (s, s, s)
+
+
+def party_hat(ch, c1='#FF4FA3', c2='#FFE066'):
+    h = K.empty((0.0, 0, 0.59), ch.root); K.cone((0, 0, 0.13), 0.13, 0.012, 0.28, m=soft(c1, 0.4, coat=0.4, name='ph1'), parent=h, verts=40)
+    K.sphere((0, 0, 0.28), 0.04, m=soft(c2, 0.8, bump=0.6, name='ph2'), parent=h, seg=16)
+    for i in range(9):
+        a = i * 2.4; f = (i + 0.7) / 10; rr = 0.13 * (1 - f) + 0.012 * f
+        K.sphere((rr * math.cos(a), rr * math.sin(a), 0.28 * f - 0.01), 0.018, m=soft(c2, 0.5, name='ph3'), parent=h, seg=12)
+    return h
+
+
+def bow_tie(ch, col='#E5243B'):
+    m = soft(col, 0.5, coat=0.3, name='bow')
+    for sx in (-1, 1):
+        puff((sx * 0.075, -0.265, 0.125), (0.13, 0.05, 0.10), m, ch.root, rot=(0, sx * 0.2, 0), lv=2)
+    K.sphere((0, -0.28, 0.125), 0.032, m=m, parent=ch.root, seg=16)
+
+
+def cap(ch, col='#E5243B'):
+    m = soft(col, 0.7, bump=0.2, bscale=150, sheen=0.3, name='cap'); h = K.empty((0, 0, 0.555), ch.root)
+    o = K.sphere((0, 0.02, 0), 0.27, m=m, parent=h, seg=40); o.scale = (1.0, 0.82, 0.62); puff((0, -0.25, 0.045), (0.40, 0.26, 0.05), m, h, rot=(0.10, 0, 0)); K.sphere((0, 0.02, 0.165), 0.025, m=m, parent=h, seg=12)
+
+
+def market(seed=8):
+    """Bright supermarket aisle: stocked shelf wall behind (y=1.7), shiny floor. Characters stand at z=0."""
+    r = random.Random(seed)
+    fl = soft('#E9EEF5', 0.18, coat=0.6, name='tile'); K.box((0, 0, -0.05), (12, 10, 0.1), m=fl)
+    for i in range(-9, 10):
+        K.box((i * 0.7, 0, 0.0012), (0.012, 10, 0.002), m=soft('#C7D0DD', 0.4, name='grout'))
+    for j in range(-6, 4):
+        K.box((0, j * 0.7, 0.0012), (12, 0.012, 0.002), m=soft('#C7D0DD', 0.4, name='grout'))
+    K.box((0, 2.35, 2), (12, 0.1, 5), m=soft('#1C8C7D', 0.8, name='mw')); sh = soft('#F7F7FB', 0.4, name='shelf'); tag = soft('#FFD23F', 0.5, name='tag')
+    cols = ['#FF5A5F', '#FFB400', '#3A86FF', '#8AC926', '#8338EC', '#FF7F11', '#00B4D8', '#F15BB5']
+    ms = [soft(c, 0.45, coat=0.25, name='pk' + c) for c in cols]; wh = soft('#FFFFFF', 0.5, name='lbl')
+    for k, z in enumerate((0.12, 0.72, 1.30, 1.88, 2.46)):
+        K.box((0, 1.95, z), (12, 0.7, 0.05), m=sh, bevel=0.008); K.box((0, 1.59, z), (12, 0.02, 0.09), m=sh)
+        x = -2.6
+        while x < 2.6 and z < 2.4:
+            kind = r.random(); w = r.uniform(0.17, 0.25); h = r.uniform(0.30, 0.42); m = r.choice(ms); cnt = r.choice((2, 3))
+            for _ in range(cnt):
+                if kind < 0.55:
+                    K.box((x + w / 2, 1.76, z + 0.025 + h / 2), (w * 0.94, 0.2, h), m=m, bevel=0.012); K.box((x + w / 2, 1.655, z + 0.025 + h * 0.55), (w * 0.62, 0.012, h * 0.32), m=wh)
+                elif kind < 0.8:
+                    K.cyl((x + w / 2, 1.76, z + 0.025 + h * 0.36), w * 0.44, h * 0.72, m=m, verts=28); K.cyl((x + w / 2, 1.76, z + 0.025 + h * 0.36), w * 0.45, h * 0.28, m=wh, verts=28)
+                else:
+                    K.cyl((x + w / 2, 1.76, z + 0.025 + h * 0.34), w * 0.38, h * 0.68, m=m, verts=24); K.cyl((x + w / 2, 1.76, z + 0.025 + h * 0.78), w * 0.17, h * 0.22, m=wh, verts=20)
+                x += w
+            K.box((x - w, 1.575, z), (0.13, 0.012, 0.06), m=tag); x += 0.05
+    for x in (-1.3, 1.3):
+        K.box((x, 0.6, 3.25), (0.25, 2.4, 0.05), m=K.mat('#FFFFFF', 0.4, emit=6, name='tube'))
+    area((1.5, -2.0, 2.4), (0, 0, 0.6), 75, (1.0, 0.90, 0.78), 1.2); area((-1.9, -1.6, 1.7), (0, 0, 0.6), 32, (0.65, 0.78, 1.0), 1.6)
+    area((0, 0.4, 3.0), (0, 1.8, 0.9), 30, (1.0, 0.97, 0.92), 1.8); area((-0.8, 1.35, 2.5), (0, 0, 0.8), 45, (0.75, 0.88, 1.0), 0.7)
+
+
+def chat_png(name, title, msgs, tex='/home/claude/pip_tex2'):
+    """Phone chat screen 540x940. msgs: [(mine?, [lines])], newest last."""
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 540, 940); c = cairo.Context(s); c.set_source_rgb(.95, .96, .99); c.paint()
+    c.rectangle(0, 0, 540, 130); c.set_source_rgb(.36, .25, .85); c.fill(); c.select_font_face('Poppins', 0, 1); c.set_font_size(60); c.set_source_rgb(1, 1, 1); c.move_to(40, 90); c.show_text(title)
+    y = 152
+    for mine, lines in msgs:
+        c.set_font_size(76); w = max(c.text_extents(l)[4] for l in lines) + 52; h = len(lines) * 84 + 44; x = 540 - w - 18 if mine else 18; r = 38
+        c.new_path(); c.arc(x + w - r, y + r, r, -1.571, 0); c.arc(x + w - r, y + h - r, r, 0, 1.571); c.arc(x + r, y + h - r, r, 1.571, 3.1416); c.arc(x + r, y + r, r, 3.1416, 4.712); c.close_path()
+        c.set_source_rgb(*((.18, .75, .42) if mine else (.80, .84, .93))); c.fill(); c.set_source_rgb(*((1, 1, 1) if mine else (.08, .08, .16)))
+        for i, l in enumerate(lines):
+            c.move_to(x + 28, y + 86 + i * 84); c.show_text(l)
+        y += h + 20
+    os.makedirs(tex, exist_ok=True); p = f'{tex}/chat_{name}.png'; s.write_to_png(p); return p
