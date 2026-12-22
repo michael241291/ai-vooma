@@ -1,5 +1,14 @@
 # Rutinitas otomatis AIVOOMA (sumber utama, selalu diperbarui)
 
+> **22 Des 2026 (PALING BARU, mengalahkan catatan format di bawah): kedua slot (07:00 dan 19:00 WIB) = seri "Introvert Pip".**
+> - Alasan: explainer mentok ~1.000 views, momen canggung sehari-hari 2.800-4.300. Durasi 10 detik, meter besar sejak frame 0, tanpa narasi (Pip hanya bergumam),
+>   satu pembalikan di tengah dan satu di detik 8-9, akhir menyambung ke frame 0. Tiap episode: set, tokoh, label meter, dan alur berbeda.
+> - Cara: `episodes/<id>/anim.py` (pakai engine/pip2.py) lalu `python3 anim.py <dir> --preview 4,60,...` (RES=30), LIHAT, render penuh (~45-60 menit, bisa dilanjutkan),
+>   tulis `spec.py` (meter, bubbles, shake, zoom, AUDIO), `python3 engine/pip2_post.py <dir> episodes/<id>`; stills: tambah argumen `0,60,120`.
+> - QC wajib: lembar kontak per 12 frame; cek seam di tepi box, daun/tangan terpotong, meter menutupi wajah, balon menunjuk mulut yang benar, balon pertama sudah terbuka di frame 0.
+> - Bandingkan stayed-to-watch dan retensi lewat Zernio 48 jam setelah tayang; target stayed >= 55%.
+> - Dijalankan dua render bersamaan = dua kali lebih lama. Jalankan satu per satu.
+
 > **STATUS 14 Nov 2026: channel aktif = Tiny Chaos (@tinychaosland), Buffer channel id 6af7ee0462b70b94b027acfe.**
 > AIVOOMA (6ae078d92f1f5ed648e86690) dijeda dan sudah dilepas dari Buffer: jangan disentuh. Konsep, pilar dan target
 > channel ada di `NEW-CHANNEL.md` (wajib dibaca tiap run). Nama "AIVOOMA" di bawah ini = channel aktif (Tiny Chaos).

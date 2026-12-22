@@ -1479,6 +1479,24 @@
    "zernio_post_id": "6b24cf9aeb59fee147483082",
    "buffer_fb_post_id": "6b24cf9b4242b7afb62f9560",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f71601e2cb62b0bfb74af861aa3f6a5aabd46dc7/episodes/pip-grandma-socks/pip-grandma-socks-v2.mp4"
+  },
+  {
+   "id": "intro-phone",
+   "scheduled": "2026-12-23T07:00+07:00",
+   "title": "When an unknown number calls you",
+   "format": "introvert-pip",
+   "zernio_post_id": "6b2a74f498c22f4ab78b54c2",
+   "buffer_fb_post_id": "6b2a74f625c10d342eeeac22",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/3e74f575f394546046270af2e93a13fa1ad75dbf/episodes/intro-phone/when-an-unknown-number-calls.mp4"
+  },
+  {
+   "id": "intro-family",
+   "scheduled": "2026-12-23T19:00+07:00",
+   "title": "Introverts at every family Christmas",
+   "format": "introvert-pip",
+   "zernio_post_id": "6b2a7eae90aff1ef8ce46431",
+   "buffer_fb_post_id": "6b2a7eb0f1249cda28293288",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/3c333d2d0af505a607b081dbf39635d943b90637/episodes/intro-family/introvert-at-family-christmas.mp4"
   }
  ]
 }
