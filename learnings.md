@@ -366,3 +366,5 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Mesin: engine/pip2.py (set cosy_room, party_room, market; Pip2, Cat, Burst, topi, kacamata), engine/pip2_post.py + episodes/<id>/spec.py (meter, balon teks, guncangan, zoom, suara). sound.py: ring, buzz, knock, mumble (suara Pip tanpa kata).
 - Jangan pakai K.show(root, True) pada Pip2: semua mulut ikut tampil bertumpuk. Hanya sembunyikan.
 - Kotak render (box) harus memuat daun/topi pada pose tertinggi; kalau lolos, render tambahan dengan env EXTRA.
+- Hati-hati membaca data: "momen sehari-hari" saja TIDAK cukup. Pintu 1.018, kulkas 1.003, jam 3 pagi 967, kue Santa 1.017, kaus kaki nenek 888. Yang di atas rata-rata dua kali berturut-turut hanya tema introvert/social battery (2.241 dan 3.616). Seri Introvert Pip = uji hipotesis itu, bukan hal yang sudah terbukti.
+- Tukar keputusan: kalau median 4 episode pertama (umur 48 jam) masih < 1.300, masalahnya bukan tema; ubah format, jangan tambah episode.

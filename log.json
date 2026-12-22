@@ -1497,6 +1497,24 @@
    "zernio_post_id": "6b2a7eae90aff1ef8ce46431",
    "buffer_fb_post_id": "6b2a7eb0f1249cda28293288",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/3c333d2d0af505a607b081dbf39635d943b90637/episodes/intro-family/introvert-at-family-christmas.mp4"
+  },
+  {
+   "id": "intro-store",
+   "scheduled": "2026-12-24T07:00+07:00",
+   "title": "Seeing someone you know at the store",
+   "format": "introvert-pip",
+   "zernio_post_id": "6b2a8e5809853e31c65ed4a5",
+   "buffer_fb_post_id": "6b2a8e5aa79ab3da20b64890",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/fae337a54289ad16431abe2df51f1fb15b1543fd/episodes/intro-store/when-you-see-someone-you-know.mp4"
+  },
+  {
+   "id": "intro-cancel",
+   "scheduled": "2026-12-24T19:00+07:00",
+   "title": "When your plans finally get cancelled",
+   "format": "introvert-pip",
+   "zernio_post_id": "6b2a9a2d2058ac08c7b4f70c",
+   "buffer_fb_post_id": "6b2a9a2e73c50221fe6e933b",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/900a3197d2e6dbb986fcf200088c1adb388be419/episodes/intro-cancel/when-your-plans-get-cancelled.mp4"
   }
  ]
 }

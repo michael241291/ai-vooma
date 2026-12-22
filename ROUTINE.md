@@ -1,7 +1,7 @@
 # Rutinitas otomatis AIVOOMA (sumber utama, selalu diperbarui)
 
 > **22 Des 2026 (PALING BARU, mengalahkan catatan format di bawah): kedua slot (07:00 dan 19:00 WIB) = seri "Introvert Pip".**
-> - Alasan: explainer mentok ~1.000 views, momen canggung sehari-hari 2.800-4.300. Durasi 10 detik, meter besar sejak frame 0, tanpa narasi (Pip hanya bergumam),
+> - Alasan: dua video bertema introvert/social battery dapat 2.241 dan 3.616; explainer DAN gag sehari-hari lain (pintu, kulkas, jam 3, kue Santa, kaus kaki nenek) sama-sama ~900-1.150. Ini taruhan dari sampel kecil: evaluasi setelah 4 episode. Durasi 10 detik, meter besar sejak frame 0, tanpa narasi (Pip hanya bergumam),
 >   satu pembalikan di tengah dan satu di detik 8-9, akhir menyambung ke frame 0. Tiap episode: set, tokoh, label meter, dan alur berbeda.
 > - Cara: `episodes/<id>/anim.py` (pakai engine/pip2.py) lalu `python3 anim.py <dir> --preview 4,60,...` (RES=30), LIHAT, render penuh (~45-60 menit, bisa dilanjutkan),
 >   tulis `spec.py` (meter, bubbles, shake, zoom, AUDIO), `python3 engine/pip2_post.py <dir> episodes/<id>`; stills: tambah argumen `0,60,120`.
