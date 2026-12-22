@@ -153,9 +153,9 @@ def show(o, on):
 class Pip:
     """Rounded orange block, face decals, stubby arms on pivots, a leaf on top. Height 0.5, feet at root."""
 
-    def __init__(self, loc=(0, 0, 0)):
+    def __init__(self, loc=(0, 0, 0), body='#FF8C1A', feet='#E0700A', leaf=True, tuft=None, name='pip'):
         self.root = empty(loc)
-        self.body_m = mat('#FF8C1A', 0.5, name='pipbody')
+        self.body_m = mat(body, 0.5, name=name + 'body')
         box((0, 0, 0.27), (0.5, 0.42, 0.46), parent=self.root, bevel=0.12, m=self.body_m)
         self.faces = {e: plane((0, -0.212, 0.3), 0.4, 0.4, imgmat(f'{TEX}/pip_{e}.png', alpha=True), parent=self.root) for e in EXPR}
         self.glow = plane((0, -0.2135, 0.3), 0.4, 0.4, imgmat(f'{TEX}/pip_shock.png', alpha=True, em=4.0), parent=self.root)
@@ -165,10 +165,14 @@ class Pip:
             box((sx * 0.04, 0, -0.08), (0.09, 0.09, 0.2), parent=p, bevel=0.03, m=self.body_m)
             self.arms.append(p)
         for sx in (-1, 1):
-            box((sx * 0.11, 0, 0.03), (0.11, 0.12, 0.08), '#E0700A', self.root, bevel=0.03)
+            box((sx * 0.11, 0, 0.03), (0.11, 0.12, 0.08), feet, self.root, bevel=0.03)
         self.leaf = empty((0, 0, 0.5), self.root)
-        box((0, 0, 0.05), (0.025, 0.025, 0.1), '#3A7D2C', self.leaf)
-        box((0.06, 0, 0.1), (0.14, 0.03, 0.07), '#6BCB3A', self.leaf, bevel=0.012, rot=(0, -0.5, 0))
+        if leaf:
+            box((0, 0, 0.05), (0.025, 0.025, 0.1), '#3A7D2C', self.leaf)
+            box((0.06, 0, 0.1), (0.14, 0.03, 0.07), '#6BCB3A', self.leaf, bevel=0.012, rot=(0, -0.5, 0))
+        if tuft:                                      # spiky hair tuft for other block characters
+            for k, (dx, h) in enumerate(((-0.08, 0.12), (0.0, 0.17), (0.08, 0.12))):
+                box((dx, 0, h / 2), (0.05, 0.05, h), tuft, self.leaf, bevel=0.015, rot=(0, dx * 3, 0))
         self.extra = {}
 
     def pose(self, t, loc, rz=0.0, face='neutral', rx=0.0, ry=0.0, squash=0.0, scale=1.0, arms=(0.25, 0.25), leaf=None,
@@ -435,3 +439,26 @@ def run(update, dur, out):
         if os.path.exists(dst) and os.path.getsize(dst) > 0:
             continue
         update(f / FPS); sc.render.filepath = dst; bpy.ops.render.render(write_still=True)
+
+
+class Meter:
+    """Readable on-screen meter: label above a bar that fills left to right; green -> yellow -> red.
+    Face it to camera with .root.rotation_euler; call set(level 0..1, blink=False)."""
+
+    def __init__(self, loc, label, w=0.6, h=0.13, name='meter', invert=False):
+        self.root = empty(loc); self.w = w; self.invert = invert
+        box((0, 0.01, 0), (w + 0.06, 0.03, h + 0.06), '#14213D', self.root, bevel=0.02)
+        box((0, 0.0, 0), (w, 0.03, h), '#3A3F5C', self.root)
+        self.fills = {c: box((0, -0.012, 0), (w, 0.02, h), parent=self.root, m=mat(hx, 0.3, emit=2.5, name=f'{name}{c}'))
+                      for c, hx in (('g', '#34C759'), ('y', '#FFD23F'), ('r', '#FF3B30'))}
+        self.label = text3d(label, (0, -0.02, h / 2 + 0.09), 0.1, m=mat('#FFFFFF', 0.3, emit=2.0, name=name + 'lb'), parent=self.root)
+        self.pct = text3d('0%', (w / 2 + 0.17, -0.02, -0.04), 0.09, m=mat('#FFFFFF', 0.3, emit=2.0, name=name + 'pc'), parent=self.root)
+
+    def set(self, level, blink=False):
+        level = max(0.0, min(1.0, level))
+        bad = level if not self.invert else 1 - level
+        col = 'g' if bad < 0.45 else ('y' if bad < 0.75 else 'r')
+        for c, o in self.fills.items():
+            show(o, c == col and not blink)
+            o.scale = (max(0.02, level), 1, 1); o.location = (-self.w / 2 * (1 - level), -0.012, 0)
+        self.pct.data.body = f'{int(round(level * 100))}%'
