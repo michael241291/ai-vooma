@@ -368,3 +368,9 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Kotak render (box) harus memuat daun/topi pada pose tertinggi; kalau lolos, render tambahan dengan env EXTRA.
 - Hati-hati membaca data: "momen sehari-hari" saja TIDAK cukup. Pintu 1.018, kulkas 1.003, jam 3 pagi 967, kue Santa 1.017, kaus kaki nenek 888. Yang di atas rata-rata dua kali berturut-turut hanya tema introvert/social battery (2.241 dan 3.616). Seri Introvert Pip = uji hipotesis itu, bukan hal yang sudah terbukti.
 - Tukar keputusan: kalau median 4 episode pertama (umur 48 jam) masih < 1.300, masalahnya bukan tema; ubah format, jangan tambah episode.
+
+## 24 Des 2026, 06:52 WIB: hasil awal Introvert Pip
+- family Christmas 1.202 views di umur ±10 jam (sudah di atas hampir semua video sejak 17 Des); unknown number 698 di ±22 jam (terendah). Belum 48 jam, retensi belum keluar.
+- Beda pembuka: family = tokoh lain + pertanyaan di balon sejak frame 0; telepon = Pip sendirian, tanpa kalimat. Hipotesis: orang lain menekan Pip + kalimat singkat di frame 0 menahan geseran. Bukan karena jam tayang: 19:00 lama rata-rata ±1.050.
+- Kulkas: yang bertahan menonton berulang (kurva 2,9 -> 1,1) tapi stayed cuma 37,6% dan views 1.004. Jadi rem utamanya di detik pertama, bukan di tengah video.
+- Penonton 10-23 Des (login): GB 31%, US ±8%. 
