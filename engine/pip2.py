@@ -344,6 +344,7 @@ def santa_hat(ch):
     h = K.empty((0.02, 0, 0.60), ch.root); h.rotation_euler = (0, 0.18, 0)
     puff((0, 0, 0.02), (0.50, 0.42, 0.10), w, h, lv=2); K.cone((0.02, 0, 0.22), 0.20, 0.05, 0.36, m=r, parent=h, verts=32)
     K.sphere((0.03, 0, 0.42), 0.065, m=w, parent=h, seg=20)
+    return h
 
 
 def moustache(ch, col='#4A2C1A'):
@@ -529,3 +530,73 @@ def chat_png(name, title, msgs, tex='/home/claude/pip_tex2'):
             c.move_to(x + 28, y + 86 + i * 84); c.show_text(l)
         y += h + 20
     os.makedirs(tex, exist_ok=True); p = f'{tex}/chat_{name}.png'; s.write_to_png(p); return p
+
+
+# ---------------- snowy street + falling words ----------------
+def snow_street(seed=3):
+    r = random.Random(seed); snow = soft('#F4F8FF', 0.75, bump=0.25, bscale=25, sheen=0.3, name='snow')
+    K.box((0, 0, -0.05), (16, 12, 0.1), m=snow)
+    K.box((0, 5.5, 3), (18, 0.1, 9), m=K.mat('#5DB7FF', 0.9, emit=0.75, name='sky'))
+    for x, y, s in ((-2.4, 3.4, 2.2), (0.4, 3.9, 2.9), (2.9, 3.4, 2.3)):
+        puff((x, y, 0.1), (s * 1.6, 1.6, s * 0.55), snow, lv=3)
+    wall = ('#FF7A59', '#FFC93C', '#7B61FF', '#2EC4B6')
+    for i, x in enumerate((-2.15, -0.75, 0.75, 2.15)):
+        h = (1.25, 1.0, 1.15, 1.3)[i]; K.box((x, 2.35, h / 2), (1.0, 0.8, h), m=soft(wall[i], 0.6, name=f'hw{i}'), bevel=0.02)
+        o = K.cone((x, 2.35, h + 0.28), 0.86, 0.02, 0.56, m=snow, verts=4); o.rotation_euler = (0, 0, math.pi / 4); o.scale = (1, 0.85, 1)
+        K.box((x - 0.24, 1.94, h * 0.62), (0.24, 0.03, 0.26), m=K.mat('#FFE08A', 0.4, emit=2.2, name='win')); K.box((x + 0.24, 1.94, h * 0.62), (0.24, 0.03, 0.26), m=K.mat('#FFE08A', 0.4, emit=2.2, name='win'))
+        K.box((x, 1.94, 0.24), (0.24, 0.04, 0.46), m=soft('#5A2E1A', 0.5, name='door'), bevel=0.02)
+    g = soft('#1F8A55', 0.85, bump=0.8, bscale=40, name='pine')
+    for x, y, s in ((-1.45, 1.35, 0.8), (1.5, 1.3, 0.9), (-2.7, 1.5, 1.0), (2.8, 1.5, 1.0)):
+        for k in range(3):
+            K.cone((x, y, s * (0.35 + 0.36 * k)), s * (0.42 - 0.10 * k), 0.02, s * 0.55, m=g, verts=32); K.cone((x, y, s * (0.52 + 0.36 * k)), s * (0.24 - 0.06 * k), 0.015, s * 0.24, m=snow, verts=32)
+    area((1.9, -2.4, 2.8), (0, 0, 0.6), 95, (1.0, 0.90, 0.76), 1.1); area((-2.2, -1.8, 1.8), (0, 0, 0.6), 34, (0.6, 0.78, 1.0), 1.8); area((-0.5, 1.2, 3.0), (0, 0.2, 0.8), 60, (0.9, 0.96, 1.0), 1.0)
+
+
+def word_png(name, lines, tex='/home/claude/pip_tex2', w=1000, h=560, ink=(.08, .08, .16)):
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s); c.select_font_face('Poppins', 0, 1); c.set_source_rgb(*ink); z = 400
+    while True:
+        c.set_font_size(z)
+        if max(c.text_extents(l)[4] for l in lines) < w * 0.94 and len(lines) * z * 1.08 < h * 0.98:
+            break
+        z -= 6
+    for i, l in enumerate(lines):
+        e = c.text_extents(l); c.move_to(w / 2 - e[4] / 2, h / 2 + (i - (len(lines) - 1) / 2) * z * 1.06 + z * 0.35); c.show_text(l)
+    os.makedirs(tex, exist_ok=True); p = f'{tex}/word_{name}.png'; s.write_to_png(p); return p
+
+
+def word_bubble(name, lines, w=0.62, h=0.36, col='#FFFFFF', ink=(.08, .08, .16)):
+    """3D speech bubble facing -Y, centre at origin."""
+    e = K.empty((0, 0, 0)); m = soft(col, 0.35, coat=0.6, name='wb' + col); puff((0, 0, 0), (w, 0.13, h), m, e, crease=0.35)
+    t = K.cone((-w * 0.22, 0, -h * 0.58), 0.075, 0.004, 0.17, m=m, parent=e, verts=24); t.rotation_euler = (math.pi, 0.35, 0); t.scale = (1, 0.7, 1)
+    K.plane((0, -0.0665, 0), w * 0.84, h * 0.80, K.imgmat(word_png(name, lines, w=1000, h=int(1000 * h * 0.80 / (w * 0.84)), ink=ink), alpha=True), rot=(math.pi / 2, 0, 0), parent=e)
+    return e
+
+
+def umbrella(col='#FF3B5C', col2='#FFFFFF'):
+    e = K.empty((0, 0, 0)); a = soft(col, 0.4, coat=0.4, name='um1'); b = soft(col2, 0.4, coat=0.4, name='um2'); n = 8
+    import bmesh
+    for i in range(n):
+        me = bpy.data.meshes.new('um'); bm = bmesh.new(); rows = []
+        for j in range(7):
+            ph = j / 6 * 1.25; rows.append([bm.verts.new((0.56 * math.sin(ph) / math.sin(1.25) * math.cos(t), 0.56 * math.sin(ph) / math.sin(1.25) * math.sin(t), 0.34 * (math.cos(ph) - math.cos(1.25)) / (1 - math.cos(1.25)) - 0.035 * (j == 6) * math.sin((k / 4) * math.pi) * -1)) for k in range(5) for t in [(i + k / 4) / n * 2 * math.pi]])
+        for j in range(6):
+            for k in range(4):
+                try:
+                    bm.faces.new((rows[j][k], rows[j][k + 1], rows[j + 1][k + 1], rows[j + 1][k]))
+                except ValueError:
+                    pass
+        bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('um', me); bpy.context.collection.objects.link(o); o.parent = e; me.materials.append(a if i % 2 else b)
+        for p in me.polygons:
+            p.use_smooth = True
+        s = o.modifiers.new('t', 'SOLIDIFY'); s.thickness = 0.012
+    K.cyl((0, 0, -0.10), 0.014, 0.9, m=soft('#3A2A1E', 0.4, name='umh'), parent=e); K.sphere((0, 0, 0.36), 0.025, m=b, parent=e, seg=12)
+    return e
+
+
+def headphones(ch, col='#1B1F3B', pad='#FF4FA3'):
+    h = K.empty((0, 0, 0.33), ch.root); m = soft(col, 0.3, coat=0.7, name='hp1'); p = soft(pad, 0.5, coat=0.3, name='hp2')
+    for i in range(23):
+        a = math.pi * i / 22; K.sphere((0.345 * math.cos(a), 0.02, 0.33 * math.sin(a) + 0.02), 0.032, m=m, parent=h, seg=14)
+    for sx in (-1, 1):
+        puff((sx * 0.335, 0.0, 0.03), (0.11, 0.25, 0.27), p, h, lv=3); puff((sx * 0.385, 0.0, 0.03), (0.06, 0.18, 0.20), m, h, lv=2)
+    return h

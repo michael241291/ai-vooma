@@ -68,6 +68,36 @@ def bubble(c, b, t):
     c.restore()
 
 
+def banner(c, b, t):
+    """Black pill caption: dict(t=(a, z), text=[lines], y=centre, size=)"""
+    a, z = b['t']
+    if not a <= t < z:
+        return
+    s = back((t - a) / .2) * (1 if t < z - .1 else max(.01, (z - t) / .1)); L = b['text']; size = b.get('size', 60); y = b.get('y', 545); lh = size * 1.18
+    c.save(); c.translate(540, y); c.scale(max(.01, s), max(.01, s)); c.translate(-540, -y)
+    c.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size)
+    w = max(c.text_extents(l)[4] for l in L) + 76; h = lh * len(L) + 40
+    rrect(c, 540 - w / 2, y - h / 2, w, h, 34); c.set_source_rgb(*b.get('fill', (.05, .05, .09))); c.fill()
+    for i, l in enumerate(L):
+        text(c, l, 540, y + (i - (len(L) - 1) / 2) * lh, size, fill=b.get('ink', (1, 1, 1)))
+    c.restore()
+
+
+def touch(c, b, t):
+    """Pulsing finger target: dict(t=(a, z), at=(x, y), r=, label=[lines]); a ring fills until z."""
+    a, z = b['t']
+    if not a <= t < z + .35:
+        return
+    x, y = b['at']; r = b.get('r', 110); f = min(1, (t - a) / (z - a)); al = 1 if t < z else 1 - (t - z) / .35; p = r * (1 + .05 * math.sin(t * 9)) * (1 + (0 if t < z else (t - z) * 1.6))
+    for k in range(2):
+        q = (t * .9 + k * .5) % 1; c.new_path(); c.arc(x, y, p * (1 + .45 * q), 0, 7); c.set_source_rgba(1, .84, .2, .55 * (1 - q) * al); c.set_line_width(10); c.stroke()
+    c.new_path(); c.arc(x, y, p, 0, 7); c.set_source_rgba(1, .30, .43, .92 * al); c.fill_preserve(); c.set_source_rgba(1, 1, 1, al); c.set_line_width(12); c.stroke()
+    c.new_path(); c.arc(x, y, p, -math.pi / 2, -math.pi / 2 + 2 * math.pi * f); c.set_source_rgba(1, .84, .2, al); c.set_line_width(20); c.stroke()
+    if t < z:
+        for i, l in enumerate(b['label']):
+            text(c, l, x, y + (i - (len(b['label']) - 1) / 2) * 52, 46)
+
+
 def main(rd, ep, only=None):
     ns = {}; exec(open(ep + '/spec.py').read(), ns); S, AU = ns['SPEC'], ns['AUDIO']; J = json.load(open(rd + '/shots.json')); dur = J['dur']; n = round(dur * FPS)
     shots = J['shots']; plates = [cv2.imread(f'{rd}/plate_{i}.png', cv2.IMREAD_COLOR) for i in range(len(shots))]; cache = {}; EX = {d: json.load(open(f'{rd}/{d}.json')) for d in ('f2', 'f3', 'f4') if os.path.exists(f'{rd}/{d}.json')}
@@ -106,7 +136,13 @@ def main(rd, ep, only=None):
         buf = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA); sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H, data=memoryview(buf).cast('B') if buf.flags['C_CONTIGUOUS'] else None, stride=W * 4); c = cairo.Context(sf)
         for bb in S.get('bubbles', []):
             bubble(c, bb, t)
-        meter(c, S, t); sf.flush(); im = cv2.cvtColor(buf, cv2.COLOR_BGRA2BGR)
+        for bb in S.get('banners', []):
+            banner(c, bb, t)
+        for bb in S.get('touch', []):
+            touch(c, bb, t)
+        if S.get('meter'):
+            meter(c, S, t)
+        sf.flush(); im = cv2.cvtColor(buf, cv2.COLOR_BGRA2BGR)
         if ff:
             ff.stdin.write(im.tobytes())
         else:
