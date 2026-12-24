@@ -374,3 +374,14 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Beda pembuka: family = tokoh lain + pertanyaan di balon sejak frame 0; telepon = Pip sendirian, tanpa kalimat. Hipotesis: orang lain menekan Pip + kalimat singkat di frame 0 menahan geseran. Bukan karena jam tayang: 19:00 lama rata-rata ±1.050.
 - Kulkas: yang bertahan menonton berulang (kurva 2,9 -> 1,1) tapi stayed cuma 37,6% dan views 1.004. Jadi rem utamanya di detik pertama, bukan di tengah video.
 - Penonton 10-23 Des (login): GB 31%, US ±8%. 
+
+## 24 Des 2026: bedah channel ramai (Apify, 1.000+ Shorts)
+- Pembanding terdekat: **pio the platypus** (@pio.the.platypus, dibuat 12 Jan 2026, 814 rb subs, 1 video/hari, 2D sederhana, durasi median 14 dtk). Median views/bulan: Feb 30 rb, Mei 77 rb, Jul 208 rb, Agu 646 rb, Sep 2,9 jt, Des 2,0 jt. Sejak awal sudah 30-76 rb/video, jadi titik awalnya tidak sama dengan kita (±1 rb).
+- Lonjakan terjadi saat format berubah (akhir Agu): sejak 1 Sep median "interaktif" 2,9 jt (65 video; khusus Protect/Save 7,3 jt dari 14), "Send this to a friend who..." 1,76 jt (32), relatable biasa 0,96 jt (16). Introvert di channel itu: 0,72 jt (di bawah median).
+- Protect/Save mulai jenuh: 25-44 jt di Sep, 1,4-2,2 jt pada 16-19 Des.
+- Public Nonsense (5 rb subs, median 34 rb): dua dari tiga video teratasnya bertema introvert (1,93 jt, 0,70 jt) karena ada taruhan absurd (zombie) + keluarga. "When you see someone you know at the store" di sana cuma 19 rb.
+- Lugan3d (median 10,6 jt) = satu identitas (anak mobil) + "X vs Y". BlobbyClips (median 9,8 jt) = Minecraft/gaming.
+- Channel baru kecil yang tembus: Thinkn't (303 subs) 673 rb "perfect shower temperature"; Awkward Toons (350 subs) 372 rb "Who forgot to mute?" (tebak 1-6); Goofy Theory 3,2 jt "Loud teens at the cinema".
+- Kesimpulan: kualitas gambar bukan rem utama (pio jauh lebih sederhana dari Pip). Yang kurang: alasan membagikan (kita 5 share dari 56 rb views) dan sesuatu untuk DILAKUKAN penonton di detik 0.
+- Alat: wulfcare/youtube-shorts-scraper cepat dan murah ($0,0005/Short); streamers/youtube-scraper + aiVideoDescription untuk isi per detik; thumbnail lewat i.ytimg.com/vi/<id>/oar2.jpg.
+- Update kita 09:58 WIB: family 1.560, telepon 887, supermarket 50 (umur 3 jam).
