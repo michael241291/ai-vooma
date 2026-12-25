@@ -1,5 +1,13 @@
 # Rutinitas otomatis AIVOOMA (sumber utama, selalu diperbarui)
 
+> **25 Des 2026 (PALING BARU, mengalahkan 22 Des): introvert = isi, bukan format. Rotasi 4 format, jangan format sama dua kali berturut-turut:**
+> 1. "Send this to a friend who ..." (contoh: episodes/send-survived, send-broke). 2. "Save Pip from ..." / penonton menolong (save-smalltalk).
+> 3. "Which one are you ...?" 4 kotak + nomor untuk komentar (which-party, post.py sendiri; termurah: 200 frame kecil, ±30 menit).
+> 4. Cerita Pip + orang lain yang menekan (intro-family). Hindari Pip sendirian dengan benda.
+> - Detik 0 WAJIB: kalimat ajakan (banners) + sesuatu untuk dilakukan (touch) atau konflik yang terbaca. Jangan buka dengan tokoh membelakangi kamera (intro-store cuma 86 views).
+> - Alat baru pip2_post.py: `banners`, `touch`, `fmt`/`max` untuk meter uang. pip2.py: snow_street, pastel_room, word_bubble, umbrella, headphones, piggy, pizza_slice.
+> - Izin user 25 Des: boleh membuat dan menjadwalkan video yang meningkatkan channel tanpa bertanya dulu.
+
 > **22 Des 2026 (PALING BARU, mengalahkan catatan format di bawah): kedua slot (07:00 dan 19:00 WIB) = seri "Introvert Pip".**
 > - Alasan: dua video bertema introvert/social battery dapat 2.241 dan 3.616; explainer DAN gag sehari-hari lain (pintu, kulkas, jam 3, kue Santa, kaus kaki nenek) sama-sama ~900-1.150. Ini taruhan dari sampel kecil: evaluasi setelah 4 episode. Durasi 10 detik, meter besar sejak frame 0, tanpa narasi (Pip hanya bergumam),
 >   satu pembalikan di tengah dan satu di detik 8-9, akhir menyambung ke frame 0. Tiap episode: set, tokoh, label meter, dan alur berbeda.
@@ -7,7 +15,7 @@
 >   tulis `spec.py` (meter, bubbles, shake, zoom, AUDIO), `python3 engine/pip2_post.py <dir> episodes/<id>`; stills: tambah argumen `0,60,120`.
 > - QC wajib: lembar kontak per 12 frame; cek seam di tepi box, daun/tangan terpotong, meter menutupi wajah, balon menunjuk mulut yang benar, balon pertama sudah terbuka di frame 0.
 > - Bandingkan stayed-to-watch dan retensi lewat Zernio 48 jam setelah tayang; target stayed >= 55%.
-> - Dijalankan dua render bersamaan = dua kali lebih lama. Jalankan satu per satu.
+> - Dua render bersamaan = dua kali lebih lama. Jalankan satu per satu.
 
 > **STATUS 14 Nov 2026: channel aktif = Tiny Chaos (@tinychaosland), Buffer channel id 6af7ee0462b70b94b027acfe.**
 > AIVOOMA (6ae078d92f1f5ed648e86690) dijeda dan sudah dilepas dari Buffer: jangan disentuh. Konsep, pilar dan target

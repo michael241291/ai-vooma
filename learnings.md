@@ -385,3 +385,8 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Kesimpulan: kualitas gambar bukan rem utama (pio jauh lebih sederhana dari Pip). Yang kurang: alasan membagikan (kita 5 share dari 56 rb views) dan sesuatu untuk DILAKUKAN penonton di detik 0.
 - Alat: wulfcare/youtube-shorts-scraper cepat dan murah ($0,0005/Short); streamers/youtube-scraper + aiVideoDescription untuk isi per detik; thumbnail lewat i.ytimg.com/vi/<id>/oar2.jpg.
 - Update kita 09:58 WIB: family 1.560, telepon 887, supermarket 50 (umur 3 jam).
+
+## 25 Des 2026, 05:09 WIB
+- Introvert Pip: family Christmas 2.761 (±41 jam, masih naik), cancelled 920 (±17 jam), telepon 913, supermarket 86 (±29 jam). Median < 1.300, jadi sesuai aturan 22 Des formatnya diganti, bukan ditambah.
+- Supermarket: pembuka = punggung tokoh lain + tidak ada kalimat. Terburuk sejak awal seri.
+- 25-26 Des = uji 4 video dengan 3 format baru. Bandingkan views, share, komentar umur 48 jam.

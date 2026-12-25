@@ -1515,6 +1515,33 @@
    "zernio_post_id": "6b2a9a2d2058ac08c7b4f70c",
    "buffer_fb_post_id": "6b2a9a2e73c50221fe6e933b",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/900a3197d2e6dbb986fcf200088c1adb388be419/episodes/intro-cancel/when-your-plans-get-cancelled.mp4"
+  },
+  {
+   "id": "send-survived",
+   "scheduled": "2026-12-25T07:00+07:00",
+   "title": "Send this to whoever survived family Christmas",
+   "format": "send-to-friend",
+   "zernio_post_id": "6b2da8be9f43e0aa5ba6854c",
+   "buffer_fb_post_id": "6b2da8bf855b530631185167",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/418b5f347d0b371aa98f304b794c57ea6dab4bf9/episodes/send-survived/send-this-survived-family-christmas.mp4"
+  },
+  {
+   "id": "save-smalltalk",
+   "scheduled": "2026-12-25T19:00+07:00",
+   "title": "Save Pip from small talk!",
+   "format": "interactive-save",
+   "zernio_post_id": "6b2dbb5f4bdcb2f3e660a7e6",
+   "buffer_fb_post_id": "6b2dbb612b0a8710749d0b56",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f9103f835acbd68247b6edfdc9486274451d1615/episodes/save-smalltalk/save-pip-from-small-talk.mp4"
+  },
+  {
+   "id": "which-party",
+   "scheduled": "2026-12-26T07:00+07:00",
+   "title": "Which one are you at a party?",
+   "format": "pick-one",
+   "zernio_post_id": "6b2dc2c5e8ff6e6e02ec7233",
+   "buffer_fb_post_id": "6b2dc2c7b153ef714df88cae",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/047ac68ac6b9b4dfdda365471ee5f443f0b2fdfa/episodes/which-party/which-one-are-you-at-a-party.mp4"
   }
  ]
 }
