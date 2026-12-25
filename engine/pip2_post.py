@@ -43,7 +43,7 @@ def meter(c, S, t):
         rrect(c, 957, 340, 24, 50, 10); c.set_source_rgb(1, 1, 1); c.fill()
     w = max(88, 798 * v); rrect(c, 141, 321, w, 88, 44); c.set_source_rgb(*col); c.fill()
     rrect(c, 165, 332, max(30, w - 48), 18, 9); c.set_source_rgba(1, 1, 1, .35); c.fill()
-    text(c, f'{int(round(v * 100))}%', 540, 365, 62, stroke=(0, 0, 0), sw=6); c.restore()
+    text(c, S['fmt'].format(v * S.get('max', 100)) if S.get('fmt') else f'{int(round(v * 100))}%', 540, 365, 62, stroke=(0, 0, 0), sw=6); c.restore()
 
 
 def bubble(c, b, t):

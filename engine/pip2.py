@@ -600,3 +600,34 @@ def headphones(ch, col='#1B1F3B', pad='#FF4FA3'):
     for sx in (-1, 1):
         puff((sx * 0.335, 0.0, 0.03), (0.11, 0.25, 0.27), p, h, lv=3); puff((sx * 0.385, 0.0, 0.03), (0.06, 0.18, 0.20), m, h, lv=2)
     return h
+
+
+# ---------------- pastel room + money props ----------------
+def pastel_room(wall='#FFB8C9', floor='#FFF1DC', stripe='#FFC7D5', table='#7BD3C6'):
+    """Bright candy-coloured wall with stripes and a round table; table top z=0.5 at the origin."""
+    K.box((0, 1.7, 2), (10, 0.1, 6), m=soft(wall, 0.85, name='pw')); K.box((0, 0, -0.05), (10, 8, 0.1), m=soft(floor, 0.5, coat=0.2, name='pfl'))
+    for i in range(-8, 9):
+        K.box((i * 0.5, 1.64, 2), (0.22, 0.02, 6), m=soft(stripe, 0.85, name='ps'))
+    K.box((0, 1.62, 0.12), (10, 0.05, 0.24), m=soft('#FFFFFF', 0.5, name='skirt'))
+    t = soft(table, 0.35, coat=0.5, name='tbl'); K.cyl((0, 0, 0.47), 1.15, 0.07, m=t, verts=72); K.cyl((0, 0, 0.22), 0.14, 0.5, m=soft('#FFFFFF', 0.4, name='leg'), verts=32)
+    K.box((0.75, 1.60, 1.55), (0.62, 0.05, 0.62), m=soft('#FFFFFF', 0.4, name='pf'), bevel=0.02); K.box((0.75, 1.57, 1.55), (0.50, 0.03, 0.50), m=soft('#8EC5FF', 0.6, name='pfi')); K.sphere((0.75, 1.55, 1.48), 0.13, m=soft('#FFD23F', 0.5, name='pfs'), seg=20).scale = (1, 0.12, 1)
+    area((1.6, -2.1, 2.5), (0, 0, 0.8), 80, (1.0, 0.92, 0.82), 1.2); area((-1.9, -1.7, 1.8), (0, 0, 0.8), 30, (0.75, 0.82, 1.0), 1.7); area((-0.4, 1.1, 2.8), (0, 0, 0.9), 45, (1.0, 0.95, 0.95), 0.8)
+
+
+def piggy(col='#FF7FA8', dark='#E85A88'):
+    e = K.empty((0, 0, 0)); m = soft(col, 0.25, coat=1, name='pig'); d = soft(dark, 0.3, coat=0.8, name='pigd'); k = soft('#2A1420', 0.2, name='pigk')
+    puff((0, 0, 0.23), (0.46, 0.52, 0.38), m, e); puff((0, -0.27, 0.22), (0.17, 0.09, 0.13), d, e, lv=2)
+    for sx in (-1, 1):
+        K.sphere((sx * 0.035, -0.318, 0.22), 0.016, m=k, parent=e, seg=12); K.sphere((sx * 0.12, -0.225, 0.315), 0.024, m=k, parent=e, seg=16)
+        o = K.cone((sx * 0.15, -0.12, 0.43), 0.06, 0.008, 0.11, m=d, parent=e, verts=20); o.rotation_euler = (0.2, sx * 0.3, 0)
+        for y in (-0.14, 0.14):
+            K.cyl((sx * 0.13, y, 0.04), 0.05, 0.09, m=d, parent=e, verts=24)
+    K.box((0, 0.02, 0.415), (0.15, 0.025, 0.02), m=k, parent=e); return e
+
+
+def pizza_slice():
+    e = K.empty((0, 0, 0)); c = K.cyl((0, 0, 0), 0.25, 0.035, m=soft('#FFC83D', 0.4, coat=0.3, name='chz'), parent=e, verts=3); c.scale = (0.85, 1.15, 1)
+    puff((0, -0.155, 0.01), (0.42, 0.075, 0.075), soft('#C97B35', 0.7, name='crust'), e, lv=2)
+    for x, y in ((-0.07, -0.05), (0.08, -0.03), (0.0, 0.08)):
+        K.cyl((x, y, 0.022), 0.042, 0.012, m=soft('#D93A2B', 0.45, name='pep'), parent=e, verts=24)
+    return e
