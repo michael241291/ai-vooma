@@ -1542,6 +1542,15 @@
    "zernio_post_id": "6b2dc2c5e8ff6e6e02ec7233",
    "buffer_fb_post_id": "6b2dc2c7b153ef714df88cae",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/047ac68ac6b9b4dfdda365471ee5f443f0b2fdfa/episodes/which-party/which-one-are-you-at-a-party.mp4"
+  },
+  {
+   "id": "send-broke",
+   "scheduled": "2026-12-26T19:00+07:00",
+   "title": "Send this to someone broke after Christmas",
+   "format": "send-to-friend",
+   "zernio_post_id": "6b2dcf1f1fda12d0a98efd4f",
+   "buffer_fb_post_id": "6b2dcf212b0a871074a30706",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/24068d7ba6fc89bb0903684cdd5718dcc64673f7/episodes/send-broke/send-this-broke-after-christmas.mp4"
   }
  ]
 }
