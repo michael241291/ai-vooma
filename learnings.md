@@ -390,3 +390,11 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Introvert Pip: family Christmas 2.761 (±41 jam, masih naik), cancelled 920 (±17 jam), telepon 913, supermarket 86 (±29 jam). Median < 1.300, jadi sesuai aturan 22 Des formatnya diganti, bukan ditambah.
 - Supermarket: pembuka = punggung tokoh lain + tidak ada kalimat. Terburuk sejak awal seri.
 - 25-26 Des = uji 4 video dengan 3 format baru. Bandingkan views, share, komentar umur 48 jam.
+
+## 29 Des 2026: evaluasi 72 video + uji format 25-26 Des
+- Uji format GAGAL: "Send this to" 54 dan 112 views, "Save Pip" 1.072, "Which one" 1.012. 0 share di keempatnya. Pola pio tidak pindah ke kita: ajakan "kirim ke teman" bekerja kalau sudah ada penggemar (814 rb), kita ±36 subs. Jangan pakai "Send this to" lagi.
+- 72 video: median 1.239; 49 video di 800-1.500; hanya 8 yang >= 2.000. Median turun: pertengahan Nov 1.457, akhir Des 963. Ganti format terus tidak menaikkan median.
+- 8 pemenang: cup keys 4.355, texting 3.776, social battery Pip 3.616, family Christmas 3.393, sock 3.351, snooze 2.839, social battery pertama 2.241, cat bakery 2.059. "Social battery terkuras di tengah orang" = 3 dari 3 tembus. "survived" (54) memakai baterai tapi MENGISI, tanpa orang lain.
+- Retensi awal ke akhir: family 2,17 -> 0,97 (terbaik); phone 1,91 -> 0,75; save 1,84 -> 0,69; cancel 1,82 -> 0,59; which 1,41 -> 0,33 (terburuk, format daftar membuat orang pergi).
+- 14-26 Des: 1 share, 2 komentar, +6/-3 subs. Jam tayang tidak berpengaruh (07:00 median 1.273, 19:00 median 1.230).
+- Slot 27, 28, 29 Des pagi kosong: tidak ada tugas terjadwal; pekerjaan hanya jalan saat chat aktif.
