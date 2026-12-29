@@ -1565,6 +1565,20 @@
    "title": "Introverts in every elevator",
    "format": "social-battery",
    "status": "SEDANG DIBUAT di chat utama, slot ini sudah dipesan"
+  },
+  {
+   "id": "battery-haircut",
+   "scheduled": "2026-12-30T19:00+07:00",
+   "title": "Telling the hairdresser \"I love it\"",
+   "format": "social-battery",
+   "status": "SEDANG DIRENDER oleh tugas harian, slot ini sudah dipesan"
+  },
+  {
+   "id": "battery-plane",
+   "scheduled": "2026-12-31T07:00+07:00",
+   "title": "Introverts in the middle seat",
+   "format": "social-battery",
+   "status": "SEDANG DIRENDER oleh tugas harian, slot ini sudah dipesan"
   }
  ]
 }
