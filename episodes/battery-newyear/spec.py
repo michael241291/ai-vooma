@@ -5,7 +5,7 @@ SPEC = dict(
              dict(t=(1.45, 2.68), text=["LET'S DANCE!"], at=(620, 600), tail=(930, 800), size=88, rot=.02),
              dict(t=(2.84, 4.6), text=['ONLY 3 MORE', 'HOURS!'], at=(560, 600), tail=(860, 800), size=86),
              dict(t=(5.05, 6.9), text=['HAPPY NEW YEAR', 'TO ME.'], at=(540, 590), tail=(590, 800), size=76),
-             dict(t=(8.55, 10.0), text=['WE BROUGHT', 'THE PARTY!'], at=(540, 540), tail=(250, 860), size=88, rot=-.02)],
+             dict(t=(8.55, 10.0), text=['WE BROUGHT', 'THE PARTY!'], at=(540, 572), tail=(235, 850), size=80, rot=-.02)],
     shake=[(3.72, 4.0, 9), (7.36, 7.6, 14), (7.82, 8.0, 10), (8.82, 9.3, 14)],
     zoom=[(0, 4.6, 1.0, 1.08, .48, .66), (4.6, 7.36, 1.0, 1.06, .5, .58), (8.82, 10, 1.0, 1.05, .5, .6)])
 PARTY = dict(mood='hoedown', seed=11, volume=1.5, gain=[(0, .8), (4.55, .9), (4.6, 0, 'step'), (8.55, 0), (8.58, 1, 'step'), (10, 1)])

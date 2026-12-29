@@ -1558,6 +1558,13 @@
    "title": "Introverts on New Year's Eve",
    "format": "social-battery",
    "status": "SEDANG DIRENDER di chat utama, slot ini sudah dipesan"
+  },
+  {
+   "id": "battery-elevator",
+   "scheduled": "2026-12-30T07:00+07:00",
+   "title": "Introverts in every elevator",
+   "format": "social-battery",
+   "status": "SEDANG DIBUAT di chat utama, slot ini sudah dipesan"
   }
  ]
 }
