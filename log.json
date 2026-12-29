@@ -1573,9 +1573,11 @@
   {
    "id": "battery-haircut",
    "scheduled": "2026-12-30T19:00+07:00",
-   "title": "Telling the hairdresser \"I love it\"",
+   "title": "When you hate the haircut but say \"I love it\"",
    "format": "social-battery",
-   "status": "SEDANG DIRENDER oleh tugas harian, slot ini sudah dipesan"
+   "zernio_post_id": "6b332de65910712bd2a2dcc3",
+   "buffer_fb_post_id": "6b332def13c76ae062177d25",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f050e3a02d584760e826bd61b69a992a7833c79a/episodes/battery-haircut/introverts-at-the-hair-salon.mp4"
   },
   {
    "id": "battery-plane",

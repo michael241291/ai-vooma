@@ -28,7 +28,7 @@ A = P.Act(pip, [
     (1.50, .14, dict(gx=.85, gz=.35, pupil=.6, br=.5, rz=.06), 'o'), (1.85, .14, dict(ry=-.10, lid=.45, ba=.35, sq=.1), 'wobble'),
     (2.80, .10, dict(ry=0, lid=0, sq=-.55, z=SEAT + .05, gz=.95, gx=0, pupil=.45, br=1, rz=0), 'o'), (3.05, .16, dict(sq=.1, z=SEAT), None), (3.40, .12, dict(gx=-.8, gz=.3), None),
     (3.72, .12, dict(gx=.8), None), (3.98, .12, dict(gx=0, gz=0, pupil=.40, wide=1.14, br=.9, ba=.35, sq=-.15, Rx=-1.7, Rz=.2), 'grin'),
-    (4.92, .01, dict(x=X, y=-.10, z=0, sq=.1, wide=1, pupil=1, gx=-.7, gz=0, lid=.15, br=.2, ba=.1, Rx=-.2, Rz=0), 'flat'), (5.25, .12, dict(gx=.7), None), (5.60, .25, dict(gx=0, gz=.1, lid=.2, br=.4), 'smile'),
+    (4.90, .01, dict(x=X, y=-.10, z=0, sq=.1, wide=1, pupil=1, gx=-.7, gz=0, lid=.15, br=.2, ba=.1, Rx=-.2, Rz=0), 'flat'), (5.25, .12, dict(gx=.7), None), (5.60, .25, dict(gx=0, gz=.1, lid=.2, br=.4), 'smile'),
     (6.15, .4, dict(lid=1.0, ba=.05, sq=.2), 'smile'), (7.25, .10, dict(lid=0, gz=.9, pupil=.6, sq=0, br=.7), 'flat'),
     (7.80, .10, dict(sq=-.7, gz=1.0, pupil=.45, wide=1.08, br=1), 'o'), (8.05, .16, dict(sq=.15), None), (8.32, .22, dict(gx=.9, gz=.2, sq=0, x=X - .22), 'o'),
     (8.75, .14, dict(gx=0, gz=0, pupil=.42, wide=1.10, br=.6, ba=.35, sq=.05), 'wobble')], blinks=(.8, 5.45, 9.35), dur=DUR, shiver=((1.9, 2.8, .006), (4.0, 4.92, .008), (7.3, 7.8, .012), (8.8, 10, .006)))
