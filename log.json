@@ -1551,6 +1551,13 @@
    "zernio_post_id": "6b2dcf1f1fda12d0a98efd4f",
    "buffer_fb_post_id": "6b2dcf212b0a871074a30706",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/24068d7ba6fc89bb0903684cdd5718dcc64673f7/episodes/send-broke/send-this-broke-after-christmas.mp4"
+  },
+  {
+   "id": "battery-newyear",
+   "scheduled": "2026-12-29T19:00+07:00",
+   "title": "Introverts on New Year's Eve",
+   "format": "social-battery",
+   "status": "SEDANG DIRENDER di chat utama, slot ini sudah dipesan"
   }
  ]
 }

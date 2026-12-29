@@ -286,7 +286,7 @@ def run_shots(update, shots, dur, out):
     sc = bpy.context.scene; os.makedirs(out + '/f', exist_ok=True); cams = []
     if os.environ.get('FAST', '1') == '1':
         for m in bpy.data.materials:                  # tiny bulbs glow but are not sampled as lamps (much faster)
-            if m.name.startswith(('sl', 'star', 'p2hl', 'fire')):
+            if m.name.startswith(('sl', 'star', 'p2hl', 'fire', 'skyn', 'word_dg')):
                 m.cycles.emission_sampling = 'NONE'
     for s in shots:
         c = K.Cam(*s['cam']); cams.append(c)
@@ -631,3 +631,106 @@ def pizza_slice():
     for x, y in ((-0.07, -0.05), (0.08, -0.03), (0.0, 0.08)):
         K.cyl((x, y, 0.022), 0.042, 0.012, m=soft('#D93A2B', 0.45, name='pep'), parent=e, verts=24)
     return e
+
+
+# ---------------- New Year's Eve party + night bedroom ----------------
+def balloon(loc, r=0.2, col='#F4B41A', cord=0.7):
+    m = soft(col, 0.12, coat=1, name='bal' + col); o = K.sphere(loc, r, m=m, seg=32); o.scale = (0.92, 0.92, 1.1); x, y, z = loc
+    K.cone((x, y, z - r * 1.12), 0.028, 0.004, 0.05, m=m, verts=12); K.cyl((x, y, z - r * 1.12 - cord / 2), 0.004, cord, m=soft('#F7F1DF', 0.6, name='cord'), verts=6)
+
+
+def nye_room(x0=0.0, wall='#3A1E6E', panel='#4B2A8C'):
+    """Purple and gold party room; characters stand at z=0 around x0."""
+    r = random.Random(5); gold = soft('#F4B41A', 0.22, coat=0.8, name='gold'); gold.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.5
+    K.box((x0, 0, -0.05), (5.6, 10, 0.1), m=wood('#4A2A5C', '#7A4A8C', 2.0, 'floorn')); K.box((x0, 2.0, 2), (5.6, 0.1, 5), m=soft(wall, 0.85, bump=0.08, bscale=200, name='walln'))
+    for i in range(-4, 5):
+        K.box((x0 + i * 0.62, 1.93, 0.5), (0.52, 0.04, 0.85), m=soft(panel, 0.6, name='paneln'), bevel=0.015)
+    K.box((x0, 1.92, 1.0), (5.6, 0.08, 0.06), m=gold, bevel=0.012)
+    for i in range(30):                                          # gold foil curtain
+        K.box((x0 - 0.72 + i * 0.05, 1.86 + 0.02 * (i % 3), 1.75), (0.034, 0.008, 1.5), m=soft(('#F4B41A', '#FFD86B', '#D9921A')[i % 3], 0.2, coat=1, name=f'foil{i % 3}'), rot=(0, 0, r.uniform(-.7, .7)))
+    for x, y, z, s, c in ((-1.15, 1.2, 1.55, .23, '#F4B41A'), (-0.86, 1.45, 1.95, .21, '#FF4FA3'), (-1.35, 1.5, 2.05, .20, '#F7F1DF'), (1.12, 1.2, 1.60, .23, '#FF4FA3'), (0.88, 1.45, 2.0, .20, '#F4B41A'), (1.36, 1.5, 2.05, .21, '#22C3D6')):
+        balloon((x0 + x, y, z), s, c)
+    cols = ['#FF4D4D', '#FFC93C', '#4CD964', '#4DA3FF', '#FF6AD5']
+    for i in range(18):
+        K.sphere((x0 - 2.3 + i * 0.27, 1.85, 2.62 - 0.18 * math.sin((i % 8) / 8 * math.pi)), 0.038, m=K.mat(cols[i % 5], 0.3, emit=9.0, name=f'sl{i % 5}'), seg=10)
+    for _ in range(90):                                          # confetti already on the floor
+        o = K.box((x0 + r.uniform(-1.6, 1.6), r.uniform(-1.6, 1.5), 0.006), (0.05, 0.075, 0.004), m=soft(cols[r.randrange(5)], 0.5, name='cf' + str(r.randrange(5)))); o.rotation_euler = (0, 0, r.uniform(0, 3))
+    area((x0 + 1.6, -2.2, 2.3), (x0, 0, 0.6), 82, (1.0, 0.84, 0.64), 1.2); area((x0 - 1.9, -1.6, 1.6), (x0, 0, 0.6), 34, (0.8, 0.5, 1.0), 1.6)
+    area((x0 - 0.5, 1.0, 2.7), (x0, 0, 0.7), 60, (1.0, 0.75, 0.9), 0.7); area((x0, 0.6, 2.9), (x0, 1.9, 1.3), 24, (1.0, 0.85, 0.6), 1.2)
+
+
+class Confetti:
+    """Endless gentle confetti: falls from top to floor inside the render box, scaling in and out."""
+
+    def __init__(self, x0, n=36, top=1.75, seed=3, y=(-0.9, 0.9)):
+        r = random.Random(seed); self.top = top; cols = ('#FF4D4D', '#FFC93C', '#5CE07B', '#5AB0FF', '#FF6AD5'); self.p = []
+        for i in range(n):
+            o = K.box((0, 0, 0), (0.042, 0.062, 0.004), m=soft(cols[i % 5], 0.5, name='cff' + cols[i % 5]))
+            self.p.append((o, x0 + r.uniform(-1.2, 1.2), r.uniform(*y), r.random(), r.uniform(0.35, 0.6), r.uniform(-5, 5), r.uniform(-5, 5)))
+
+    def pose(self, t, on=True):
+        for o, x, y, ph, sp, a, b in self.p:
+            K.show(o, on)
+            if on:
+                u = (ph + t * sp / self.top) % 1; s = min(1, u / 0.06, (1 - u) / 0.04); o.location = (x + 0.05 * math.sin(t * 3 + ph * 9), y, self.top * (1 - u)); o.rotation_euler = (a * t, b * t, ph * 6); o.scale = (s, s, s)
+
+
+def blower(ch, sx=1, col='#22C3D6', col2='#FFE066'):
+    """Party blower in a guest's mouth; returns the empty to scale on its x axis (0.15 rolled .. 1 blown out)."""
+    e = K.empty((0.02 * sx, -0.33, 0.20), ch.root); e.rotation_euler = (0, 0, 0); g = K.empty((0, 0, 0), e)
+    for i in range(7):
+        K.box((sx * (0.035 + i * 0.05), 0, 0), (0.05, 0.022, 0.066), m=soft(col if i % 2 else col2, 0.4, coat=0.4, name='bl' + (col if i % 2 else col2)), parent=g)
+    K.sphere((sx * 0.38, 0, 0.0), 0.04, m=soft(col, 0.4, coat=0.4, name='bl' + col), parent=g, seg=16)
+    return g
+
+
+def digits(name, txt, col=(1, .28, .2)):
+    return K.imgmat(word_png('dg_' + name, [txt], w=640, h=260, ink=col), alpha=True, em=4.0)
+
+
+class NightBedroom:
+    """Bed facing the camera at x0 (pillow back, blanket front), nightstand clock on the left, window behind. flash(t) sets firework light."""
+
+    def __init__(self, x0=6.0, wall='#1F3B73', times=('9:07', '12:00')):
+        self.x0 = x0; r = random.Random(9)
+        K.box((x0, 0, -0.05), (5.6, 10, 0.1), m=wood('#5A331C', '#8A5430', 2.0, 'floorb')); K.box((x0, 1.7, 2), (5.6, 0.1, 5), m=soft(wall, 0.85, bump=0.08, bscale=200, name='wallb'))
+        w = wood('#7A4526', '#B87342', 2.5, 'bedw'); puff((x0, 0.86, 0.62), (1.16, 0.12, 1.05), w, crease=0.6); sh = soft('#F4EFFA', 0.9, bump=0.3, bscale=60, sheen=0.4, name='sheet')
+        puff((x0, 0.05, 0.24), (1.02, 1.6, 0.40), sh, crease=0.5); puff((x0, 0.52, 0.66), (0.86, 0.34, 0.52), soft('#FFFFFF', 0.9, bump=0.3, bscale=60, sheen=0.5, name='pil'), rot=(-0.25, 0, 0))
+        q = soft('#2EC4B6', 0.9, bump=0.5, bscale=40, sheen=0.7, name='quilt'); self.blanket = puff((x0, -0.40, 0.42), (1.08, 0.98, 0.34), q, lv=3); puff((x0, 0.04, 0.55), (1.04, 0.20, 0.13), soft('#BFF3EC', 0.9, bump=0.4, bscale=40, sheen=0.6, name='quilt2'))
+        for i in range(9):
+            K.sphere((x0 + (i % 3 - 1) * 0.32, -0.90, 0.32 + (i // 3) * 0.09), 0.026, m=soft('#FFE066', 0.7, name='dot'), seg=12).scale = (1, 0.5, 1)
+        nx = x0 - 0.78; K.box((nx, 0.25, 0.30), (0.42, 0.42, 0.60), m=w, bevel=0.03); K.box((nx, 0.03, 0.40), (0.34, 0.02, 0.20), m=wood('#8A5430', '#C98650', 2.5, 'bedw2'), bevel=0.01); K.sphere((nx, 0.01, 0.40), 0.022, m=soft('#F4B41A', 0.3, name='knob'), seg=12)
+        puff((nx + .02, 0.12, 0.70), (0.38, 0.14, 0.19), soft('#1B1F3B', 0.3, coat=0.7, name='clk'), crease=0.5); self.dg = []
+        for i, t in enumerate(times):
+            self.dg.append(K.plane((nx + .02, 0.045, 0.70), 0.32, 0.13, digits(str(i), t)))
+        self.win = (x0 + 0.30, 1.62, 1.72); a, b, c = self.win; self.sky = K.mat('#22357F', 0.4, emit=0.9, name='skyn'); K.box((a, b, c), (1.15, 0.03, 0.95), m=self.sky); fr = soft('#F3EADB', 0.5, name='frame')
+        for i in (-1, 0, 1):
+            K.box((a + i * 0.57, b - 0.04, c), (0.05, 0.06, 1.0), m=fr)
+        for i in (-1, 1):
+            K.box((a, b - 0.05, c + i * 0.47), (1.2, 0.07, 0.05), m=fr)
+        self.fw = []
+        for k, (dx, dz, col) in enumerate(((-0.28, 0.10, '#FFC93C'), (0.28, -0.06, '#FF4FA3'), (0.02, 0.18, '#5CE07B'))):
+            m = K.mat(col, 0.3, emit=9.0, name=f'slf{k}')
+            self.fw.append([(K.sphere((0, 0, 0), 0.021, m=m, seg=8), a + dx, b - 0.03, c + dz, math.cos(j / 14 * 6.283) * (0.34 if j % 2 else 0.20), math.sin(j / 14 * 6.283) * (0.34 if j % 2 else 0.20)) for j in range(14)])
+        K.cyl((x0 + 0.98, 0.9, 0.7), 0.025, 1.4, m=soft('#C99A3B', 0.3, name='brass')); self.shade = K.mat('#FFC27A', 0.7, emit=3.5, name='shadeb'); K.cone((x0 + 0.98, 0.9, 1.45), 0.26, 0.16, 0.34, m=self.shade, verts=40)
+        area((x0 + 1.5, -2.0, 2.2), (x0, 0, 0.8), 50, (1.0, 0.80, 0.58), 1.1); area((x0 - 1.8, -1.5, 1.6), (x0, 0, 0.7), 24, (0.45, 0.60, 1.0), 1.6); area((x0 - 0.4, 1.2, 2.5), (x0, 0, 0.9), 42, (0.6, 0.75, 1.0), 0.7)
+        self.fl = K.point((x0 + 0.3, -0.9, 2.4), 0.0, (1, .8, .4)); self.fl.data.shadow_soft_size = 0.4
+
+    def pose(self, t, twelve=1e9, booms=()):
+        """twelve: second the clock flips; booms: seconds of firework bursts."""
+        for i, o in enumerate(self.dg):
+            K.show(o, (t >= twelve) == bool(i))
+        e = 0.0; col = (1, .8, .4)
+        for k, tb in enumerate(booms):
+            u = t - tb
+            if 0 <= u < 0.6:
+                q = 90 * (1 - u / 0.6) ** 2
+                if q > e:
+                    e = q; col = ((1, .78, .3), (1, .4, .75), (.45, 1, .55))[k % 3]
+        self.fl.data.energy = e; self.fl.data.color = col
+        for k, sp in enumerate(self.fw):
+            u = max([t - tb for j, tb in enumerate(booms) if j % 3 == k and t >= tb] or [-1])
+            for o, x, y, z, dx, dz in sp:
+                on = 0 <= u < 0.75; K.show(o, on)
+                if on:
+                    g = 1 - (1 - min(1, u / 0.4)) ** 3; s = 1.3 * (1 - max(0, u - 0.35) / 0.42); o.location = (x + dx * g, y, z + dz * g - 0.12 * u * u); o.scale = (s, s, s)

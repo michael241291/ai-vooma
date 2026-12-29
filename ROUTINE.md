@@ -1,4 +1,21 @@
-# Rutinitas otomatis AIVOOMA (sumber utama, selalu diperbarui)
+# Rutinitas otomatis Tiny Chaos (sumber utama, selalu diperbarui)
+
+> **29 Des 2026 (PALING BARU, mengalahkan semua catatan di bawah): kedua slot (07:00 dan 19:00 WIB) = seri "SOCIAL BATTERY".**
+> - Alasan: 72 video, median 1.239; baterai sosial yang terkuras di tengah orang = 3 dari 3 tembus (3.616 / 3.393 / 2.241). "Send this to" gagal (54 dan 112), kotak 1-4 dan "Save Pip" mentok ±1.000. Format itu BERHENTI.
+> - Pola isi: (1) detik 0 sudah ada ORANG LAIN menempel ke Pip + balon pertanyaan/tuntutan + baterai turun; (2) tekanan naik 3 kali sampai ±1% di detik ±4; (3) Pip kabur ke tempat tenang, baterai naik ke 100%; (4) detik ±8,5 kejutan: orangnya datang lagi, menyambung ke frame 0.
+> - WAJIB beda tiap episode: lokasi/set, tokoh lain, kalimat, cara Pip kabur, dan jenis kejutan. Jangan cuma ganti latar: YouTube tidak memonetisasi video massal yang seragam. Kalau tiga episode terakhir akhirnya sama ("mereka datang lagi"), ganti akhirnya.
+> - Ide: lihat `ideas-battery.md` (coret yang sudah dipakai, tambah ide baru).
+> - Evaluasi setelah 6 episode berumur >= 48 jam: median >= 2.000 lanjut; kalau tidak, STOP seri ini dan lapor user (rencana berikut: uji video yang sama di TikTok).
+> - Cara buat (hasil 3D, 10 detik, tanpa narasi, Pip bergumam): contoh lengkap `episodes/battery-newyear/` (anim.py + spec.py) dan `episodes/intro-family/`.
+>   1. `pip install --break-system-packages bpy cairocffi pycairo opencv-python-headless numpy pillow` kalau belum ada. Repo harus ada di /home/claude/ai-vooma.
+>   2. `RES=30 python3 episodes/<id>/anim.py /home/claude/pr2/<x> --preview 3,55,97,140,192,232`, LIHAT, perbaiki (wajah tidak terpotong, mulut terlihat, tidak ada tangan/hat tembus).
+>   3. Hapus prev_*, render penuh (±60-70 menit, 2 core, satu render pada satu waktu). Kerja latar berhenti kalau balasan sudah selesai: tunggu dengan perintah foreground sebelum menutup laporan. Render bisa dilanjutkan (frame yang ada dilewati; hapus PNG 0 byte dulu).
+>   4. spec.py, stills (`python3 engine/pip2_post.py <dir> episodes/<id> 0,40,75,...`), LIHAT balon dan meter; lalu video penuh; cek 250 frame, 1080x1920, ada audio.
+>   5. Salin mp4 ke episodes/<id>/, commit, push, cek URL raw (commit-pinned) HTTP 200 dan ukuran sama.
+>   6. YouTube lewat Zernio `posts_create_post`, Facebook reel lewat Buffer (detail akun ada di catatan 25 dan 29 Nov di bawah). Judul dan deskripsi bahasa Inggris, 1 pertanyaan di deskripsi, tag #shorts #animation #tinychaos.
+> - Jangan pernah: menulis key ke repo/log, menyentuh akun Intinya Aje, memakai suara Puck, posting versi 2D, mengirim video belum jadi.
+> - Kalau render gagal: jangan posting, tulis di log.json dan laporkan.
+
 
 > **25 Des 2026 (PALING BARU, mengalahkan 22 Des): introvert = isi, bukan format. Rotasi 4 format, jangan format sama dua kali berturut-turut:**
 > 1. "Send this to a friend who ..." (contoh: episodes/send-survived, send-broke). 2. "Save Pip from ..." / penonton menolong (save-smalltalk).
