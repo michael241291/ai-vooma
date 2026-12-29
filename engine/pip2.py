@@ -595,8 +595,8 @@ def umbrella(col='#FF3B5C', col2='#FFFFFF'):
 
 def headphones(ch, col='#1B1F3B', pad='#FF4FA3'):
     h = K.empty((0, 0, 0.33), ch.root); m = soft(col, 0.3, coat=0.7, name='hp1'); p = soft(pad, 0.5, coat=0.3, name='hp2')
-    for i in range(23):
-        a = math.pi * i / 22; K.sphere((0.345 * math.cos(a), 0.02, 0.33 * math.sin(a) + 0.02), 0.032, m=m, parent=h, seg=14)
+    for i in range(61):
+        a = math.pi * i / 60; K.sphere((0.345 * math.cos(a), 0.02, 0.33 * math.sin(a) + 0.02), 0.032, m=m, parent=h, seg=14)
     for sx in (-1, 1):
         puff((sx * 0.335, 0.0, 0.03), (0.11, 0.25, 0.27), p, h, lv=3); puff((sx * 0.385, 0.0, 0.03), (0.06, 0.18, 0.20), m, h, lv=2)
     return h
@@ -734,3 +734,58 @@ class NightBedroom:
                 on = 0 <= u < 0.75; K.show(o, on)
                 if on:
                     g = 1 - (1 - min(1, u / 0.4)) ** 3; s = 1.3 * (1 - max(0, u - 0.35) / 0.42); o.location = (x + dx * g, y, z + dz * g - 0.12 * u * u); o.scale = (s, s, s)
+
+
+# ---------------- elevator ----------------
+class Elevator:
+    """Small lift seen from the front; characters stand at z=0, doors in the back wall (y=0.95). pose(open 0..1, alarm 0..1)."""
+
+    def __init__(self, x0=0.0):
+        steel = soft('#AEB9CC', 0.28, coat=0.5, name='steel'); steel.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.55
+        steel2 = soft('#8E9BB3', 0.30, coat=0.5, name='steel2'); steel2.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.55
+        w = wood('#8A4B2A', '#C27B45', 2.2, 'liftw'); gold = soft('#F4B41A', 0.25, coat=0.8, name='gold2'); self.x0 = x0
+        K.box((x0, -0.6, -0.05), (2.7, 3.2, 0.1), m=soft('#3B4A78', 0.95, bump=0.5, bscale=120, sheen=0.5, name='carpet')); K.box((x0, -0.6, 0.002), (2.0, 2.4, 0.006), m=soft('#5566A0', 0.95, bump=0.5, bscale=120, sheen=0.5, name='carpet2'))
+        for sx in (-1, 1):                                       # back wall around the doors, side walls
+            K.box((x0 + sx * 0.97, 1.0, 1.3), (0.72, 0.1, 2.7), m=w, bevel=0.01); K.box((x0 + sx * 0.60, 0.93, 0.93), (0.05, 0.06, 1.86), m=gold, bevel=0.01); K.box((x0 + sx * 1.33, -0.4, 1.3), (0.08, 2.9, 2.7), m=w)
+            K.cyl((x0 + sx * 1.22, -0.2, 0.85), 0.028, 2.1, m=gold, rot=(math.pi / 2, 0, 0))
+        K.box((x0, 1.0, 2.25), (1.25, 0.1, 0.80), m=w); K.box((x0, 0.93, 1.88), (1.25, 0.06, 0.05), m=gold, bevel=0.01)
+        K.box((x0, -0.3, 2.68), (2.8, 2.8, 0.06), m=soft('#E9ECF5', 0.7, name='ceil')); K.box((x0, 0.1, 2.63), (1.5, 1.0, 0.03), m=K.mat('#FFF3DA', 0.5, emit=2.0, name='skyn2'))
+        K.box((x0 + 0.93, 0.93, 1.05), (0.26, 0.03, 0.62), m=steel, bevel=0.02)
+        for i in range(8):
+            c = K.cyl((x0 + 0.875 + 0.11 * (i % 2), 0.905, 0.84 + 0.14 * (i // 2)), 0.036, 0.025, m=K.mat('#FFC93C' if i in (1, 6) else '#F4F6FB', 0.4, emit=5.0 if i in (1, 6) else 0.25, name='slb' + str(i in (1, 6))), rot=(math.pi / 2, 0, 0))
+        self.d = [K.empty((x0, 0, 0)), K.empty((x0, 0, 0))]
+        for e, sx in zip(self.d, (-1, 1)):
+            K.box((sx * 0.293, 1.0, 0.93), (0.575, 0.05, 1.85), m=steel, parent=e, bevel=0.01); K.box((sx * 0.30, 0.970, 0.93), (0.36, 0.012, 1.45), m=steel2, parent=e, bevel=0.01)
+        K.box((x0, 2.6, 1.0), (4.0, 0.1, 4.0), m=K.mat('#FFD9A0', 0.8, emit=0.9, name='skyn3')); K.box((x0, 1.8, -0.05), (3.0, 1.6, 0.1), m=soft('#E8D8BE', 0.5, name='hall'))
+        area((x0 + 1.0, -2.3, 2.2), (x0, 0, 0.6), 70, (1.0, 0.86, 0.68), 1.1); area((x0 - 1.0, -2.1, 1.6), (x0, 0, 0.6), 26, (0.6, 0.72, 1.0), 1.5); area((x0, 0.55, 2.5), (x0, 0, 0.6), 38, (1.0, 0.95, 0.85), 0.9)
+        self.main = [o for o in bpy.data.objects if o.type == 'LIGHT'][-3:]; self.e0 = [o.data.energy for o in self.main]
+        self.red = K.point((x0, -0.5, 2.3), 0.0, (1.0, 0.16, 0.10)); self.red.data.shadow_soft_size = 0.3
+
+    def pose(self, op=0.0, alarm=0.0, dim=1.0):
+        for e, sx in zip(self.d, (-1, 1)):
+            e.location = (self.x0 + sx * 0.56 * op, 0.035 * min(1, op * 8), 0)
+        for o, q in zip(self.main, self.e0):
+            o.data.energy = q * dim
+        self.red.data.energy = 320 * alarm
+
+
+class Cable:
+    """Soft headphone cable with a jack: pose(start, end, sag)."""
+
+    def __init__(self, col='#1B1F3B'):
+        cu = bpy.data.curves.new('cable', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.010; cu.bevel_resolution = 3; s = cu.splines.new('BEZIER'); s.bezier_points.add(1); self.s = s
+        self.o = bpy.data.objects.new('cable', cu); bpy.context.collection.objects.link(self.o); m = soft(col, 0.4, coat=0.5, name='cab'); cu.materials.append(m)
+        self.j = K.empty((0, 0, 0)); K.cyl((0, 0, 0.035), 0.024, 0.09, m=m, parent=self.j, verts=20); g = soft('#F4B41A', 0.15, coat=1, name='jack'); K.cyl((0, 0, 0.115), 0.013, 0.08, m=g, parent=self.j, verts=20); K.sphere((0, 0, 0.158), 0.014, m=g, parent=self.j, seg=14)
+
+    def pose(self, a, b, sag=0.35, tilt=0.0, on=True, end=None, size=1.0):
+        K.show(self.j, on); self.o.hide_render = not on
+        p, q = self.s.bezier_points; p.co = a; q.co = b; p.handle_left = a; q.handle_right = b
+        p.handle_right = (a[0] - 0.05, a[1] - 0.24, a[2] - sag); q.handle_left = (b[0], b[1] - 0.10, b[2] + (-sag if end is None else end)); self.j.location = b; self.j.scale = (size, size, size); self.j.rotation_euler = (0, tilt, 0)
+
+
+def coffee(parent, loc):
+    e = K.empty(loc, parent); K.cone((0, 0, 0), 0.042, 0.056, 0.15, m=soft('#F7F3EA', 0.6, name='cup'), parent=e, verts=32); K.cone((0, 0, -0.005), 0.050, 0.054, 0.06, m=soft('#B5713C', 0.8, name='sleeve'), parent=e, verts=32); K.cyl((0, 0, 0.085), 0.060, 0.025, m=soft('#2B2B38', 0.4, name='cuplid'), parent=e, verts=32); return e
+
+
+def carton(parent, loc, s=(0.5, 0.34, 0.34)):
+    e = K.empty(loc, parent); K.box((0, 0, 0), s, m=soft('#C98F55', 0.85, bump=0.15, bscale=90, name='ctn'), parent=e, bevel=0.012); K.box((0, 0, 0), (0.075, s[1] + 0.006, s[2] + 0.006), m=soft('#EBD9B4', 0.5, name='tape'), parent=e); return e
