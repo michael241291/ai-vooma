@@ -398,3 +398,8 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Retensi awal ke akhir: family 2,17 -> 0,97 (terbaik); phone 1,91 -> 0,75; save 1,84 -> 0,69; cancel 1,82 -> 0,59; which 1,41 -> 0,33 (terburuk, format daftar membuat orang pergi).
 - 14-26 Des: 1 share, 2 komentar, +6/-3 subs. Jam tayang tidak berpengaruh (07:00 median 1.273, 19:00 median 1.230).
 - Slot 27, 28, 29 Des pagi kosong: tidak ada tugas terjadwal; pekerjaan hanya jalan saat chat aktif.
+
+## 29 Des 2026, siang: tugas harian pertama (salon + pesawat)
+- Lembar kontak per 12 frame TIDAK menangkap cacat satu frame di pergantian shot. Selalu lihat juga 3 frame di sekitar setiap t0 (contoh: ffmpeg select between(n,122,124)). Salon sempat punya satu frame kosong; sudah diperbaiki sebelum tayang.
+- Set dan properti baru ada di `engine/pip3_sets.py` (salon, cabin, perm, beanie, hairdryer, sleep_mask, straw_hat, phone, Puffs). File terpisah supaya tidak bentrok dengan pip2.py yang diedit chat lain.
+- Render: +-50 menit per video kalau sendirian (box 0,1 x 0,6-0,7). ffmpeg di lingkungan ini otomatis memakai preset veryfast crf 14; file 11-14 MB, tidak masalah.

@@ -1577,14 +1577,16 @@
    "format": "social-battery",
    "zernio_post_id": "6b332de65910712bd2a2dcc3",
    "buffer_fb_post_id": "6b332def13c76ae062177d25",
-   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f050e3a02d584760e826bd61b69a992a7833c79a/episodes/battery-haircut/introverts-at-the-hair-salon.mp4"
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/21ed5520fd69a2a3512093e60370311ed57a4aba/episodes/battery-haircut/introverts-at-the-hair-salon.mp4"
   },
   {
    "id": "battery-plane",
    "scheduled": "2026-12-31T07:00+07:00",
    "title": "Introverts in the middle seat",
    "format": "social-battery",
-   "status": "SEDANG DIRENDER oleh tugas harian, slot ini sudah dipesan"
+   "zernio_post_id": "6b3339db7537507ded35685a",
+   "buffer_fb_post_id": "6b3339e42e0f5d2fa053d263",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/21ed5520fd69a2a3512093e60370311ed57a4aba/episodes/battery-plane/introverts-in-the-middle-seat.mp4"
   }
  ]
 }
