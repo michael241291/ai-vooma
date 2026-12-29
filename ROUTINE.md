@@ -13,6 +13,7 @@
 >   4. spec.py, stills (`python3 engine/pip2_post.py <dir> episodes/<id> 0,40,75,...`), LIHAT balon dan meter; lalu video penuh; cek 250 frame, 1080x1920, ada audio.
 >   5. Salin mp4 ke episodes/<id>/, commit, push, cek URL raw (commit-pinned) HTTP 200 dan ukuran sama.
 >   6. YouTube lewat Zernio `posts_create_post`, Facebook reel lewat Buffer (detail akun ada di catatan 25 dan 29 Nov di bawah). Judul dan deskripsi bahasa Inggris, 1 pertanyaan di deskripsi, tag #shorts #animation #tinychaos.
+> - Jebakan yang sudah ketemu: (a) key pose di saat pergantian shot harus mulai 0,02 detik SEBELUM t0 shot (kalau pas t0, satu frame pertama masih pose lama); (b) plate diambil dari frame pertama shot: benda yang saat itu di luar box jadi hantu, perbaiki dengan `PLATE="shot:frame"`; (c) benda keluar box = `EXTRA="shot:l,r,b,t" EXDIR=f2 EXFROM=.. EXTO=..`; (d) lampu yang berkedip butuh box penuh (0,1,0,1).
 > - Jangan pernah: menulis key ke repo/log, menyentuh akun Intinya Aje, memakai suara Puck, posting versi 2D, mengirim video belum jadi.
 > - Kalau render gagal: jangan posting, tulis di log.json dan laporkan.
 

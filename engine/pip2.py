@@ -298,12 +298,16 @@ def run_shots(update, shots, dur, out):
         rd.border_min_x, rd.border_max_x, rd.border_min_y, rd.border_max_y = b
         rd.filepath = dst; bpy.ops.render.render(write_still=True)
     if os.environ.get('EXTRA'):                      # "shot:l,r,b,t;..." second small crop into f2/ (something poked out of the main box)
-        dn = os.environ.get('EXDIR', 'f2'); ta = float(os.environ.get('EXFROM', 0)); os.makedirs(f'{out}/{dn}', exist_ok=True); ex = {int(a.split(':')[0]): tuple(float(x) for x in a.split(':')[1].split(',')) for a in os.environ['EXTRA'].split(';')}
+        dn = os.environ.get('EXDIR', 'f2'); ta = float(os.environ.get('EXFROM', 0)); tz = float(os.environ.get('EXTO', 1e9)); os.makedirs(f'{out}/{dn}', exist_ok=True); ex = {int(a.split(':')[0]): tuple(float(x) for x in a.split(':')[1].split(',')) for a in os.environ['EXTRA'].split(';')}
         json.dump(ex, open(f'{out}/{dn}.json', 'w'))
         for f in range(n):
             i = max(k for k, s in enumerate(shots) if f / 25 >= s['t0'] - 1e-6); d = f'{out}/{dn}/{f:04d}.png'
-            if i in ex and f / 25 >= ta and not (os.path.exists(d) and os.path.getsize(d) > 0):
+            if i in ex and ta <= f / 25 < tz and not (os.path.exists(d) and os.path.getsize(d) > 0):
                 shots[i]['box'] = ex[i]; shoot(f, False, d)
+        return
+    if os.environ.get('PLATE'):                      # "shot:frame;..." redo a plate from another frame (something stood outside the box at the cut)
+        for a in os.environ['PLATE'].split(';'):
+            i, f = a.split(':'); shoot(int(f), True, f'{out}/plate_{i}.png')
         return
     if '--preview' in sys.argv:
         for f in [int(x) for x in sys.argv[sys.argv.index('--preview') + 1].split(',')]:
