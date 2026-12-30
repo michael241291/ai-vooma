@@ -403,3 +403,11 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Lembar kontak per 12 frame TIDAK menangkap cacat satu frame di pergantian shot. Selalu lihat juga 3 frame di sekitar setiap t0 (contoh: ffmpeg select between(n,122,124)). Salon sempat punya satu frame kosong; sudah diperbaiki sebelum tayang.
 - Set dan properti baru ada di `engine/pip3_sets.py` (salon, cabin, perm, beanie, hairdryer, sleep_mask, straw_hat, phone, Puffs). File terpisah supaya tidak bentrok dengan pip2.py yang diedit chat lain.
 - Render: +-50 menit per video kalau sendirian (box 0,1 x 0,6-0,7). ffmpeg di lingkungan ini otomatis memakai preset veryfast crf 14; file 11-14 MB, tidak masalah.
+
+## 30 Des 2026: tugas harian (pamitan + gym)
+- Views awal seri (Zernio 09:54 WIB): New Year's Eve 1.056 di umur +-15 jam (3 suka), elevator 431 di umur +-3 jam (1 suka). Belum 48 jam dan retensi belum ada: jangan disimpulkan dulu.
+- `setsid nohup ... &` TIDAK bertahan: proses mati begitu satu perintah selesai. Render = perintah foreground `timeout 585 python3 anim.py <dir>` diulang sampai 250 frame (+-45-60 menit per video). Hapus PNG 0 byte di antaranya.
+- Setelah memindahkan properti, preview lagi SEBELUM render penuh. Barbel di gym menutupi mata Pip dan 84 frame harus dirender ulang.
+- Benda yang jatuh dari atas box meninggalkan hantu di plate: pakai `PLATE="shot:frame"` dari frame tepat sebelum shot itu (kamera sama).
+- Set baru di `engine/pip4_sets.py`: Hall (jam dinding berputar), car, food (tumpukan makanan), keys, gym, treadmill, run_feet (kaki berlari), sweatband, Studio (gelap lalu terang), Group (sembunyikan satu set sekaligus).
+- Buffer create_post sekarang butuh asset id: `upload_asset` dengan url raw dulu, lalu assets [{video: {id}}].

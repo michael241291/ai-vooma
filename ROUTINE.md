@@ -14,6 +14,7 @@
 >   5. Salin mp4 ke episodes/<id>/, commit, push, cek URL raw (commit-pinned) HTTP 200 dan ukuran sama.
 >   6. YouTube lewat Zernio `posts_create_post`, Facebook reel lewat Buffer (detail akun ada di catatan 25 dan 29 Nov di bawah). Judul dan deskripsi bahasa Inggris, 1 pertanyaan di deskripsi, tag #shorts #animation #tinychaos.
 > - Jebakan yang sudah ketemu: (a) key pose di saat pergantian shot harus mulai 0,02 detik SEBELUM t0 shot (kalau pas t0, satu frame pertama masih pose lama); (b) plate diambil dari frame pertama shot: benda yang saat itu di luar box jadi hantu, perbaiki dengan `PLATE="shot:frame"`; (c) benda keluar box = `EXTRA="shot:l,r,b,t" EXDIR=f2 EXFROM=.. EXTO=..`; (d) lampu yang berkedip butuh box penuh (0,1,0,1).
+> - 30 Des: render dalam potongan foreground `timeout 585 python3 episodes/<id>/anim.py <dir>` (diulang sampai 250 frame; nohup ikut mati). Buffer: `upload_asset` (url raw) dulu, lalu `create_post` dengan assets [{video: {id}}]. Contoh terbaru: `episodes/battery-goodbye/`, `episodes/battery-gym/`, set di `engine/pip4_sets.py`.
 > - Jangan pernah: menulis key ke repo/log, menyentuh akun Intinya Aje, memakai suara Puck, posting versi 2D, mengirim video belum jadi.
 > - Kalau render gagal: jangan posting, tulis di log.json dan laporkan.
 

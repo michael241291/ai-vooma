@@ -1587,6 +1587,24 @@
    "zernio_post_id": "6b3339db7537507ded35685a",
    "buffer_fb_post_id": "6b3339e42e0f5d2fa053d263",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/21ed5520fd69a2a3512093e60370311ed57a4aba/episodes/battery-plane/introverts-in-the-middle-seat.mp4"
+  },
+  {
+   "id": "battery-goodbye",
+   "scheduled": "2026-12-31T19:00+07:00",
+   "title": "Introverts trying to leave a party",
+   "format": "social-battery",
+   "zernio_post_id": "6b3486983ac6b0f38c967ec7",
+   "buffer_fb_post_id": "6b348691929979eff79863a2",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/345704732a64ffe7cfcaa932a90fdbb935266b42/episodes/battery-goodbye/introverts-trying-to-leave-a-party.mp4"
+  },
+  {
+   "id": "battery-gym",
+   "scheduled": "2027-01-01T07:00+07:00",
+   "title": "Introverts at the gym on January 1st",
+   "format": "social-battery",
+   "zernio_post_id": "6b34906c705874beba7fa625",
+   "buffer_fb_post_id": "6b349071ee76f8b08e4eb4e2",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/7231223b23ff145ed0e1444199fbf41bc5a10fb4/episodes/battery-gym/introverts-at-the-gym-in-january.mp4"
   }
  ]
 }
