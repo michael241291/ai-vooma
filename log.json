@@ -1605,6 +1605,24 @@
    "zernio_post_id": "6b34906c705874beba7fa625",
    "buffer_fb_post_id": "6b349071ee76f8b08e4eb4e2",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/7231223b23ff145ed0e1444199fbf41bc5a10fb4/episodes/battery-gym/introverts-at-the-gym-in-january.mp4"
+  },
+  {
+   "id": "battery-birthday",
+   "scheduled": "2027-01-01T19:00+07:00",
+   "title": "Introverts when the restaurant sings to the wrong table",
+   "format": "social-battery",
+   "zernio_post_id": "6b35d0209a8f78117d68cd42",
+   "buffer_fb_post_id": "6b35d2720ddb17bb3e38ab3d",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/81078c8de9552d302e0d5f0a2ee47f8bdcf623d6/episodes/battery-birthday/introverts-when-the-restaurant-sings.mp4"
+  },
+  {
+   "id": "battery-dentist",
+   "scheduled": "2027-01-02T07:00+07:00",
+   "title": "Why do dentists ask questions when your mouth is full?",
+   "format": "social-battery",
+   "zernio_post_id": "6b35d73abd8aeeb9cf24f98f",
+   "buffer_fb_post_id": "6b35d7412d966fc1e3fc2961",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/7ce1bc85be0b1895b5eb9b8cdfe307c0bfa283d9/episodes/battery-dentist/introverts-at-the-dentist.mp4"
   }
  ]
 }

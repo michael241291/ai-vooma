@@ -411,3 +411,10 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Benda yang jatuh dari atas box meninggalkan hantu di plate: pakai `PLATE="shot:frame"` dari frame tepat sebelum shot itu (kamera sama).
 - Set baru di `engine/pip4_sets.py`: Hall (jam dinding berputar), car, food (tumpukan makanan), keys, gym, treadmill, run_feet (kaki berlari), sweatband, Studio (gelap lalu terang), Group (sembunyikan satu set sekaligus).
 - Buffer create_post sekarang butuh asset id: `upload_asset` dengan url raw dulu, lalu assets [{video: {id}}].
+
+## 31 Des 2026: tugas harian (ulang tahun salah meja + dokter gigi)
+- Views seri (Zernio, data 10:57 WIB): New Year's Eve 1.096 (umur 39 jam), elevator 1.069 (27 jam), salon 1.137 (15 jam), pesawat 124 (4 jam). New Year's Eve dan elevator hampir berhenti naik (+30 dalam 14 jam) dan masih jauh di bawah target median 2.000. Belum ada yang berumur 48 jam.
+- Evaluasi 6 episode bisa dihitung mulai run 3 Jan 2027 (episode ke-6, pamitan, berumur 48 jam pada 2 Jan 19:00).
+- Hal baru yang diuji: kesalahpahaman (menyanyi untuk orang yang salah), akhir hangat, dan judul berupa pertanyaan umum ("Why do dentists ask questions...") tanpa kata introvert. Bandingkan dengan judul "Introverts ...".
+- Set baru di `engine/pip5_sets.py`: diner + meja, bawah meja (Under), clinic, Dream (awan), cake, cupcake, crown, gas_mask, link() untuk menarik silinder di antara dua titik.
+- Benda yang masuk dari bawah box di frame pertama shot juga jadi hantu di plate (bor dokter gigi): `PLATE="1:69"`. Ekor balon ke arah mendatar jadi jarum hitam: arahkan ekor lebih tegak.
