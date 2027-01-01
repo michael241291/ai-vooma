@@ -418,3 +418,9 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Hal baru yang diuji: kesalahpahaman (menyanyi untuk orang yang salah), akhir hangat, dan judul berupa pertanyaan umum ("Why do dentists ask questions...") tanpa kata introvert. Bandingkan dengan judul "Introverts ...".
 - Set baru di `engine/pip5_sets.py`: diner + meja, bawah meja (Under), clinic, Dream (awan), cake, cupcake, crown, gas_mask, link() untuk menarik silinder di antara dua titik.
 - Benda yang masuk dari bawah box di frame pertama shot juga jadi hantu di plate (bor dokter gigi): `PLATE="1:69"`. Ekor balon ke arah mendatar jadi jarum hitam: arahkan ekor lebih tegak.
+
+## 1 Jan 2027, 10:48 WIB: evaluasi seri Social Battery (6 tayang)
+- Views: pamitan 1.302 (16 jam), elevator 1.250 (52 jam), New Year's Eve 1.246 (64 jam), salon 1.228 (40 jam), gym 822 (4 jam), pesawat 320 (28 jam). Dua yang sudah >48 jam berhenti di +-1.250. Target median 2.000 hampir pasti tidak tercapai. Kesimpulan 29 Des ("baterai sosial = 3 dari 3 tembus") SALAH: sampelnya cuma 3.
+- 78 video: median 1.239,5; 54 video di 800-1.500; 8 >= 2.000. Batas +-1.250 muncul di semua format, durasi (10-42 detik), dan jam.
+- Elevator hari pertama: rata-rata ditonton 171% (18 detik dari video 10 detik). Isi video sudah ditonton berulang; dugaan rem tetap di detik pertama (stayed to watch: pemenang 52-57%, yang mentok 30-40%, data Studio Des).
+- Facebook: 221-272 tayangan per reel, 0 share. Datar juga.
