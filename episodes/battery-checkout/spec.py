@@ -2,11 +2,11 @@ SPEC = dict(
     file='introverts-at-the-self-checkout', label='SOCIAL BATTERY', label_size=86, nub=True, high_is_bad=False, seed=83,
     meter=[(0, 0, .60), (.15, .9, .43), (1.45, 1.0, .21), (2.82, .5, .05), (3.50, .25, .01), (4.9, 2.2, 1.0), (7.92, .5, .45), (8.60, .7, .0)],
     bubbles=[dict(t=(-.3, 1.34), text=['FIND EVERYTHING', 'OK?'], at=(520, 565), tail=(170, 800), size=88, rot=-.02),
-             dict(t=(1.44, 2.72), text=["OOH, WHAT'S", 'FOR DINNER?'], at=(580, 575), tail=(930, 800), size=90, rot=.02),
+             dict(t=(1.44, 2.72), text=["OOH, WHAT'S", 'FOR DINNER?'], at=(580, 575), tail=(985, 850), size=90, rot=.02),
              dict(t=(2.84, 4.10), text=['PHONE NUMBER?'], at=(510, 560), tail=(210, 730), size=100, rot=-.02),
              dict(t=(5.0, 7.2), text=['FINALLY. A ROBOT.'], at=(560, 590), tail=(720, 900), size=88),
              dict(t=(7.94, 8.66), text=['UNEXPECTED ITEM!'], at=(540, 590), tail=(250, 735), size=90, rot=-.01, fill=(.90, .10, .14), ink=(1, 1, 1)),
-             dict(t=(8.74, 10.3), text=['NEED SOME HELP?'], at=(550, 560), tail=(1000, 850), size=92, rot=.01)],
+             dict(t=(8.74, 10.3), text=['NEED SOME HELP?'], at=(570, 560), tail=(1030, 800), size=92, rot=.01)],
     shake=[(3.50, 4.1, 6), (7.88, 8.3, 14)],
     zoom=[(0, 2.80, 1.0, 1.06, .48, .64), (2.80, 4.60, 1.0, 1.07, .45, .64), (4.60, 7.88, 1.0, 1.06, .5, .62), (7.88, 10, 1.0, 1.06, .55, .62)])
 CHAT = dict(mood='playful', seed=99, volume=1.4, gain=[(0, .9), (3.46, .9), (3.52, 0, 'step'), (10, 0)])
