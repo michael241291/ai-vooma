@@ -1,3 +1,5 @@
+> SERI INI BERHENTI 2 Jan 2027 (mentok ±1.250 views). Pakai ideas-danger.md.
+
 # Ide seri Social Battery (coret yang sudah tayang)
 Dipakai: party (18 Des), family Christmas (23 Des), New Year's Eve (29 Des 19:00), elevator (30 Des 07:00), hair salon (30 Des 19:00), middle seat di pesawat (31 Des 07:00), pamitan tak selesai-selesai (31 Des 19:00), gym 1 Januari (1 Jan 07:00), ulang tahun salah meja di restoran (1 Jan 19:00), dokter gigi (2 Jan 07:00), pesta nikah (2 Jan 19:00), kasir + self-checkout (3 Jan 07:00).
 

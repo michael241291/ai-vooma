@@ -1,6 +1,19 @@
 # Rutinitas otomatis Tiny Chaos (sumber utama, selalu diperbarui)
 
-> **29 Des 2026 (PALING BARU, mengalahkan semua catatan di bawah): kedua slot (07:00 dan 19:00 WIB) = seri "SOCIAL BATTERY".**
+> **2 Jan 2027 (PALING BARU, mengalahkan semua catatan di bawah; disetujui user): SERI SOCIAL BATTERY BERHENTI. Kedua slot = video uji "BAHAYA vs BASA-BASI", 5 video setelah hiu.**
+> - Alasan: Social Battery mentok ±1.250 views seperti format lain. Isi ditonton berulang (171%), jadi yang diuji adalah DETIK PERTAMA.
+> - Contoh wajib dipelajari: `episodes/test-shark/` (anim.py + spec.py) dan `engine/sea.py`. Lihat juga mp4-nya.
+> - Pola: (1) frame 0 = bahaya raksasa memenuhi layar + Pip teriak di depannya, gerakan cepat, warna terang dan kontras, TANPA meter, TANPA teks, TANPA balon; (2) detik ±2,2 orang biasa datang mengajak ngobrol, bahaya ikut berhenti dan melongo; (3) 2 pertanyaan basa-basi, Pip melirik orang itu dan bahaya bergantian, muka datar; (4) detik ±7 Pip memilih bahaya dengan tenang; (5) detik ±8,4 orang itu mengajak ngobrol si bahaya, si bahaya panik, menyambung ke frame 0.
+> - Akhirnya harus lucu dan aman: Pip selalu terlihat senang dan tidak terluka (melambai, tersenyum). JANGAN ada adegan yang mirip menyakiti diri: tidak ada jatuh tanpa parasut, lompat dari ketinggian, lava, senjata, atau tenggelam.
+> - Ide dan urutan: `ideas-danger.md`. Bahaya, set, tokoh pengajak ngobrol, kalimat, dan cara Pip "ikut bahaya" wajib beda tiap video, supaya tidak jadi template.
+> - Judul pendek, pola bebas, tanpa kata "Social Battery". Deskripsi 1 pertanyaan.
+> - Jebakan: air/latar yang bergerak atau cahaya berkedip butuh box penuh (0,1,0,1), ±14 detik per frame, ±1 jam per video. Tokoh yang masuk ke dalam benda harus disembunyikan begitu tertutup. Cek pupil tokoh besar tidak tertutup kepalanya.
+> - Cara render, cek, push, dan jadwal: ikuti langkah 1-6 dan daftar jebakan di blok 29 Des di bawah (cara kerjanya masih berlaku, temanya tidak).
+> - Batas: setelah 5 video uji ini jadi, lihat median video uji (termasuk hiu) yang berumur >= 48 jam. >= 2.000: lanjut gaya ini. Di bawah itu: jangan buat video baru, lapor user dengan saran.
+> - Video panjang (mendatar, ±3 menit) dikerjakan di chat utama, BUKAN oleh tugas harian.
+
+
+> **29 Des 2026 (tema sudah diganti 2 Jan 2027; cara kerjanya masih berlaku): kedua slot (07:00 dan 19:00 WIB) = seri "SOCIAL BATTERY".**
 > - Alasan: 72 video, median 1.239; baterai sosial yang terkuras di tengah orang = 3 dari 3 tembus (3.616 / 3.393 / 2.241). "Send this to" gagal (54 dan 112), kotak 1-4 dan "Save Pip" mentok ±1.000. Format itu BERHENTI.
 > - Pola isi: (1) detik 0 sudah ada ORANG LAIN menempel ke Pip + balon pertanyaan/tuntutan + baterai turun; (2) tekanan naik 3 kali sampai ±1% di detik ±4; (3) Pip kabur ke tempat tenang, baterai naik ke 100%; (4) detik ±8,5 kejutan: orangnya datang lagi, menyambung ke frame 0.
 > - WAJIB beda tiap episode: lokasi/set, tokoh lain, kalimat, cara Pip kabur, dan jenis kejutan. Jangan cuma ganti latar: YouTube tidak memonetisasi video massal yang seragam. Kalau tiga episode terakhir akhirnya sama ("mereka datang lagi"), ganti akhirnya.
