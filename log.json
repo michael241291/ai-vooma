@@ -1623,6 +1623,24 @@
    "zernio_post_id": "6b35d73abd8aeeb9cf24f98f",
    "buffer_fb_post_id": "6b35d7412d966fc1e3fc2961",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/7ce1bc85be0b1895b5eb9b8cdfe307c0bfa283d9/episodes/battery-dentist/introverts-at-the-dentist.mp4"
+  },
+  {
+   "id": "battery-wedding",
+   "scheduled": "2027-01-02T19:00+07:00",
+   "title": "Introverts at every wedding",
+   "format": "social-battery",
+   "zernio_post_id": "6b3724ededff5033038b7e6e",
+   "buffer_fb_post_id": "6b37272f85d68a419c023f69",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/ba77e326520f21b330189cd2fe1e4af42eb4c619/episodes/battery-wedding/introverts-at-every-wedding.mp4"
+  },
+  {
+   "id": "battery-checkout",
+   "scheduled": "2027-01-03T07:00+07:00",
+   "title": "Why introverts love self-checkout (until this happens)",
+   "format": "social-battery",
+   "zernio_post_id": "6b373073b8704d5d4ff21b48",
+   "buffer_fb_post_id": "6b373078bb0f54f22d3ea989",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/6757b9e0ac58ee05a70256ce20639907c5f264bf/episodes/battery-checkout/introverts-at-the-self-checkout.mp4"
   }
  ]
 }

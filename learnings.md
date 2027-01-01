@@ -424,3 +424,12 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - 78 video: median 1.239,5; 54 video di 800-1.500; 8 >= 2.000. Batas +-1.250 muncul di semua format, durasi (10-42 detik), dan jam.
 - Elevator hari pertama: rata-rata ditonton 171% (18 detik dari video 10 detik). Isi video sudah ditonton berulang; dugaan rem tetap di detik pertama (stayed to watch: pemenang 52-57%, yang mentok 30-40%, data Studio Des).
 - Facebook: 221-272 tayangan per reel, 0 share. Datar juga.
+
+## 1 Jan 2027: tugas harian (pesta nikah + self-checkout)
+- Views seri (Zernio, data 09:48 WIB): New Year's Eve 1.246 (62 jam), elevator 1.250 (50 jam), salon 1.228 (38 jam), pesawat 320 (26 jam), pamitan 1.302 (14 jam), gym 822 (kurang dari 3 jam, 5 suka). Hanya 2 yang berumur 48 jam lebih. Polanya lagi-lagi mentok di 1.200-1.300; median sementara jauh di bawah 2.000.
+- KOREKSI jadwal evaluasi: episode ke-6 sejak 29 Des adalah GYM (bukan pamitan), berumur 48 jam pada 3 Jan 07:00. Hitung median di run 3 Jan 2027 SEBELUM membuat video baru.
+- Hal baru yang diuji: kalimat pembuka = kalimat penutup ("YOU'RE NEXT!" di nikah, loop menyambung secara kata), dan judul berisi rasa penasaran "(until this happens)" (self-checkout).
+- Balon terakhir: isi t akhir 10.3, bukan 10.0. Kalau 10.0, balon mengecil di 3 frame terakhir dan loop terlihat putus.
+- Jangan K.show(root, True) untuk tokoh (semua mulut bertumpuk); setelah pose() cukup sembunyikan yang tidak dipakai.
+- Lampu/layar emisi di atas 2 jadi putih pucat; untuk merah dan hijau yang pekat pakai 0,5-2. Sirene berkedip di bawah 2 kali per detik supaya aman untuk mata, dan butuh box penuh.
+- Set baru di `engine/pip6_sets.py`: dusk (taman senja), arch, dance_floor, cake_table, bouquet, veil, top_hat, fascinator, pearls, lane (kasir + ban berjalan), SelfCheckout (alarm), grocery, visor. Render +-16 detik per frame, +-65 menit per video.
