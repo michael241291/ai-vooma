@@ -1608,7 +1608,7 @@
   },
   {
    "id": "battery-birthday",
-   "scheduled": "2027-01-01T19:00+07:00",
+   "scheduled": "2027-01-03T19:00+07:00",
    "title": "Introverts when the restaurant sings to the wrong table",
    "format": "social-battery",
    "zernio_post_id": "6b35d0209a8f78117d68cd42",
@@ -1641,6 +1641,14 @@
    "zernio_post_id": "6b373073b8704d5d4ff21b48",
    "buffer_fb_post_id": "6b373078bb0f54f22d3ea989",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/6757b9e0ac58ee05a70256ce20639907c5f264bf/episodes/battery-checkout/introverts-at-the-self-checkout.mp4"
+  },
+  {
+   "id": "test-shark",
+   "scheduled": "2027-01-01T19:00+07:00",
+   "title": "Introverts would pick the shark",
+   "format": "uji-bahaya-vs-basa-basi",
+   "zernio_post_id": "6b376f9f60426f2d10aebb34",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f34aab63799b590441f5d2f3d55e4aa9427b6ede/episodes/test-shark/introverts-would-pick-the-shark.mp4"
   }
  ]
 }

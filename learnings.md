@@ -433,3 +433,9 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Jangan K.show(root, True) untuk tokoh (semua mulut bertumpuk); setelah pose() cukup sembunyikan yang tidak dipakai.
 - Lampu/layar emisi di atas 2 jadi putih pucat; untuk merah dan hijau yang pekat pakai 0,5-2. Sirene berkedip di bawah 2 kali per detik supaya aman untuk mata, dan butuh box penuh.
 - Set baru di `engine/pip6_sets.py`: dusk (taman senja), arch, dance_floor, cake_table, bouquet, veil, top_hat, fascinator, pearls, lane (kasir + ban berjalan), SelfCheckout (alarm), grocery, visor. Render +-16 detik per frame, +-65 menit per video.
+
+## 1 Jan 2027, sore: video uji 1 "bahaya vs basa-basi" (hiu)
+- `episodes/test-shark/`, tayang 1 Jan 19:00 WIB (ulang tahun salah meja digeser ke 3 Jan 19:00). Yang diuji: detik pertama. Frame 0 = mulut hiu raksasa + Pip teriak, gerakan cepat, TANPA meter dan TANPA teks; lelucon (tetangga mengajak ngobrol) baru masuk di detik 2,2.
+- Bandingkan dengan +-1.250 views (batas lama) pada umur 48 jam, 3 Jan 19:00, dan persentase "stayed to watch" kalau user mengirim screenshot Studio.
+- Set `engine/sea.py`: Sea (air bergerak), Shark (rahang, mata, alis), donut_ring, splash_ring. Suara baru: splash, sea. Full frame +-14 detik per frame.
+- Tokoh yang dimakan harus disembunyikan begitu rahang menutup (alis menembus kepala). Pupil hiu saat rahang tertutup: gaze z positif supaya tidak tertutup kepala.
