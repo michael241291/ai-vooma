@@ -274,7 +274,23 @@ def syn_mumble(f0=260, n=4, rate=6.5, seed=1, size=1.0, up=False):
     return fade(out, 0.005, 0.06)
 
 
-SYNTH = dict(ring=syn_ring, buzz=syn_buzz, knock=syn_knock, mumble=syn_mumble,
+def _lp(x, a):
+    """Two-pole low-pass by FFT, a = cutoff in Hz."""
+    f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(np.fft.rfft(x) / (1 + (f / a) ** 4), len(x))
+
+
+def syn_splash(d=0.8):
+    n = int(d * SR); tt = np.arange(n) / SR; x = _lp(noise(n), 3800) * np.exp(-tt * 6) * np.minimum(1, tt / 0.012) + 0.5 * _lp(noise(n), 900) * np.exp(-tt * 4)
+    for _ in range(9):                                            # droplets
+        st = rng.uniform(.15, d - .12); k = int(.05 * SR); u = np.arange(k) / SR; place(x, np.sin(2 * np.pi * (rng.uniform(700, 1500) + 5000 * u) * u) * np.exp(-u * 70) * .16, st)
+    return fade(x / max(1e-9, np.abs(x).max()) * .8, .003, .15)
+
+
+def syn_sea(d=10.0):
+    n = int(d * SR); tt = np.arange(n) / SR; x = _lp(noise(n), 700) * (.55 + .45 * np.sin(2 * np.pi * tt / 2.6)) + .35 * _lp(noise(n), 2600) * (.4 + .6 * np.sin(2 * np.pi * tt / 2.6 + .9) ** 2); return fade(x / max(1e-9, np.abs(x).max()) * .6, .05, .05)
+
+
+SYNTH = dict(splash=syn_splash, sea=syn_sea, ring=syn_ring, buzz=syn_buzz, knock=syn_knock, mumble=syn_mumble,
              pop=syn_pop, ding=syn_ding, thud=syn_thud, slide_up=lambda: syn_slide(True), slide_down=lambda: syn_slide(False),
              swoosh=syn_swoosh, purr_long=syn_purr, vacuum_long=syn_vacuum, static=syn_static, sparkle=syn_sparkle,
              crunch=syn_crunch, tick=syn_tick, wobble=syn_wobble, heartbeat=syn_heartbeat, gobble=syn_gobble,
@@ -286,7 +302,7 @@ def get_sfx(name, opts):
         x = syn_mumble(**{k: v for k, v in opts.items() if k in ('f0', 'n', 'rate', 'seed', 'size', 'up')}); opts = {k: v for k, v in opts.items() if k != 'rate'}
     elif name in SYNTH:
         fn = SYNTH[name]
-        x = fn(opts['dur']) if 'dur' in opts and name in ('purr_long', 'vacuum_long', 'static', 'swoosh', 'wobble', 'rustle', 'ring', 'buzz') else fn()
+        x = fn(opts['dur']) if 'dur' in opts and name in ('purr_long', 'vacuum_long', 'static', 'swoosh', 'wobble', 'rustle', 'ring', 'buzz', 'sea') else fn()
     else:
         x = load(name)
     if 'start' in opts:
