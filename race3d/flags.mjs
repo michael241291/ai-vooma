@@ -1,0 +1,1 @@
+import sharp from 'sharp'; import fs from 'fs'; import { C } from './countries.mjs'; fs.mkdirSync('flags', { recursive: true }); for (const c of Object.keys(C)) await sharp(`node_modules/flag-icons/flags/4x3/${c}.svg`, { density: 200 }).resize(320, 240).png().toFile(`flags/${c}.png`); console.log(Object.keys(C).length);
