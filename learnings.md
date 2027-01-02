@@ -3,6 +3,12 @@
 Newest first. Every weekly run adds what it learned here (from channel data and fresh YouTube research)
 before planning the next batch. The weekly skill reads this file first.
 
+## 2 Jan 2027: video panjang pertama, lomba kelereng negara
+- Riset: channel kecil (109-330 subscriber) dapat 7.000-44.000 views per video panjang dengan resep "40 negara vs monster", papan peringkat, dan ajakan pilih negara. Lomba kelereng TANPA negara atau tim cuma puluhan views. Cerita animasi panjang dari channel kecil: median 28 views.
+- Yang dibedakan dari pesaing: rumah raksasa dengan 13 ruangan yang aturannya beda-beda, kucing sebagai tokoh, Pip sebagai komentator lucu.
+- Produksi: three.js + Rapier di Chrome tanpa kartu grafis = ±0,65 detik/frame (Blender 14 detik). Dua proses sekaligus aman.
+- Pilih hasil simulasi yang finalnya ketat; seed acak biasanya juara menang jauh dan membosankan.
+
 ## 2026-11-28 — YouTube Studio audience (user screenshots, 28 days Oct 30–Nov 26)
 - Geography: US 45.7%, Philippines 6.8%, Indonesia 6.1%, UK 5.7%, Vietnam 5.6%, Malaysia 2.5%, India 2.1%.
 - Age: 13–17 19.1%, 18–24 7.2%, 25–34 28.9%, 35–44 31.8%, 45–54 11.0%, 55–64 2.1%. Gender 50.7% M / 49.3% F.

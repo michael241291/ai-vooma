@@ -10,7 +10,7 @@
 > - Jebakan: air/latar yang bergerak atau cahaya berkedip butuh box penuh (0,1,0,1), ±14 detik per frame, ±1 jam per video. Tokoh yang masuk ke dalam benda harus disembunyikan begitu tertutup. Cek pupil tokoh besar tidak tertutup kepalanya.
 > - Cara render, cek, push, dan jadwal: ikuti langkah 1-6 dan daftar jebakan di blok 29 Des di bawah (cara kerjanya masih berlaku, temanya tidak).
 > - Batas: setelah 5 video uji ini jadi, lihat median video uji (termasuk hiu) yang berumur >= 48 jam. >= 2.000: lanjut gaya ini. Di bawah itu: jangan buat video baru, lapor user dengan saran.
-> - Video panjang (mendatar, ±3 menit) dikerjakan di chat utama, BUKAN oleh tugas harian.
+> - Video panjang = lomba kelereng negara 3D (`race3d/README.md`, video pertama "40 Countries vs 1 Hungry Cat", 2 Jan 2027). Dikerjakan di chat utama, BUKAN oleh tugas harian.
 
 
 > **29 Des 2026 (tema sudah diganti 2 Jan 2027; cara kerjanya masih berlaku): kedua slot (07:00 dan 19:00 WIB) = seri "SOCIAL BATTERY".**

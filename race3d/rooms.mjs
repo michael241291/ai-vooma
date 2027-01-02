@@ -198,3 +198,7 @@ export function podium(win, seed) {
 }
 export const ROOMS = [counter, stairs, boxes, tub, susan, vacuum, tail, holes, keys, bed, tree, yarn, final];
 export const KS = [4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3];
+export function thumb(o) {
+  const r = new Room('THUMB', '', 0, o.ids, 1); r.theme = o.theme || 'living'; r.cam = { lineup: true, a: 0 }; r.add('box', [90, 1, 60], [0, -.5, 0], [0, 0, 0], '#ffffff', { mat: 'rug', rep: [10, 8], fr: 1 });
+  r.spawnAt(o.ids, i => o.pos[i]); const c = cat(r, o.cat, { s: o.s }); c.v[6] = 1; c.v[4] = o.pitch ?? .2; c.v[8] = -.55; c.v[7] = o.look ?? 0; const A = o.arms.map(q => { const e = arm(r, q.slice(0, 3), { r: 1.5, pr: 2.9 }); e.v.splice(0, 8, ...q, 0); return e; }); o.ids.forEach((id, i) => r.m[id].b.setRotation(qe(...o.rot[i]))); for (let f = 0; f < 3; f++) r.rec(f); return r;
+}
