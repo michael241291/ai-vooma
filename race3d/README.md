@@ -12,3 +12,9 @@ Satu video baru = benih (seed) baru, tetapi JANGAN hanya ganti seed. Tiap video 
 8. Unggah file besar: Zernio `media_get_media_presigned_url` lalu `curl -T` (berhasil dari shell), jadi tidak perlu GitHub dan tidak kena batas 100 MB.
 
 Musuh, ruangan: `rooms.mjs`. Latar: `themes.js`. Kamera dan model kucing: `scene.js`. Papan peringkat, balon: `hud.js`.
+
+## Catatan video pertama (untuk diperbaiki di video berikutnya)
+- Ruang 3 (kardus) terlalu lama tanpa ada yang gugur (±30 detik). Target: ada yang gugur paling lambat tiap 12 detik.
+- Kelereng yang keluar jalur membuat kamera turun ke bawah lantai: sudah ditahan di scene.js.
+- Suara final: `-af aresample=48000,volume=1.5dB,alimiter=limit=0.7:level=false,lowpass=f=16500` + AAC 320k (sekitar -13,4 LUFS, puncak 0 dBFS). Tanpa ini AAC pecah di bunyi kunyahan.
+- Facebook lewat Buffer: versi 720p di bawah 100 MB, metadata facebook type "post".

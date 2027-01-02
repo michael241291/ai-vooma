@@ -93,7 +93,7 @@ for i, ch in enumerate([(53, 57, 60), (55, 59, 62), (57, 61, 64, 69)]): [put(mus
 # ---- effects
 g = lambda f, *a, **k: np.asarray(f(*a, **k), np.float32); DING, THUD, BOOM, POP, GOB, CRU, SPL, WHO = g(S.syn_ding), g(S.syn_thud), g(S.syn_boom), g(S.syn_pop), g(S.syn_gobble), g(S.syn_crunch), g(S.syn_splash), g(S.syn_swoosh)
 def sting(): t = T_(.55); return (flt(saw(330 * np.exp(-t * .9), t), 1500) * .35 + np.sin(2 * np.pi * np.cumsum(330 * np.exp(-t * 1.6)) / SR) * .5) * np.exp(-t * 5)
-ST_ = sting()
+ST_ = sting(); CRU = flt(CRU, 6000) * .55; GOB = flt(GOB, 7000) * .8
 put(sfx, BOOM, 5.35, 1.); put(sfx, THUD, 5.35, .9); put(sfx, g(S.syn_meow), 2.75, .5); put(sfx, g(S.syn_meow), 5.5, .55, .2)
 for s in P['segs'][1:]: put(sfx, WHO, s['T'] - .3, .6, -.3); put(sfx, POP, s['T'] + .42, .35); put(sfx, DING, s['T'] + .5, .16)
 hits = {'eaten': GOB, 'vacuumed': g(S.syn_vacuum, .9) * .8, 'grabbed': WHO, 'squashed': BOOM, 'fell': WHO, 'late': ST_}

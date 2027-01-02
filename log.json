@@ -1667,6 +1667,18 @@
    "zernio_post_id": "6b388a4734e5166dec3a5b72",
    "buffer_fb_post_id": "6b388a4f4ded4d9c915753f8",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/fc7408c898f086dff5a9016cf6d9f37e84378d21/episodes/test-zombie/introverts-would-join-the-zombies.mp4"
+  },
+  {
+   "id": "long-cat-race-01",
+   "scheduled": "2027-01-02T22:00+07:00",
+   "title": "40 Countries vs 1 Hungry Cat! Only 1 Survives | 3D Marble Race",
+   "format": "video-panjang-lomba-kelereng",
+   "zernio_post_id": "6b38a6c705f2fab9fb699c50",
+   "buffer_fb_post_id": "6b38a6e657624d7ef7311a2a",
+   "video_url": "https://media.zernio.com/media/1798874792210_f1a0b24e756242e1_40-countries-vs-cat.mp4",
+   "seed": 46,
+   "duration_s": 383.8,
+   "note": "BUKAN Shorts; jangan dihitung di median video uji Shorts"
   }
  ]
 }
