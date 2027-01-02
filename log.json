@@ -1649,6 +1649,24 @@
    "format": "uji-bahaya-vs-basa-basi",
    "zernio_post_id": "6b376f9f60426f2d10aebb34",
    "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f34aab63799b590441f5d2f3d55e4aa9427b6ede/episodes/test-shark/introverts-would-pick-the-shark.mp4"
+  },
+  {
+   "id": "test-ufo",
+   "scheduled": "2027-01-04T07:00+07:00",
+   "title": "\"Quick question\" is scarier than aliens",
+   "format": "uji-bahaya-vs-basa-basi",
+   "zernio_post_id": "6b387bab651facf577410c3a",
+   "buffer_fb_post_id": "6b387ce15491fab350847227",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/f6d81a99df2c4c8c5fb7cc701b79ab60cd959f33/episodes/test-ufo/introverts-would-pick-the-ufo.mp4"
+  },
+  {
+   "id": "test-zombie",
+   "scheduled": "2027-01-04T19:00+07:00",
+   "title": "He joined the zombies to avoid a survey",
+   "format": "uji-bahaya-vs-basa-basi",
+   "zernio_post_id": "6b388a4734e5166dec3a5b72",
+   "buffer_fb_post_id": "6b388a4f4ded4d9c915753f8",
+   "video_url": "https://raw.githubusercontent.com/michael241291/ai-vooma/fc7408c898f086dff5a9016cf6d9f37e84378d21/episodes/test-zombie/introverts-would-join-the-zombies.mp4"
   }
  ]
 }

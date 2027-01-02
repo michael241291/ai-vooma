@@ -439,3 +439,13 @@ Buffer metrics refreshed 17 Nov 05:13 UTC (new since last run). cat-work-call (a
 - Bandingkan dengan +-1.250 views (batas lama) pada umur 48 jam, 3 Jan 19:00, dan persentase "stayed to watch" kalau user mengirim screenshot Studio.
 - Set `engine/sea.py`: Sea (air bergerak), Shark (rahang, mata, alis), donut_ring, splash_ring. Suara baru: splash, sea. Full frame +-14 detik per frame.
 - Tokoh yang dimakan harus disembunyikan begitu rahang menutup (alis menembus kepala). Pupil hiu saat rahang tertutup: gaze z positif supaya tidak tertutup kepala.
+
+## 2 Jan 2027: tugas harian (UFO + zombie)
+- Views (Zernio, data 09:46 WIB): dokter gigi 929 (kurang dari 3 jam, judul pertanyaan umum tanpa kata "introvert"), hiu 246 (15 jam), gym 1.239 (27 jam), pamitan 1.338 (39 jam), pesawat 615 (51 jam), salon 1.233 (63 jam), elevator 1.253 (75 jam), New Year's Eve 1.262 (87 jam).
+- Median 4 episode Social Battery baru yang sudah 48 jam: 1.243 (batas 2.000). Hitungan resmi 6 episode baru bisa dilakukan setelah gym berumur 48 jam (3 Jan 07:00).
+- Hiu mulai pelan: jangan disimpulkan sebelum 48 jam (3 Jan 19:00).
+- Judul hiu memakai kata "introverts"; judul UFO dan zombie sengaja tidak, mengikuti dokter gigi yang mulai cepat. Bandingkan.
+- Benda tembus pandang: material Principled dengan alpha + 8 sampel = 25-30 detik per frame. Pakai `ufo.clear()` (campuran emission + transparent), `samples=6`, dan `use_light_tree=False`: +-12 detik per frame. Benda menyala sebaiknya bernama awalan `skyn` supaya tidak dihitung sebagai lampu.
+- Bahaya raksasa harus terlihat mulutnya: kerah baju dan tokoh depan gampang menutupinya. Zombie dibuat tinggi dengan badan tambahan, skala 2,55, mulut diperbesar.
+- Sinar/latar tembus pandang harus DI BELAKANG Pip, kalau tidak Pip jadi pucat.
+- Set baru: `engine/ufo.py` (field, lamp_post, Saucer, Beam, cow, laptop, tie, side_hair, clear) dan `engine/zombies.py` (street, Zombie dengan ponsel, clipboard, sales_cap, badge).
